@@ -1,6 +1,6 @@
 # DJ Nights — Remake
 
-Recriação jogável, em um único `index.html`, do clássico Flash de 2000 enviado pelo usuário (`djnights.zip`). A estrutura segue o jogo original como ponto de partida; melhorias vêm depois dessa base.
+Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 ## Estrutura inspirada no original
 - **Imersão em tela cheia**: cada lugar é uma tela única e focada, sem página rolando por trás — no mapa só o mapa (com painel do lugar sobreposto), no loft só o loft, na festa só a festa. HUD mínima em pílulas no topo e navegação em dock inferior; durante o set, nem a dock aparece. Loja, maleta e lista de festas rolam apenas dentro da própria tela.
@@ -22,4 +22,4 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000 envi
 - Interface em português e responsiva.
 
 ## Como jogar
-Abra `index.html` no navegador. Para publicar (GitHub Pages etc.), basta servir esse arquivo.
+Abra `index.html` no navegador.

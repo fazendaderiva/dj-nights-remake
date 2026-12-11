@@ -595,6 +595,55 @@
   @media(max-height:590px){.porao-host .npc-portrait,.porao-scene .porao-reaction p{display:none}.porao-host>div:last-child{font-size:10px}}
   @media(prefers-reduced-motion:reduce){.porao-person,.porao-call .merchant-knob{animation:none}.porao-light{transition:none}}
 
+  /* Atlas: leitura por pontos ou pela lista, com o mesmo painel de destino. */
+  body:has(.atlas-screen):before{opacity:.06}
+  .atlas-screen{--atlas-ink:#252334;display:flex;flex-direction:column;gap:7px;padding:48px clamp(10px,2vw,30px) 65px;background:radial-gradient(ellipse at 38% 0,#574b5d,#211f30 75%);color:#ffead0}
+  .atlas-night{background:radial-gradient(ellipse at 55% 0,#4d3b51,#211e2f 73%)}
+  .atlas-header{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+  .atlas-header h2{margin:3px 0 0;color:#ffe2b9;font-size:clamp(24px,3vw,39px);line-height:1}
+  .atlas-header .groove-kicker{color:#dfb18e}
+  .atlas-time{display:flex;gap:7px;align-items:center;justify-content:end;flex-wrap:wrap}
+  .atlas-time span{padding:4px 7px;border:1px solid #b58177;border-radius:4px;color:#ffe0b1;background:#382d40;font-size:11px}
+  .atlas-time .btn,.atlas-filters .btn{padding:5px 9px;font-size:10px;min-height:30px;background:#3d3348;border-color:#8a7189;color:#ffead0;box-shadow:2px 2px #1a1627}
+  .atlas-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .atlas-filters .btn[aria-pressed="true"]{background:#526b66;border-color:#a9bc9e;color:#fff0ca}
+  .atlas-guide{font-size:11px;line-height:1.3;margin:0;color:#e4cbbd}
+  .atlas-board{position:relative;flex:1 1 auto;min-height:235px;border:1px solid #9e7b7d;border-radius:8px;overflow:hidden;background:#514c58;isolation:isolate}
+  .atlas-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .atlas-route{fill:none;stroke:#fff0bc;stroke-width:3.5;stroke-dasharray:4 6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .atlas-route-shadow{fill:none;stroke:#655359;stroke-width:6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .atlas-pin{position:absolute;left:var(--px);top:var(--py);z-index:2;transform:translate(-50%,-81%);border:0;background:transparent;cursor:pointer;padding:0;display:grid;gap:2px;justify-items:center;color:#442d45}
+  .atlas-marker{display:grid;place-items:center;border:1px solid #f5dbbd;border-radius:6px;background:#ceb19c;width:31px;height:31px;box-shadow:2px 2px #3a3048}
+  .atlas-marker svg{width:21px;height:21px}
+  .atlas-pin.type-shop .atlas-marker{background:#87aa9b;color:#203d40;border-color:#c3d7b2}
+  .atlas-pin.type-house .atlas-marker{background:#e6b686;color:#593c43}
+  .atlas-pin.type-club .atlas-marker{background:#b08ab3;color:#432f4d;border-color:#e0b8d5}
+  .atlas-pin.type-mystery .atlas-marker{background:#b3a4ce;color:#402e5c;border-color:#decaea}
+  .atlas-pin-label{background:#332d40;color:#ffead0;border:1px solid #a98b8c;border-radius:4px;padding:2px 4px;font-size:9px;white-space:nowrap}
+  .atlas-pin.is-feature .atlas-marker{border-width:2px;outline:1px solid #ac6e54}
+  .atlas-pin.is-off .atlas-marker{filter:saturate(.58);border-style:dashed}
+  .atlas-pin[aria-pressed="true"],.atlas-pin:hover,.atlas-pin:focus-visible{z-index:6;outline:none}
+  .atlas-pin[aria-pressed="true"] .atlas-marker,.atlas-pin:focus-visible .atlas-marker{outline:2px solid #fff1c0;outline-offset:2px}
+  .atlas-dense .atlas-pin:not(.is-feature):not([aria-pressed="true"]) .atlas-pin-label{display:none}
+  .atlas-stop-strip{display:flex;gap:5px;overflow-x:auto;flex:0 0 auto;padding:0 0 3px;scrollbar-width:thin}
+  .atlas-stop{background:#392f44;border:1px solid #886d83;border-radius:4px;color:#ffead0;padding:5px 7px;font:700 10px Verdana,sans-serif;white-space:nowrap;cursor:pointer}
+  .atlas-stop[aria-pressed="true"]{background:#526b66;border-color:#c3c9a7}
+  .atlas-selected{position:absolute;right:clamp(18px,3vw,43px);bottom:112px;z-index:9;width:min(318px,calc(100% - 35px));max-height:calc(100% - 235px);overflow:auto;border:1px solid #ac817e;border-radius:7px;background:#302838f5;box-shadow:4px 5px #191523;outline:none}
+  .atlas-screen .atlas-selected .map-panel{position:relative;inset:auto;width:auto;max-height:none;margin:0;border:0;border-radius:0;overflow:visible;background:transparent;padding:11px 14px}
+  .atlas-route-label{margin:0;padding:7px 10px;border-bottom:1px solid #816677;color:#f2d2ac;font-size:10px;background:#3d3146}
+  .atlas-selection-note{font-size:12px;line-height:1.35;color:#f2d2ac}
+  @media(max-width:720px){
+    .atlas-screen{overflow-y:auto;padding:46px 9px 74px;gap:6px}
+    .atlas-time{gap:4px}
+    .atlas-board{flex:none;height:clamp(285px,54dvh,455px)}
+    .atlas-marker{width:28px;height:28px}.atlas-marker svg{width:18px;height:18px}
+    .atlas-pin-label{display:none}
+    .atlas-pin.is-feature .atlas-pin-label,.atlas-pin[aria-pressed="true"] .atlas-pin-label{display:block;font-size:8px}
+    .atlas-selected{position:relative;right:auto;bottom:auto;width:100%;max-height:none;flex:none;overflow:visible}
+    .atlas-district{display:none}
+  }
+  @media(max-height:570px) and (min-width:721px){.atlas-screen{overflow-y:auto}.atlas-selected{bottom:66px;max-height:calc(100% - 175px)}}
+
 </style>
 </head>
 <body>
@@ -770,6 +819,13 @@ function makePrefs(rand,sharp){
   Object.keys(GENRES).forEach((g,i)=>{if(i===3)p[g]=100-used;else{p[g]=Math.round(raw[i]/total*100);used+=p[g]}});
   return p;
 }
+function venuePreferences(venue,seed){
+  if(venue.prefs)return venue.prefs;
+  // Saves antigas e novas não gravam gostos de clubes. Gere sempre o mesmo perfil por local.
+  let hash=seed>>>0;
+  for(const char of venue.id)hash=Math.imul(hash^char.charCodeAt(0),16777619);
+  return makePrefs(rng(hash),venue.type==="mystery"?2.7:2.2);
+}
 function newState(djName){
   const seed=Math.floor(Math.random()*1e9),rand=rng(seed),venues=[];
   HOUSE_NAMES.forEach((name,i)=>venues.push({id:"house"+(i+1),type:"house",name,prefs:makePrefs(rand,1.5),difficulty:48+Math.floor(i/3),pay:38+i*5,attempts:0,successes:0,known:{}}));
@@ -894,11 +950,11 @@ function render(scroll=true){
   ({map:renderMap,home:renderHome,shop:renderShop,pack:renderPack,venues:renderVenues}[S.view]||renderMap)();
 
 }
-function go(view){if(gig||view==="shop")return;if(S.view==="shop"){resetCounter();stopPreview();if(view==="map")selectedMapId=null;}else if(view!=="pack")stopPreview();S.view=view;save();render()}
-function setPhase(phase){if(gig)return;stopPreview();resetCounter();S.phase=phase;S.view=phase==="night"?"venues":"map";save();render()}
+function go(view){if(gig||view==="shop")return;if(view==="home")mapOriginId="loft";if(S.view==="shop"){resetCounter();stopPreview();if(view==="map")selectedMapId=null;}else if(view!=="pack")stopPreview();S.view=view;save();render()}
+function setPhase(phase,stayOnMap=false){if(gig)return;stopPreview();resetCounter();S.phase=phase;S.view=phase==="night"&&!stayOnMap?"venues":"map";save();render()}
 function openShop(genre){
   if(gig||S?.view!=="map"||!Object.hasOwn(SELLERS,genre))return;
-  stopPreview();resetCounter();S.shopGenre=genre;S.view="shop";save();render();
+  stopPreview();resetCounter();mapOriginId="shop-"+genre;S.shopGenre=genre;S.view="shop";save();render();
 }
 function openVenues(filter){if(gig)return;stopPreview();S.venueFilter=filter;S.view="venues";save();render()}
 function toggleSound(){AudioBox.init();AudioBox.toggleMute();render(false)}
@@ -943,31 +999,43 @@ function renderStart(){
    <p class="small muted">Você começa como no original: $100, respeito 0 e energia 15. Mas aqui ninguém pede cartão pra liberar o resto do jogo. 😄</p>
    </div></div></section>`;
 }
-function startGame(){S=newState($("#djname").value.trim());save();render();showModal("Dia 1 — o loft",`<p>Bem-vindo, <b>${esc(S.djName)}</b>. A cidade ainda não sabe seu nome.</p><p>1. Abra o <b>Mapa</b>, visite as lojas e monte sua primeira maleta: com $100 dá para levar <b>4 discos básicos de estilos diferentes por $88</b> — ou 3 básicos mais fortes por até $90.<br>2. Confira os discos na <b>Maleta</b>.<br>3. Quando cair a noite, escolha uma festa no mapa, converse com o host e descubra o gosto da pista faixa a faixa — sempre com o próximo disco esperando no outro toca-discos.</p><p class="muted">Dica de veterano: não gaste tudo num estilo só. A pista muda — sua maleta precisa mudar junto.</p>`)}
+function startGame(){mapOriginId="loft";mapFilter="route";selectedMapId=null;S=newState($("#djname").value.trim());save();render();showModal("Dia 1 — o loft",`<p>Bem-vindo, <b>${esc(S.djName)}</b>. A cidade ainda não sabe seu nome.</p><p>1. Abra o <b>Mapa</b>, visite as lojas e monte sua primeira maleta: com $100 dá para levar <b>4 discos básicos de estilos diferentes por $88</b> — ou 3 básicos mais fortes por até $90.<br>2. Confira os discos na <b>Maleta</b>.<br>3. Quando cair a noite, escolha uma festa no mapa, converse com o host e descubra o gosto da pista faixa a faixa — sempre com o próximo disco esperando no outro toca-discos.</p><p class="muted">Dica de veterano: não gaste tudo num estilo só. A pista muda — sua maleta precisa mudar junto.</p>`)}
 function confirmReset(){showModal("Começar do zero?",`<p>Isso apaga a carreira atual salva neste navegador.</p><div class="row"><button class="btn pink" onclick="resetGame()">Apagar e recomeçar</button><button class="btn alt" onclick="closeModal()">Cancelar</button></div>`)}
 function resetGame(){stopGigTimer();AudioBox.stop();previewId=null;gig=null;S=null;localStorage.removeItem("dj-nights-remake-save");closeModal();render()}
 function mapLocations(){
-  const locs=[{id:"loft",type:"loft",name:"Seu loft",icon:"🏠",x:11,y:31}];
-  const shopPos={house:[27,17],trance:[49,14],dnb:[72,18],hardcore:[89,34]};
+  const locs=[{id:"loft",type:"loft",name:"Seu loft",icon:"🏠",x:12,y:36}];
+  const shopPos={house:[27,27],trance:[45,22],dnb:[74,25],hardcore:[89,33]};
   Object.keys(GENRES).forEach(g=>locs.push({id:"shop-"+g,type:"shop",genre:g,name:SELLERS[g].shop,icon:GENRES[g].icon,x:shopPos[g][0],y:shopPos[g][1]}));
-  const housePos=[[10,61],[20,72],[30,60],[39,73],[47,61],[13,87],[24,88],[35,86],[45,88],[52,76]];
-  const clubPos=[[61,61],[70,72],[79,60],[88,72],[94,58],[62,87],[72,88],[82,86],[91,88],[96,76]];
+  const housePos=[[22,56],[12,65],[33,50],[38,66],[50,57],[10,81],[40,82],[24,74],[25,91],[51,91]];
+  const clubPos=[[70,53],[82,52],[94,52],[70,67],[82,67],[94,68],[70,81],[82,82],[94,84],[86,92]];
   S.venues.forEach(v=>{
     if(v.type==="house"){const i=parseInt(v.id.replace(/\D/g,""),10)-1;locs.push({id:v.id,type:"house",venue:v,name:v.name,icon:"🎉",x:housePos[i][0],y:housePos[i][1]})}
     if(v.type==="club"){const i=parseInt(v.id.replace(/\D/g,""),10)-1;locs.push({id:v.id,type:"club",venue:v,name:v.name,icon:"🪩",x:clubPos[i][0],y:clubPos[i][1]})}
-    if(v.type==="mystery")locs.push({id:v.id,type:"mystery",venue:v,name:distinctClubWins()>=5?"Mystery Club":"???",icon:"👑",x:53,y:91});
+    if(v.type==="mystery")locs.push({id:v.id,type:"mystery",venue:v,name:distinctClubWins()>=5?"Mystery Club":"???",icon:"👑",x:63,y:92});
   });
   return locs;
 }
-function selectMap(id){selectedMapId=id;render(false)}
-function closeMapPanel(){selectedMapId=null;render(false)}
+function selectMap(id){
+  if(S?.view!=="map"||!atlasStops(mapLocations(),mapFilter,distinctClubWins()>=5).some(loc=>loc.id===id))return;
+  selectedMapId=id;render(false);
+  requestAnimationFrame(()=>{
+    const panel=$("#atlas-selected");
+    panel?.focus({preventScroll:true});
+    if(window.matchMedia("(max-width:720px)").matches)panel?.scrollIntoView({block:"nearest"});
+  });
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&S?.view==="map"&&selectedMapId&&!$("#modal").innerHTML){event.preventDefault();closeMapPanel();}});
+function closeMapPanel(){
+  const old=selectedMapId;selectedMapId=null;render(false);
+  requestAnimationFrame(()=>document.querySelector(`[data-atlas-pin="${old}"]`)?.focus({preventScroll:true}));
+}
 function mapPanel(loc){
   if(!loc)return "";
   if(loc.type==="loft")return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" title="Fechar">✕</button><div class="genre house">🏠 Seu loft</div><h3>Base de operações</h3>
     <p class="muted">Aqui você prepara a maleta, descansa e decide quando a cidade acorda — ou quando ela ferve.</p>
     <p><span class="badge">🎒 Maleta ${S.pack.length}/10</span><span class="badge">💿 Coleção ${S.owned.length}</span><span class="badge">⚡ Boosts ${S.boosts}</span></p>
     <div class="row"><button class="btn" onclick="go('home')">Entrar no loft</button>
-    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`:`<button class="btn alt" onclick="sleep()">😴 Dormir</button>`}</div></article>`;
+    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night',true)">🌙 Esperar a noite</button>`:`<button class="btn alt" onclick="sleep()">😴 Dormir</button>`}</div></article>`;
   if(loc.type==="shop"){const seller=SELLERS[loc.genre];return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" title="Fechar">✕</button>
     <div class="character">${npcAvatar(seller)}
     <div><div class="genre ${GENRES[loc.genre].color}">${GENRES[loc.genre].icon} Loja de ${GENRES[loc.genre].name}</div><h3>${seller.shop}</h3>
@@ -975,33 +1043,139 @@ function mapPanel(loc){
     <p class="small muted">${S.phase==="day"?"Loja aberta. Entre e chame o vendedor para conversar.":"Loja fechada. Você ainda pode ver a vitrine."}</p>
     <div class="row"><button class="btn" onclick="openShop('${loc.genre}')">${S.phase==="day"?"Entrar na loja":"Ver a vitrine"}</button></div></article>`}
   const v=loc.venue,host=hostFor(v),lock=venueLocked(v);
+  const access=atlasStatus(loc,S.phase,lock,S.pack.length,S.energy);
   return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" title="Fechar">✕</button>
     <div class="character">${npcAvatar(host)}
     <div><div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"🎉 Festa em casa":v.type==="club"?"🪩 Clube • "+WEEK[v.weekday]:"👑 O clube final • Sábado"}</div>
     <h3>${v.type==="mystery"&&distinctClubWins()<5?"???":v.name}</h3><p class="muted small">${host.name}, ${host.role}.</p></div></div>
     <p class="speech" style="margin-top:14px"><b>${host.name}:</b> “${v.type==="mystery"&&distinctClubWins()<5?"Você ainda não deveria saber que este lugar existe…":venueHint(v)}”</p>
+    ${ATLAS_FEATURES[loc.id]?`<p class="atlas-selection-note">${ATLAS_FEATURES[loc.id]}</p>`:""}
     <p><span class="badge">💵 Cachê até ${money(v.pay*1.5)}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
     ${v.successes?`<span class="badge good">✓ Vencida ${v.successes}x</span>`:""}${S.invites.includes(v.id)?`<span class="badge good">✉️ Convite</span>`:""}</p>
-    ${lock?`<p><span class="badge lock">${lock}</span></p>`:""}
+    ${access.off?`<p><span class="badge lock">${access.label}</span></p>`:""}
     <div class="row"><button class="btn pink" ${lock||S.pack.length<3||S.energy<6?"disabled":""} onclick="startGig('${v.id}')">▶ Ir tocar</button>
     <button class="btn alt" onclick="openVenues('${v.type}')">Ver todas</button>
-    ${S.phase==="day"?`<button class="btn cyan" onclick="setPhase('night')">🌙 Cair a noite</button>`:""}</div></article>`;
+    ${S.phase==="day"?`<button class="btn cyan" onclick="setPhase('night',true)">🌙 Cair a noite</button>`:""}</div></article>`;
+}
+/* ===== Atlas da cidade ===== */
+const ATLAS_FILTERS={route:"Roteiro",shop:"Lojas",house:"Festas",club:"Clubes",all:"Tudo"};
+const ATLAS_FEATURES={
+  house1:"No terraço, leia o público e ajuste a próxima virada.",
+  house7:"No porão, comece contido e deixe os discos mais fortes para o pico."
+};
+let mapFilter="route",mapOriginId="loft";
+function atlasStops(locs,filter,discovered){
+  const visible=locs.filter(loc=>loc.type!=="mystery"||discovered);
+  if(filter==="route")return visible.filter(loc=>loc.type==="loft"||loc.type==="shop"||Object.hasOwn(ATLAS_FEATURES,loc.id));
+  if(filter==="all")return visible;
+  return visible.filter(loc=>loc.type===filter||filter==="club"&&loc.type==="mystery");
+}
+function atlasStatus(loc,phase,venueLock,packed,energy){
+  if(loc.type==="loft")return {label:"Loft",off:false};
+  if(loc.type==="shop")return phase==="day"?{label:"Aberta",off:false}:{label:"Só vitrine",off:true};
+  if(phase!=="night")return {label:"Abre à noite",off:true};
+  if(venueLock)return {label:venueLock.replace(/^(?:🔒|📅|☀️)\s*/u,""),off:true};
+  if(packed<3)return {label:"Leve 3 discos",off:true};
+  if(energy<6)return {label:"Sem energia",off:true};
+  return {label:"Pode tocar",off:false};
+}
+function atlasRoute(from,to){
+  if(!from||!to||from.id===to.id)return "";
+  const x=from.x*10,y=from.y*6,z=to.x*10,w=to.y*6;
+  const crosses=(x<610)!==(z<610);
+  if(crosses){
+    const bridgeY=(y+w)/2<316?230:405;
+    return `M${x} ${y}V${bridgeY}H${z}V${w}`;
+  }
+  const mid=Math.round((x+z)/2);
+  return `M${x} ${y}H${mid}V${w}H${z}`;
+}
+function atlasChange(filter){
+  if(S?.view!=="map"||!Object.hasOwn(ATLAS_FILTERS,filter))return;
+  mapFilter=filter;
+  if(!atlasStops(mapLocations(),mapFilter,distinctClubWins()>=5).some(loc=>loc.id===selectedMapId))selectedMapId=null;
+  render(false);
+  requestAnimationFrame(()=>document.querySelector(`button[data-atlas-filter="${filter}"]`)?.focus({preventScroll:true}));
+}
+function atlasPinGlyph(type){
+  const marks={
+    loft:'<path d="M4 11 12 4l8 7v8h-5v-5H9v5H4z"/>',
+    shop:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M6 10q1-4 5-4m2 12q4-1 5-5"/>',
+    house:'<path d="M4 12 12 5l8 7v7H4z"/><path d="M8 15h8m-6 4v-4m4 4v-4"/>',
+    club:'<path d="m12 3 8 9-8 9-8-9z"/><path d="M4 12h16m-8-9v18"/>',
+    mystery:'<path d="m12 3 8 9-8 9-8-9z"/><path d="M10 9q2-3 4-1t-2 4v2m0 2v.2"/>'
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${marks[type]}</svg>`;
+}
+function atlasArt(night,route,origin){
+  const rows=[
+    [48,54,6],[51,117,5],[62,175,6],[44,270,6],[56,324,6],[38,454,6],[46,512,6],
+    [686,55,4],[699,117,4],[690,172,4],[688,270,4],[693,324,4],[680,455,4],[693,513,4]
+  ];
+  const colors=night?["#67516b","#574d66","#52646a","#6c535c","#5e5571"]:["#af8274","#ad8769","#8b9690","#9b797d","#998ca0"];
+  const blocks=rows.map(([x,y,num], row)=>Array.from({length:num},(_,i)=>{
+    const start=x+i*(x>600?66:83)+(row%3===0?5:0),w=31+(i*19+row*13)%28,h=19+(i*7+row*13)%20,c=colors[(i*3+row)%colors.length];
+    return `<g transform="translate(${start} ${y})"><rect x="3" y="5" width="${w}" height="${h}" rx="3" fill="#201f2e" opacity=".28"/><rect width="${w}" height="${h}" rx="3" fill="${c}" stroke="#3b3647" stroke-opacity=".45"/><path d="M4 4h${w-8}L${Math.round(w*.66)} ${Math.round(h*.55)}H10Z" fill="#f2cbb2" opacity=".13"/><path d="M6 ${h-6}h5m5 0h5m5 0h3" stroke="${night&&(row+i)%3===0?"#fcc990":"#403a49"}" stroke-width="2" opacity=".65"/></g>`;
+  }).join("")).join("");
+  const trees=Array.from({length:37},(_,i)=>{const east=i>21,k=east?i-22:i;
+    const x=east?768+(k%6)*26:72+(k%11)*25,y=east?375+Math.floor(k/6)*14:382+Math.floor(k/11)*17;
+    return `<circle cx="${x+2}" cy="${y+4}" r="8" fill="#2a3438" opacity=".34"/><circle cx="${x}" cy="${y}" r="${6+i%4}" fill="${night?"#546c64":"#7a9478"}"/><circle cx="${x-2}" cy="${y-2}" r="3" fill="#bbd1a4" opacity=".25"/>`;
+  }).join("");
+  const lamps=Array.from({length:20},(_,i)=>`<circle cx="${20+i*49}" cy="${i%2?237:223}" r="${night?2.5:1.5}" fill="${night?"#ffd68f":"#c49569"}" opacity="${night?".78":".49"}"/>`).join("");
+  const river="M599 -10Q558 112 625 224T613 399Q567 504 630 610";
+  return `<svg class="atlas-art" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+   <defs>
+    <pattern id="atlas-paper" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 0h17m-17 0v17" fill="none" stroke="#f9dbc1" stroke-opacity=".10"/></pattern>
+    <linearGradient id="atlas-land" x2="0%" y2="100%"><stop stop-color="${night?"#443c54":"#8c8584"}"/><stop offset="1" stop-color="${night?"#383948":"#79787a"}"/></linearGradient>
+   </defs>
+   <path d="M0 0h1000v600H0z" fill="url(#atlas-land)"/><path d="M0 0h1000v600H0z" fill="url(#atlas-paper)"/>
+   <path d="${river}" fill="none" stroke="${night?"#344559":"#698b94"}" stroke-width="98"/>
+   <path d="${river}" fill="none" stroke="${night?"#607486":"#aac0b7"}" stroke-width="2" stroke-dasharray="3 11" opacity=".47"/>
+   <path d="M0 230H1000M0 405H1000M115 0v600M296 0v600M480 0v600M743 0v600M897 0v600" fill="none" stroke="${night?"#826674":"#d5b59d"}" stroke-opacity=".75" stroke-width="9"/>
+   <path d="M0 102h545m-545 53h558M0 304h586M0 490h547M655 98h345m-326 57h326m-320 150h320m-328 185h328" fill="none" stroke="${night?"#665b6e":"#b7a596"}" stroke-width="4"/>
+   <path d="M567 229h108m-117 177h111" fill="none" stroke="${night?"#c28d79":"#f2d0a1"}" stroke-width="14"/>
+   <path d="M566 229h109m-118 177h114" fill="none" stroke="#564b56" stroke-width="1.5" stroke-dasharray="6 4"/>
+   <path d="M44 361h294l23 24-16 14H44zM750 362h191v31H750z" fill="${night?"#405654":"#708a73"}" stroke="#a59b7d" stroke-opacity=".4" stroke-width="2"/>
+   ${blocks}
+   <g stroke="#47374a" stroke-width="2">
+    <path d="M189 306h58l15 18v35h-73z" fill="${night?"#875b61":"#bb8979"}"/><path d="M196 314h43v32h-43z" fill="${night?"#614852":"#94756e"}"/>
+    <path d="M199 317h38m-38 25h38m-31-18h4m8 1h4m8-1h4" stroke="#f4c296" stroke-width="2" fill="none"/>
+    <path d="M367 475h61v43h-61z" fill="${night?"#72627b":"#a28c9a"}"/><path d="M375 501h22v16h-22z" fill="#423647"/><path d="M378 504h16m-16 4h16m-16 4h16" stroke="#d6a17e" stroke-width="1.5"/>
+    <path d="M801 288h39l12 7v28h-51zm55 4h58v22h-58z" fill="${night?"#765579":"#9b7d9a"}"/>
+    <path d="M806 302h33m24 2h43" stroke="${night?"#e7a9bb":"#664b65"}" stroke-width="3"/>
+   </g>
+   ${trees}${lamps}
+   <circle cx="371" cy="382" r="23" fill="${night?"#6d616b":"#b7a590"}" stroke="#c3a291" stroke-width="2"/>
+   <path d="M353 382h36m-18-18v36" stroke="#e9c598" stroke-width="2" opacity=".55"/>
+   <g class="atlas-district" fill="${night?"#d4b4a9":"#f7e0c6"}" font-family="Verdana" font-size="11" font-weight="700" letter-spacing="2.5">
+     <text x="325" y="198">RUA DOS DISCOS</text><text x="42" y="436">BAIRRO DAS FESTAS</text><text x="705" y="436">DISTRITO DOS CLUBES</text>
+     <text x="628" y="564" font-size="8" transform="rotate(-70 628 564)">CANAL</text>
+   </g>
+   ${route?`<path class="atlas-route-shadow" d="${route}"/><path class="atlas-route" d="${route}"/>`:""}
+   ${origin?`<circle cx="${origin.x*10}" cy="${origin.y*6}" r="9" fill="#2f3a42" stroke="#ffe1a6" stroke-width="2"/><circle cx="${origin.x*10}" cy="${origin.y*6}" r="3" fill="#ffe1a6"/>`:""}
+  </svg>`;
 }
 function renderMap(){
-  const locs=mapLocations(),selected=locs.find(l=>l.id===selectedMapId)||null;
-  const featured=TRACKS[(S.day*5)%TRACKS.length];
-  $("#app").innerHTML=`<section class="screen map-screen">
-   <section class="city-map"><div class="map-river"></div><div class="map-park"></div>
-     <span class="map-district" style="left:4%;top:12%">Centro</span><span class="map-district" style="left:5%;top:50%">Bairro das festas</span>
-     <span class="map-district" style="right:5%;top:50%">Distrito dos clubes</span><span class="map-district" style="right:7%;bottom:9%">Parque</span>
-     ${locs.map(loc=>{const locked=loc.venue&&venueLocked(loc.venue,true);
-       return `<button class="map-pin ${loc.type} ${selected&&selected.id===loc.id?"selected":""} ${locked?"locked":""}" style="left:${loc.x}%;top:${loc.y}%"
-        onclick="selectMap('${loc.id}')" title="${loc.name}"><span class="pin-icon"><i>${loc.icon}</i></span><small>${loc.name}</small></button>`}).join("")}
-   </section>
-   <div class="screen-title"><span class="phase-pill ${S.phase==="night"?"night":""}">${S.phase==="day"?"☀️":"🌙"} ${weekday()} • Dia ${S.day}</span>
-     ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`:`<button class="btn alt" onclick="sleep()">😴 Dormir</button>`}</div>
-   ${mapPanel(selected)}</section>`;
+  const locs=mapLocations(),night=S.phase==="night",stops=atlasStops(locs,mapFilter,distinctClubWins()>=5);
+  const selected=stops.find(loc=>loc.id===selectedMapId)||null,origin=locs.find(loc=>loc.id===mapOriginId);
+  const route=atlasRoute(origin,selected);
+  const stopInfo=loc=>atlasStatus(loc,S.phase,loc.venue?venueLocked(loc.venue,true):"",S.pack.length,S.energy);
+  $("#app").innerHTML=`<section class="screen map-screen atlas-screen ${night?"atlas-night":"atlas-day"}" data-atlas-filter="${mapFilter}">
+   <header class="atlas-header"><div><div class="groove-kicker">Circuito da cidade · ${weekday()}, dia ${S.day}</div><h2>Do loft à pista</h2></div>
+    <div class="atlas-time"><span>${night?"Noite":"Dia"}</span>${night?`<button class="btn alt" onclick="sleep()">Dormir</button>`:`<button class="btn alt" onclick="setPhase('night',true)">Esperar a noite</button>`}</div>
+   </header>
+   <nav class="atlas-filters" aria-label="Filtrar o mapa">${Object.entries(ATLAS_FILTERS).map(([key,label])=>`<button class="btn alt" data-atlas-filter="${key}" aria-pressed="${mapFilter===key}" onclick="atlasChange('${key}')">${label}</button>`).join("")}</nav>
+   <p class="atlas-guide">${night?"Na Laje, leia a pista. No Porão, suba a energia aos poucos.":"Monte a maleta nas lojas. À noite, experimente a Laje ou o Porão."}</p>
+   <div class="atlas-board ${stops.length>10?"atlas-dense":""}">
+     ${atlasArt(night,route,origin)}
+     ${stops.map(loc=>{const status=stopInfo(loc);return `<button class="atlas-pin type-${loc.type} ${status.off?"is-off":""} ${ATLAS_FEATURES[loc.id]?"is-feature":""}" data-atlas-pin="${loc.id}" style="--px:${loc.x}%;--py:${loc.y}%"
+         aria-label="${loc.name}: ${status.label}" aria-pressed="${selected?.id===loc.id}" onclick="selectMap('${loc.id}')"><span class="atlas-marker">${atlasPinGlyph(loc.type)}</span><span class="atlas-pin-label">${loc.name}</span></button>`}).join("")}
+   </div>
+   <div class="atlas-stop-strip" aria-label="Locais deste roteiro">${stops.map(loc=>`<button class="atlas-stop" data-atlas-stop="${loc.id}" aria-pressed="${selected?.id===loc.id}" onclick="selectMap('${loc.id}')">${loc.name}</button>`).join("")}</div>
+   ${selected?`<div class="atlas-selected" id="atlas-selected" tabindex="-1">${route?`<p class="atlas-route-label">Última parada: ${origin.name} <span aria-hidden="true">→</span> Destino: ${selected.name}</p>`:""}${mapPanel(selected)}</div>`:""}
+  </section>`;
 }
+
 function renderHome(){
   const featured=TRACKS[(S.day*5)%TRACKS.length];
   $("#app").innerHTML=`<section class="screen loft-screen"><section class="stage">${cityScene("home")}
@@ -1348,7 +1522,7 @@ function renderPack(){
 
 function venueHint(v){
   if(v.id===PORAO_ID)return "Aqui o grave entra aos poucos. Vale falar com o Tio Zé antes de abrir o set.";
-  const sorted=Object.keys(GENRES).sort((a,b)=>v.prefs[b]-v.prefs[a]);
+  const prefs=venuePreferences(v,S.seed),sorted=Object.keys(GENRES).sort((a,b)=>prefs[b]-prefs[a]);
   return `Boato da porta: a galera curte ${GENRES[sorted[0]].clue}… ou talvez ${GENRES[sorted[1]].clue}.`;
 }
 function venueLocked(v,ignorePhase=false){
@@ -1401,7 +1575,7 @@ function dancersHTML(){
 }
 function startGig(id){
   stopPreview();const v=S.venues.find(x=>x.id===id);if(!v||venueLocked(v)||S.pack.length<3||S.energy<6)return;
-  S.energy-=6;S.gigs++;v.attempts++;
+  mapOriginId=id;S.energy-=6;S.gigs++;v.attempts++;
   const host=hostFor(v);
   gig={venueId:id,phase:"arrival",groove:35,party:33,scores:[],played:[],currentId:null,nextId:null,deck:0,
     currentScore:null,lastGenre:null,lastTrack:null,startedAt:0,endsAt:0,duration:0,pausedRemaining:0,silenceSince:0,boostUsed:false,
@@ -1699,7 +1873,7 @@ function startSet(){
 function scoreTrack(t){
   if(gig.venueId===PORAO_ID)return poraoTrackScore(t,gig.scores.length,gig.lastGenre,gig.lastTrack,gig.played);
   const v=gigVenue(),desired=[5,6,8,9,7,10][Math.min(5,gig.scores.length)];
-  let score=v.prefs[t.genre]*1.18+t.power*3.1-Math.abs(t.energy-desired)*1.25;
+  let score=venuePreferences(v,S.seed)[t.genre]*1.18+t.power*3.1-Math.abs(t.energy-desired)*1.25;
   if(gig.lastGenre&&gig.lastGenre!==t.genre)score+=5;
   if(gig.lastGenre===t.genre)score-=4;
   if(gig.lastTrack===t.id)score-=13;else if(gig.played.includes(t.id))score-=7;

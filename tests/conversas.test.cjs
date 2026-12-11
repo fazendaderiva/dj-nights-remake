@@ -30,3 +30,10 @@ test('os objetos da rotina fazem parte do retrato do vendedor',()=>{
   assert.match(html,/\.groove-room>\.groove-room-art\{/);
   assert.doesNotMatch(html,/\.groove-room>svg\{/);
 });
+test('a loja não reserva coluna para o vendedor ou para a conversa',()=>{
+  const shop=html.slice(html.indexOf('function renderShop(){'),html.indexOf('function buyBoost()'));
+  assert.doesNotMatch(shop,/counter-panel|counter-idle|counter-hint/);
+  assert.match(shop,/\$\{counterOpen\?`<div class="counter-float">/);
+  assert.match(html,/\.counter-scene\{[^}]*display:block/);
+  assert.match(html,/\.counter-scene \.groove-room\{width:100%/);
+});

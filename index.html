@@ -465,24 +465,17 @@
   .groove-player em{position:absolute;left:9%;bottom:7%;height:5px;width:5px;border-radius:50%;background:#9e7775}
   .groove-room[data-playing="true"] .groove-player em{background:#f5d987;box-shadow:0 0 9px #fff1a5;animation:groove-glow var(--beat) alternate infinite}
   @keyframes groove-glow{to{opacity:.44}}
-  .groove-dialog{padding:16px;min-width:0;background:linear-gradient(150deg,#38303e,#251f2c)}
-  .groove-dialog h3{margin:3px 0 8px;font-size:24px;color:var(--paper)}
   .groove-speech{color:#342631;background:#f5dcb4;border:1px solid #efb986;border-left:4px solid #b97964;border-radius:4px;padding:8px 10px;line-height:1.45;font-size:13px;margin:0 0 9px}
   .groove-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
-  .groove-dialog .btn{font-size:11px;padding:6px 9px;min-height:32px;background:#423344;border-color:#8d6b7a;color:#ffebce;box-shadow:2px 2px #181522}
-  .groove-dialog .btn[aria-pressed="true"],.groove-pick .btn:not(.alt){background:#507269;color:#fff7d6;border-color:#9ebca2}
-  .groove-dialog .btn.pink{background:#6a4052;border-color:#b07b8e}
   .groove-pick{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;padding:8px 10px;border:1px solid #736274;border-left:3px solid var(--teal);border-radius:4px;background:#24212f}
   .groove-pick h4{margin:3px 0;color:var(--paper);font-size:16px}
   .groove-pick p,.groove-empty{margin:3px 0;font-size:11px;color:#e2ccbf;line-height:1.4}
-  .groove-actions{margin-top:9px}
   .groove-next{margin-top:6px}
   .groove-catalog{margin-top:21px}.groove-catalog h3{color:var(--paper);margin:3px 0 9px}
   @media(max-width:890px){.groove-pick{grid-template-columns:1fr}}
   @media(max-width:720px){
     .groove-top{align-items:flex-start}.groove-top .row{justify-content:end;gap:4px}
     .groove-scene{grid-template-columns:1fr}.groove-room{min-height:235px;border-right:0;border-bottom:1px solid #a17169}
-    .groove-dialog{padding:12px}.groove-dialog h3{font-size:21px}
     .groove-top .btn{font-size:10px;padding:6px 8px}
     .groove-shop .groove-top h2{font-size:25px}
     .groove-catalog{margin-top:15px}.groove-actions{margin-top:7px}
@@ -497,19 +490,13 @@
   .groove-catalog .sleeve-title{color:#ffe4b9;text-shadow:2px 2px #2b2334}
 
   .counter-shop .groove-kicker{color:var(--counter-accent,#e0a676)}
-  .counter-scene{margin-top:14px;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr)}
-  .counter-scene .groove-room{min-height:clamp(325px,53vh,480px)}
   .counter-scene .groove-actor{pointer-events:auto;z-index:2;cursor:pointer;border:0;border-radius:8px;background:transparent;padding:0}
   .counter-scene .groove-actor:focus-visible{outline:2px solid #fff0a3;outline-offset:1px}
   .counter-scene .groove-actor:hover{filter:drop-shadow(0 0 5px #f4d0a6)}
   .counter-scene .groove-counter{z-index:3;pointer-events:none}
   .counter-scene .groove-counter{z-index:3;pointer-events:none}
   .counter-room-call{position:absolute;z-index:5;right:7%;bottom:7%;font-size:10px;letter-spacing:.1em;color:#fff0ca;text-transform:uppercase;pointer-events:none}
-  .counter-panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px}
-  .counter-idle{font-size:14px;color:#f5dcc5;margin:3px 0}
-  .counter-hint{font-size:12px;color:#d8c3ba;line-height:1.4;margin:4px 0 8px}
   .counter-bubble{width:100%;position:relative;background:#f3ddbc;color:#332530;border:2px solid #d3a383;border-radius:12px;padding:10px;outline:none}
-  .counter-bubble::before{content:"";position:absolute;top:19px;left:-12px;width:17px;height:17px;transform:rotate(45deg);background:#f3ddbc;border:solid #d3a383;border-width:0 0 2px 2px}
   .counter-bubble .groove-speech{font-size:13px;background:none;border:0;padding:1px 2px 5px;margin:0 0 7px}
   .counter-bubble .player-line{font-size:11px;border-left:2px solid #826775;padding-left:6px;margin:0 0 7px;color:#67505c}
   .counter-bubble .player-line b{display:inline-block;margin-right:4px}
@@ -520,14 +507,7 @@
   .counter-bubble .counter-bye{margin-top:7px;background:#61505e}
   .counter-bubble .groove-empty{color:#57414e}
   .counter-bubble .groove-pick{border-color:#9a7d83}
-  .counter-shop[data-genre="trance"] .groove-dialog{background:linear-gradient(145deg,#373d60,#292437)}
-  .counter-shop[data-genre="dnb"] .groove-dialog{background:linear-gradient(145deg,#3e5249,#292e32)}
-  .counter-shop[data-genre="hardcore"] .groove-dialog{background:linear-gradient(145deg,#5b3546,#322332)}
   @media(max-width:720px){
-    .counter-scene{grid-template-columns:1fr}
-    .counter-scene .groove-room{min-height:228px}
-    .counter-panel{padding:12px 14px}
-    .counter-bubble::before{top:-10px;left:70%;transform:rotate(135deg)}
   }
 
   /* Gestos presos ao mesmo viewBox do corpo; só o cenário ocupa a sala inteira. */
@@ -549,6 +529,23 @@
   @keyframes zine-page{0%,63%,100%{transform:rotate(0)}78%{transform:translate(-3px,-1px) rotate(-24deg)}}
   @keyframes crt-cursor{50%{opacity:0}}
   @media(prefers-reduced-motion:reduce){.merchant-routine *,.counter-scene .groove-actor[data-busy="false"] .merchant-head{animation:none!important}}
+
+  /* A loja toda é cenário; o balão ocupa espaço só durante uma conversa. */
+  .counter-header-controls{justify-content:flex-end}
+  .counter-scene{--shop-stage:clamp(355px,39vw,485px);position:relative;display:block;margin-top:14px}
+  .counter-scene .groove-room{width:100%;height:var(--shop-stage);min-height:0;border:0}
+  .counter-float{position:absolute;z-index:7;top:50%;left:clamp(14px,14%,165px);width:min(44%,430px);max-height:calc(100% - 26px);transform:translateY(-50%)}
+  .counter-float::after{content:"";position:absolute;right:-7px;top:28px;width:14px;height:14px;transform:rotate(-45deg);background:#f3ddbc;border:solid #d3a383;border-width:0 2px 2px 0;pointer-events:none}
+  .counter-float .counter-bubble{max-height:calc(var(--shop-stage) - 26px);overflow:auto;overscroll-behavior:contain;box-shadow:0 7px 20px #1b132e66}
+  .counter-speaker{color:#674756;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 2px 6px}
+  .counter-bubble .btn{background:#423344;border-color:#8d6b7a;color:#ffebce;box-shadow:2px 2px #181522}
+  .counter-bubble .groove-pick .btn:not(.alt){background:#507269;color:#fff7d6;border-color:#9ebca2}
+  @media(max-width:720px){
+    .counter-scene{--shop-stage:clamp(220px,63vw,300px)}
+    .counter-float{position:relative;top:auto;left:auto;width:auto;max-height:none;transform:none;margin:-12px 10px 10px}
+    .counter-float::after{top:-7px;right:25%;transform:rotate(225deg)}
+    .counter-float .counter-bubble{max-height:none;overflow:visible}
+  }
 
 </style>
 </head>
@@ -1134,7 +1131,12 @@ let grooveMode=null,groovePickId=null,grooveMessage="",counterOpen=false;
 const COUNTER_MODES=["warm","peak","budget","boost"];
 function resetCounter(){grooveMode=null;groovePickId=null;grooveMessage="";counterOpen=false}
 function focusMerchant(id){
-  requestAnimationFrame(()=>{if(S?.view==="shop")document.getElementById(id)?.focus({preventScroll:true});});
+  requestAnimationFrame(()=>{
+    if(S?.view!=="shop")return;
+    const target=document.getElementById(id);
+    target?.focus({preventScroll:true});
+    if(window.matchMedia("(max-width:720px)").matches)target?.scrollIntoView({block:"nearest"});
+  });
 }
 function counterGreet(){
   if(S?.view!=="shop"||counterOpen)return;
@@ -1211,7 +1213,7 @@ function grooveRoom(seller,day,playing,voice){
     <text x="176" y="375" text-anchor="middle" fill="#f9dbad" font-family="Verdana" font-size="16" letter-spacing="3">${GENRES[S.shopGenre].name.toUpperCase()}</text>
     ${stack(70,287,13)}
    </svg>
-   <button type="button" id="merchant-button" class="groove-actor" data-groove-focus="actor" data-busy="${!counterOpen}" data-npc="${seller.key}" aria-expanded="${counterOpen}" ${counterOpen?'aria-controls="counter-bubble"':""} aria-label="Conversar com ${seller.name}" onclick="counterGreet()">${npcArt(seller.key,counterOpen?"up":"calm",{motif:voice.motif,busy:!counterOpen})}</button>
+   <button type="button" id="merchant-button" class="groove-actor" data-groove-focus="actor" data-busy="${!counterOpen}" data-npc="${seller.key}" aria-expanded="${counterOpen}" ${counterOpen?'aria-controls="counter-bubble"':""} aria-label="Conversar com ${seller.name}" title="${voice.action}. Clique para conversar." onclick="counterGreet()">${npcArt(seller.key,counterOpen?"up":"calm",{motif:voice.motif,busy:!counterOpen})}</button>
    ${counterOpen?"":`<span class="counter-room-call" aria-hidden="true">Chamar ${seller.name}</span>`}
    <div class="groove-counter"><span>Escuta no balcão</span><div class="groove-player"><i></i><b></b><em></em></div></div>
   </div>`;
@@ -1230,13 +1232,14 @@ function renderShop(){
   $("#app").innerHTML=`<section class="screen scroll-screen groove-shop counter-shop" data-genre="${genre}" style="--counter-accent:${voice.accent}">
    <header class="groove-top">
     <div><div class="groove-kicker">Circuito da cidade · Loja ${voice.k} · ${GENRES[genre].name}</div><h2>${seller.shop}</h2></div>
-    <div class="row"><span class="groove-open">${day?"Loja aberta":"Loja fechada"}</span><button class="btn alt" onclick="go('map')">Voltar ao mapa</button></div>
+    <div class="row counter-header-controls"><span class="groove-open">${day?"Loja aberta":"Loja fechada"}</span>
+     ${day?`<button class="btn alt" onclick="setPhase('night')">Esperar a noite</button>`:`<button class="btn alt" onclick="go('venues')">Ir para as festas</button>`}
+     <button class="btn alt" onclick="go('map')">Voltar ao mapa</button></div>
    </header>
    <section class="groove-scene counter-scene" aria-label="Balcão de ${seller.shop}" data-speaking="${counterOpen}">
     ${grooveRoom(seller,day,playing,voice)}
-    <div class="groove-dialog counter-panel">
-     <div class="groove-kicker">Atrás do balcão</div><h3>${seller.name}</h3>
-     ${counterOpen?`<div class="counter-bubble" id="counter-bubble" tabindex="-1" aria-label="Conversa com ${seller.name}">
+    ${counterOpen?`<div class="counter-float"><div class="counter-bubble" id="counter-bubble" tabindex="-1" aria-label="Conversa com ${seller.name}">
+      <p class="counter-speaker">${seller.name}</p>
       ${answer>=0&&day?`<p class="player-line"><b>Você</b> ${voice.q[answer][0]}</p>`:""}
       <p class="groove-speech" role="status">${line}</p>
       ${day?`<div class="groove-prompts" aria-label="O que você quer perguntar?">
@@ -1249,9 +1252,7 @@ function renderShop(){
       </article>${bought&&best?`<button class="btn alt groove-next" data-groove-focus="next" onclick="grooveAsk('${grooveMode}')">Tem outro?</button>`:""}`:
       answer>=0?`<p class="groove-empty">${hasStock?"Nenhum disco disponível cabe no seu caixa agora.":"Você já tem todos os discos desta loja."}</p>`:""}`:""}
       <button class="btn alt counter-bye" onclick="counterLeave()">${voice.bye}</button>
-     </div>`:`<p class="counter-idle">${voice.action}.</p><p class="counter-hint">Clique no personagem para conversar.</p>`}
-     <div class="groove-actions row">${day?`<button class="btn pink" onclick="setPhase('night')">Esperar a noite</button>`:`<button class="btn pink" onclick="go('venues')">Ir para as festas</button>`}</div>
-    </div>
+    </div></div>`:""}
    </section>
    <section class="groove-catalog" aria-label="Catálogo ${GENRES[genre].name}"><header><div class="groove-kicker">Vitrine · ${GENRES[genre].name}</div><h3>Discos da loja</h3></header>
     <div class="grid">${list.map(t=>trackCard(t,"shop")).join("")}</div>

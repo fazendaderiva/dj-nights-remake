@@ -16,3 +16,5 @@ Cada pessoa tem fala de abertura, despedida e respostas próprias. As perguntas 
 Mãos, objeto e olhar fazem parte do desenho de cada NPC. Na conversa, a atividade para e ele levanta o olhar; ao se despedir, volta à sua rotina.
 
 A estrutura reaproveita o cenário vetorial do balcão, com uma paleta e um objeto de trabalho para cada loja. Não alteramos a progressão, o ensaio nem o set da Festa da Laje.
+
+O cenário ocupa o quadro inteiro. O aviso de chamar está dentro da cena; não há painel de instruções ao lado. O balão aparece só ao chamar o vendedor e não cobre o personagem: em telas largas fica sobre o lado esquerdo do cenário; em telas estreitas se encaixa junto à borda inferior. Os atalhos para o mapa e para a noite ficam no cabeçalho.

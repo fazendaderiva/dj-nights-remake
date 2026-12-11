@@ -443,6 +443,62 @@
     .laje-scene .laje-reaction{top:78px}
   }
 
+  /* Casa do Groove: a mesma linguagem vetorial da Laje, em outro horário. */
+  body:has(.groove-shop):before{opacity:.065}
+  .groove-shop{--paper:#f9deb4;--gold:#e0a676;--ink:#231f2a;--teal:#5e9186;background:radial-gradient(ellipse at 14% 0,#4c3943,#1c1927 69%);color:#f9eacb}
+  .groove-top,.groove-tabs,.groove-scene,.groove-catalog{width:min(1250px,100%);margin-inline:auto}
+  .groove-top{display:flex;justify-content:space-between;align-items:end;gap:12px}
+  .groove-top h2{font-size:clamp(25px,4vw,42px);line-height:1.06;color:var(--paper);margin:4px 0}
+  .groove-kicker{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+  .groove-open{color:var(--paper);border:1px solid #ae7b68;background:#272132;padding:5px 8px;border-radius:4px;font-size:11px;white-space:nowrap}
+  .groove-tabs{margin-top:14px;margin-bottom:12px}
+  .groove-scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid #a17169;border-radius:10px;overflow:hidden;background:#2c2533;box-shadow:5px 5px #14101e}
+  .groove-room{position:relative;isolation:isolate;min-height:310px;border-right:1px solid #a17169;background:#6a4d51;overflow:hidden}
+  .groove-room>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .groove-room[data-day="false"]>svg{filter:brightness(.76) saturate(.86)}
+  .groove-actor{position:absolute;bottom:14%;right:11%;width:clamp(122px,34%,227px);height:66%;pointer-events:none;filter:drop-shadow(4px 5px 0 #30233596)}
+  .groove-actor .npc-art{display:block;width:100%;height:100%}
+  .groove-counter{position:absolute;right:0;bottom:0;width:56%;height:24%;border-top:4px solid #d1a17a;background:repeating-linear-gradient(90deg,#704d44 0 38px,#5c423c 39px 41px);box-shadow:-3px -5px 0 #49323ccc;transform:skewX(-5deg);padding:8px 13% 0 8px;text-align:right;color:#ffe1ad}
+  .groove-counter span{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:#ffe2b5}
+  .groove-player{position:absolute;right:27%;top:-40%;width:36%;height:52%;border:2px solid #503d4c;border-radius:3px;transform:skewX(-15deg);background:#302d3d;box-shadow:0 5px #271f2e}
+  .groove-player i{position:absolute;left:16%;top:22%;width:55%;height:57%;border-radius:50%;background:radial-gradient(circle,#f6cb8b 0 13%,#664763 14% 25%,#292534 26% 45%,#666071 47% 49%,#242235 52% 60%,#544a59 63% 65%,#262234 70%);border:1px solid #8f7385}
+  .groove-player b{position:absolute;right:16%;top:16%;height:54%;width:3px;background:#f3cf9e;transform:rotate(25deg)}
+  .groove-player em{position:absolute;left:9%;bottom:7%;height:5px;width:5px;border-radius:50%;background:#9e7775}
+  .groove-room[data-playing="true"] .groove-player em{background:#f5d987;box-shadow:0 0 9px #fff1a5;animation:groove-glow var(--beat) alternate infinite}
+  @keyframes groove-glow{to{opacity:.44}}
+  .groove-dialog{padding:16px;min-width:0;background:linear-gradient(150deg,#38303e,#251f2c)}
+  .groove-dialog h3{margin:3px 0 8px;font-size:24px;color:var(--paper)}
+  .groove-speech{color:#342631;background:#f5dcb4;border:1px solid #efb986;border-left:4px solid #b97964;border-radius:4px;padding:8px 10px;line-height:1.45;font-size:13px;margin:0 0 9px}
+  .groove-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+  .groove-dialog .btn{font-size:11px;padding:6px 9px;min-height:32px;background:#423344;border-color:#8d6b7a;color:#ffebce;box-shadow:2px 2px #181522}
+  .groove-dialog .btn[aria-pressed="true"],.groove-pick .btn:not(.alt){background:#507269;color:#fff7d6;border-color:#9ebca2}
+  .groove-dialog .btn.pink{background:#6a4052;border-color:#b07b8e}
+  .groove-pick{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;padding:8px 10px;border:1px solid #736274;border-left:3px solid var(--teal);border-radius:4px;background:#24212f}
+  .groove-pick h4{margin:3px 0;color:var(--paper);font-size:16px}
+  .groove-pick p,.groove-empty{margin:3px 0;font-size:11px;color:#e2ccbf;line-height:1.4}
+  .groove-actions{margin-top:9px}
+  .groove-next{margin-top:6px}
+  .groove-catalog{margin-top:21px}.groove-catalog h3{color:var(--paper);margin:3px 0 9px}
+  @media(max-width:890px){.groove-pick{grid-template-columns:1fr}}
+  @media(max-width:720px){
+    .groove-top{align-items:flex-start}.groove-top .row{justify-content:end;gap:4px}
+    .groove-scene{grid-template-columns:1fr}.groove-room{min-height:235px;border-right:0;border-bottom:1px solid #a17169}
+    .groove-dialog{padding:12px}.groove-dialog h3{font-size:21px}
+    .groove-shop .groove-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px;gap:6px}
+    .groove-shop .groove-tabs .btn{min-width:0;white-space:normal;line-height:1.2;min-height:36px;padding:5px 6px;font-size:10px}
+    .groove-top .btn{font-size:10px;padding:6px 8px}
+    .groove-shop .groove-top h2{font-size:25px}
+    .groove-catalog{margin-top:15px}.groove-actions{margin-top:7px}
+  }
+  @media(prefers-reduced-motion:reduce){.groove-player em{animation:none!important}}
+
+
+  .groove-catalog .card{background:#2d2735;border-color:#796172;border-radius:6px}
+  .groove-catalog .sleeve.house{background:radial-gradient(circle at 68% 26%,#e3ad79 0 14%,transparent 14.5%),linear-gradient(145deg,#8f5d5b 0 44%,#554557 45% 67%,#3d364b 68%);border-color:#b0877d}
+  .groove-catalog .card:nth-child(3n+2) .sleeve.house{background:radial-gradient(circle at 66% 27%,#e0c48c 0 14%,transparent 14.5%),linear-gradient(145deg,#58796f 0 44%,#3f5b61 45% 67%,#303b4f 68%)}
+  .groove-catalog .card:nth-child(3n) .sleeve.house{background:radial-gradient(circle at 66% 27%,#dc9b79 0 14%,transparent 14.5%),linear-gradient(145deg,#8b586a 0 44%,#663e58 45% 67%,#49374a 68%)}
+  .groove-catalog .sleeve-title{color:#ffe4b9;text-shadow:2px 2px #2b2334}
+
 </style>
 </head>
 <body>
@@ -683,6 +739,7 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
  }
 };
 function preview(id){const t=trackById(id);
+  if(S?.view==="shop"&&S.shopGenre==="house"&&t.genre==="house"){if(S.phase!=="day")return;groovePickId=id;grooveMessage="";}
   if(previewId===id){AudioBox.stop();previewId=null;setBeat(null)}
   else{AudioBox.play(t,0,.9);previewId=id;setBeat(t);
     if(S&&S.view==="shop"){const seller=SELLERS[t.genre];sellerLine=`<b>${seller.name}:</b> “Esse é o <b>${t.name}</b> — força ${powerLetter(t)}, ${fmtTime(t.duration)} de pista. Ouve o grave e decide.”`;sellerGenre=t.genre}}
@@ -712,7 +769,7 @@ function render(scroll=true){
 }
 function go(view){if(gig)return;if(view!=="shop"&&view!=="pack")stopPreview();S.view=view;save();render()}
 function setPhase(phase){if(gig)return;stopPreview();S.phase=phase;S.view=phase==="night"?"venues":"map";save();render()}
-function openShop(genre){if(gig)return;S.shopGenre=genre;sellerGenre=genre;sellerLine="";S.view="shop";save();render()}
+function openShop(genre){if(gig)return;if(S.shopGenre!==genre||S.view!=="shop"){stopPreview();groovePickId=null;grooveMessage="";}S.shopGenre=genre;sellerGenre=genre;sellerLine="";S.view="shop";save();render()}
 function openVenues(filter){if(gig)return;stopPreview();S.venueFilter=filter;S.view="venues";save();render()}
 function toggleSound(){AudioBox.init();AudioBox.toggleMute();render(false)}
 function setBeat(track){document.documentElement.style.setProperty("--beat",track?(60/GENRES[track.genre].bpm)+"s":".48s")}
@@ -844,12 +901,129 @@ function trackCard(t,mode){
    <div class="meters"><label>Força na pista<div class="bar"><i style="width:${t.power*10}%"></i></div></label>
    <label>Energia<div class="bar"><i style="width:${t.energy*10}%"></i></div></label></div>
    ${discount&&mode==="shop"?`<span class="badge good">Oferta do dia −20%</span>`:""} ${inPack?`<span class="badge good">🎒 Na maleta</span>`:""}
-   <div class="row spread" style="margin-top:10px"><button class="btn alt" onclick="preview('${t.id}')">${previewId===t.id?"⏹ Parar":"▶ Ouvir loop"}</button>${action}</div></article>`;
+   <div class="row spread" style="margin-top:10px"><button class="btn alt" ${mode==="shop"&&t.genre==="house"&&S.phase!=="day"?"disabled":""} onclick="preview('${t.id}')">${previewId===t.id?"⏹ Parar":"▶ Ouvir loop"}</button>${action}</div></article>`;
 }
+/* ===== Casa do Groove: cena-mestra das lojas ===== */
+const GROOVE_MODES={
+  budget:{label:"Cabe no bolso",line:"Preço bom não é tocar qualquer coisa. Este dá jogo sem levar todo o seu caixa."},
+  warm:{label:"Abrir o set",line:"Para começar, pega um disco que convida a dançar. Guarda os mais pesados para quando a roda fechar."},
+  peak:{label:"Levantar a pista",line:"Se a pista já te acompanhou, este dá mais energia. Se ela ainda estiver fria, segura um pouco."}
+};
+let grooveMode="budget",groovePickId=null,grooveMessage="";
+function groovePick(stock,owned,cash,mode,getPrice){
+  const score=t=>mode==="warm"?t.power-Math.abs(t.energy-4)*3:mode==="peak"?t.energy*3+t.power:t.power/getPrice(t);
+  return stock.filter(t=>!owned.includes(t.id)&&getPrice(t)<=cash)
+    .sort((a,b)=>score(b)-score(a)||getPrice(a)-getPrice(b)||a.id.localeCompare(b.id))[0]||null;
+}
+function grooveAsk(mode){
+  if(!S||S.phase!=="day"||S.view!=="shop"||S.shopGenre!=="house"||!Object.hasOwn(GROOVE_MODES,mode))return;
+  stopPreview();grooveMode=mode;groovePickId=null;grooveMessage="";
+  sellerLine="";render(false);
+}
+function groovePlay(id){
+  const track=trackById(id);
+  if(!S||S.phase!=="day"||S.view!=="shop"||S.shopGenre!=="house"||track?.genre!=="house")return;
+  groovePickId=id;grooveMessage="";
+  preview(id);
+}
+function grooveBuy(id){
+  const t=trackById(id);
+  if(!S||S.phase!=="day"||S.view!=="shop"||S.shopGenre!=="house"||t?.genre!=="house"||S.owned.includes(id)||priceOf(t)>S.cash)return;
+  buy(id);
+}
+function grooveRoom(seller,day,playing){
+  const colors=["#cf835e","#7c9c93","#e4be75","#96546a","#c39a89","#5b7697","#6f6959","#b5bba0","#9e6556"];
+  const stack=(x,y,n)=>Array.from({length:n},(_,i)=>{
+    const c=colors[(i+Math.round(y))%colors.length],r=(i%5)-2;
+    return `<g transform="translate(${x+17*i} ${y}) rotate(${r})"><rect width="15" height="48" rx="1.4" fill="${c}"/><path d="M4 5v35m4-31h3m-3 25h4" stroke="#fcdec2" stroke-opacity=".45"/></g>`;
+  }).join("");
+  const covers=colors.slice(0,6).map((c,i)=>`<g transform="translate(${380+i*75} 154) rotate(${i%2?3:-3})">
+    <rect width="60" height="60" rx="3" fill="${c}" stroke="#2b2431" stroke-width="3"/>
+    <circle cx="30" cy="28" r="${18+i%3*2}" fill="none" stroke="#fbdcb2" stroke-width="2" opacity=".7"/>
+    <path d="M6 49Q30 ${10+i*7} 54 45" fill="none" stroke="#342a3a" stroke-width="3" opacity=".73"/>
+    <path d="M9 52h25m3 0h12" stroke="#ffe2af" stroke-width="2"/>
+   </g>`).join("");
+  return `<div class="groove-room" data-day="${day}" data-playing="${playing}" aria-hidden="true">
+   <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax slice">
+    <defs>
+     <linearGradient id="grooveWall" x2="0%" y2="100%"><stop stop-color="#77665c"/><stop offset="1" stop-color="#523d44"/></linearGradient>
+     <linearGradient id="grooveWindow" x2="0%" y2="100%"><stop stop-color="${day?"#91a7ae":"#292c47"}"/><stop offset="1" stop-color="${day?"#dfb38a":"#684a6d"}"/></linearGradient>
+     <pattern id="grooveTiles" width="58" height="30" patternUnits="userSpaceOnUse"><path d="M0 0h58m-29 0v30" fill="none" stroke="#b99177" opacity=".28"/></pattern>
+    </defs>
+    <path d="M0 0h900v430H0z" fill="url(#grooveWall)"/>
+    <path d="M0 352h900v78H0z" fill="#463643"/><path d="M0 352h900v78H0z" fill="url(#grooveTiles)"/>
+    <path d="M0 17h900v12H0z" fill="#4e3a41"/>
+    <rect x="23" y="82" width="310" height="232" rx="8" fill="#302d3e" stroke="#e0a875" stroke-width="4"/>
+    <rect x="35" y="96" width="286" height="203" rx="3" fill="url(#grooveWindow)"/>
+    <circle cx="280" cy="133" r="22" fill="${day?"#f3d098":"#efad8b"}" opacity=".7"/>
+    <path d="M35 233v-58h36v-31h57v52h44v-39h41v62h38v-36h37v29h33v87H35z" fill="#66536b" opacity=".82"/>
+    <path d="M43 208h18m22-39h33m-33 19h33m70-11h14m63 29h17" stroke="#f3b77d" stroke-width="4" opacity=".52"/>
+    <path d="M177 93v209M34 220h289" stroke="#605064" stroke-width="6"/>
+    <path d="M48 106h126l-76 99H45zm148 0h49l-51 78z" fill="#fff1ca" opacity=".13"/>
+    <rect x="70" y="126" width="91" height="30" rx="4" fill="#332e44" stroke="#f3c584" stroke-width="2"/>
+    <text x="115" y="145" text-anchor="middle" fill="#ffe4b7" font-family="Verdana" font-weight="bold" font-size="12">${day?"ABERTO":"FECHADO"}</text>
+    <rect x="351" y="70" width="493" height="254" rx="5" fill="#443440" stroke="#9e7164" stroke-width="4"/>
+    <path d="M359 220h477m-477 67h477m-386-55v45m168-45v45" stroke="#c2876d" stroke-width="9"/>
+    ${stack(377,234,9)}${stack(550,234,7)}${stack(701,234,7)}
+    ${covers}
+    <path d="M356 139h477" stroke="#7c5e5c" stroke-width="2"/>
+    <rect x="447" y="87" width="296" height="39" rx="4" fill="#23383c" stroke="#cda57b" stroke-width="2"/>
+    <text x="595" y="112" text-anchor="middle" fill="#f7d39d" font-family="Verdana" letter-spacing="4" font-weight="bold" font-size="17">CASA DO GROOVE</text>
+    <path d="M203 18v34m374-34v17m212-17v34" stroke="#2b2838" stroke-width="4"/>
+    <path d="M184 52h38l13 14h-64zm374-17h38l13 14h-64zm212 17h38l13 14h-64z" fill="#e1ae79" stroke="#533e43" stroke-width="2"/>
+    <path d="M191 66 105 260h202L216 66zm377-17-83 134h190L588 49zm213 17-67 183h177L806 66z" fill="#f4bf85" opacity=".12"/>
+    <path d="M15 336 75 312h207l59 24v68H15z" fill="#785549" stroke="#412e3c" stroke-width="4"/>
+    <path d="M28 342h297v55H28z" fill="#393748"/><path d="M54 352h244v35H54z" fill="#527067"/>
+    <text x="176" y="375" text-anchor="middle" fill="#f9dbad" font-family="Verdana" font-size="16" letter-spacing="4">GARIMPO</text>
+    ${stack(70,287,13)}
+   </svg>
+   <div class="groove-actor">${npcArt(seller.key,playing?"up":"calm")}</div>
+   <div class="groove-counter"><span>Escuta no balcão</span><div class="groove-player"><i></i><b></b><em></em></div></div>
+  </div>`;
+}
+function renderGrooveShop(seller,tabs,list){
+  const day=S.phase==="day",playing=trackById(previewId)?.genre==="house";
+  const best=day?groovePick(list,S.owned,S.cash,grooveMode,priceOf):null;
+  const selected=(day&&trackById(groovePickId))||best;
+  const hasStock=list.some(t=>!S.owned.includes(t.id));
+  const bought=selected&&S.owned.includes(selected.id);
+  const line=!day?"Por hoje fechei o caixa. Amanhã cedo eu separo mais discos. A noite é sua.":grooveMessage||GROOVE_MODES[grooveMode].line;
+  const old=$(".groove-shop"),scroll=old?.scrollTop||0;
+  const focus=old?.contains(document.activeElement)?document.activeElement.dataset.grooveFocus:null;
+  $("#app").innerHTML=`<section class="screen scroll-screen groove-shop"><header class="groove-top">
+    <div><div class="groove-kicker">Circuito da cidade · Loja 01 · House</div><h2>Casa do Groove</h2></div>
+    <div class="row"><span class="groove-open">${day?"Loja aberta":"Loja fechada"}</span><button class="btn alt" onclick="go('map')">Voltar ao mapa</button></div>
+   </header><div class="tabs groove-tabs">${tabs}</div>
+   <section class="groove-scene" aria-label="Balcão da Casa do Groove">
+    ${grooveRoom(seller,day,playing)}
+    <div class="groove-dialog">
+     <div class="groove-kicker">Atrás do balcão</div><h3>Dona Marta</h3>
+     <p class="groove-speech" role="status">${line}</p>
+     ${day?`<div class="groove-prompts" aria-label="Pedir uma indicação">
+       ${Object.entries(GROOVE_MODES).map(([mode,data])=>`<button class="btn alt" data-groove-focus="${mode}" aria-pressed="${grooveMode===mode}" onclick="grooveAsk('${mode}')">${data.label}</button>`).join("")}
+      </div>
+      ${selected?`<article class="groove-pick"><div>
+        <div class="groove-kicker">${bought?"Na sua coleção":selected.id===best?.id?"Indicação da Marta":"Disco no balcão"}</div><h4>${selected.name}</h4><p>Energia ${selected.energy}/10 · Força ${powerLetter(selected)} · ${money(priceOf(selected))}</p></div>
+        <div class="row"><button class="btn alt" data-groove-focus="listen" onclick="groovePlay('${selected.id}')">${previewId===selected.id?"Parar a escuta":"Ouvir no balcão"}</button>
+        ${bought?"":`<button class="btn" ${S.cash<priceOf(selected)?"disabled":""} data-groove-focus="buy" onclick="grooveBuy('${selected.id}')">Comprar ${money(priceOf(selected))}</button>`}</div>
+      </article>${bought&&best?`<button class="btn alt groove-next" data-groove-focus="next" onclick="grooveAsk('${grooveMode}')">Ver outra indicação</button>`:bought&&hasStock?`<p class="groove-empty">Os outros discos não cabem no caixa agora.</p>`:""}`:
+      `<p class="groove-empty">${hasStock?"Nenhum disco disponível cabe no seu caixa agora.":"Você já tem todos os discos desta loja."}</p>`}`:""}
+     <div class="groove-actions row">${day?`<button class="btn alt" data-groove-focus="boost" ${S.cash<15||S.boosts>=3?"disabled":""} onclick="buyBoost()">Boost · $15 (${S.boosts}/3)</button>
+        <button class="btn pink" onclick="setPhase('night')">Esperar a noite</button>`:`<button class="btn pink" onclick="go('venues')">Ir para as festas</button>`}</div>
+    </div>
+   </section>
+   <section class="groove-catalog" aria-label="Catálogo House"><header><div class="groove-kicker">Vitrine · House</div><h3>Discos da loja</h3></header>
+    <div class="grid">${list.map(t=>trackCard(t,"shop")).join("")}</div>
+   </section></section>`;
+  const now=$(".groove-shop");if(scroll)now.scrollTop=scroll;
+  if(focus){const control=[...now.querySelectorAll("[data-groove-focus]")].find(el=>el.dataset.grooveFocus===focus&&!el.disabled);control?.focus({preventScroll:true});}
+}
+
 function renderShop(){
   const seller=SELLERS[S.shopGenre];
   const tabs=Object.keys(GENRES).map(g=>`<button class="btn ${S.shopGenre===g?"active":"alt"}" onclick="openShop('${g}')">${GENRES[g].icon} ${SELLERS[g].shop}</button>`).join("");
   const list=TRACKS.filter(t=>t.genre===S.shopGenre);
+  if(S.shopGenre==="house")return renderGrooveShop(seller,tabs,list);
   const line=sellerGenre===S.shopGenre&&sellerLine?sellerLine:`<b>${seller.name}:</b> “${S.phase==="day"?seller.hello:"A loja já fechou por hoje, DJ. A vitrine fica, a venda só amanhã."}”`;
   $("#app").innerHTML=`<section class="screen scroll-screen"><div class="row spread"><div><span class="phase-pill ${S.phase==="night"?"night":""}">${S.phase==="day"?"☀️ Lojas abertas":"🌙 Lojas fechadas"}</span>
    <h2 style="margin-top:10px">💿 ${seller.shop}</h2></div><button class="btn alt" onclick="go('map')">🗺️ Voltar ao mapa</button></div>
@@ -878,11 +1052,15 @@ function sellerTip(){
 function buyBoost(){
   if(S.phase!=="day"||S.cash<15||S.boosts>=3)return;
   S.cash-=15;S.boosts++;const seller=SELLERS[S.shopGenre];sellerGenre=S.shopGenre;
+  if(S.shopGenre==="house")grooveMessage="Guarda esse boost para quando a roda estiver esfriando, não para a hora em que todo mundo já está dançando.";
   sellerLine=`<b>${seller.name}:</b> “Boost na maleta. Usa quando a pista estiver olhando pro relógio — não desperdiça com a festa já ganha.”`;
   save();render(false);
 }
 function buy(id){
   const t=trackById(id),p=priceOf(t);if(S.phase!=="day"||S.cash<p||S.owned.includes(id))return;
+  if(S.view==="shop"&&S.shopGenre==="house"&&t.genre==="house"){
+    groovePickId=id;grooveMessage=S.pack.length<10?"Foi pra coleção e pra maleta. Já pode estrear no próximo set.":"Foi pra coleção. A maleta está cheia; tira um disco de lá quando quiser levar este.";
+  }
   S.cash-=p;S.owned.push(id);if(S.pack.length<10)S.pack.push(id);
   const seller=SELLERS[t.genre];sellerGenre=t.genre;
   sellerLine=`<b>${seller.name}:</b> “<b>${t.name}</b> na maleta! ${S.pack.length<4?"Leva mais um estilo diferente, confia em mim.":"Agora é ler a pista e não vacilar na virada."}”`;

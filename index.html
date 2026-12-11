@@ -453,8 +453,8 @@
   .groove-open{color:var(--paper);border:1px solid #ae7b68;background:#272132;padding:5px 8px;border-radius:4px;font-size:11px;white-space:nowrap}
   .groove-scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid #a17169;border-radius:10px;overflow:hidden;background:#2c2533;box-shadow:5px 5px #14101e}
   .groove-room{position:relative;isolation:isolate;min-height:310px;border-right:1px solid #a17169;background:#6a4d51;overflow:hidden}
-  .groove-room>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .groove-room[data-day="false"]>svg{filter:brightness(.76) saturate(.86)}
+  .groove-room>.groove-room-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .groove-room[data-day="false"]>.groove-room-art{filter:brightness(.76) saturate(.86)}
   .groove-actor{position:absolute;bottom:14%;right:11%;width:clamp(122px,34%,227px);height:66%;pointer-events:none;filter:drop-shadow(4px 5px 0 #30233596)}
   .groove-actor .npc-art{display:block;width:100%;height:100%}
   .groove-counter{position:absolute;right:0;bottom:0;width:56%;height:24%;border-top:4px solid #d1a17a;background:repeating-linear-gradient(90deg,#704d44 0 38px,#5c423c 39px 41px);box-shadow:-3px -5px 0 #49323ccc;transform:skewX(-5deg);padding:8px 13% 0 8px;text-align:right;color:#ffe1ad}
@@ -503,19 +503,7 @@
   .counter-scene .groove-actor:focus-visible{outline:2px solid #fff0a3;outline-offset:1px}
   .counter-scene .groove-actor:hover{filter:drop-shadow(0 0 5px #f4d0a6)}
   .counter-scene .groove-counter{z-index:3;pointer-events:none}
-  .counter-scene .groove-actor[data-busy="true"] .npc-art{transform:rotate(-7deg) translateY(4px);transition:transform .22s ease}
-  .counter-scene .groove-actor[data-busy="true"] .npc-blink{animation:none;transform:translate(-2px,2px) scaleY(.65)}
-  .counter-scene .groove-actor[data-busy="false"] .npc-art{transform:rotate(0);transition:transform .22s ease}
-  .work-prop{position:absolute;z-index:4;right:24%;bottom:19%;width:15%;height:auto;pointer-events:none}
-  .work-prop .shop-tool{transform-box:fill-box;transform-origin:center}
-  .prop-cloth .shop-tool{animation:shop-wipe 1.5s ease-in-out infinite alternate}
-  .prop-phones .shop-tool{animation:shop-listen 2s ease-in-out infinite alternate}
-  .prop-stamp .shop-tool{animation:shop-stamp 1.8s steps(1,end) infinite}
-  .prop-cable .shop-tool{animation:shop-coil 2.3s ease-in-out infinite alternate}
-  @keyframes shop-wipe{to{transform:translateX(22px) rotate(14deg)}}
-  @keyframes shop-listen{to{transform:rotate(-18deg) translateY(-8px)}}
-  @keyframes shop-stamp{0%,80%,100%{transform:translateY(-9px)}55%,72%{transform:translateY(4px)}}
-  @keyframes shop-coil{to{transform:rotate(30deg) scaleX(.78)}}
+  .counter-scene .groove-counter{z-index:3;pointer-events:none}
   .counter-room-call{position:absolute;z-index:5;right:7%;bottom:7%;font-size:10px;letter-spacing:.1em;color:#fff0ca;text-transform:uppercase;pointer-events:none}
   .counter-panel{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:20px}
   .counter-idle{font-size:14px;color:#f5dcc5;margin:3px 0}
@@ -541,7 +529,26 @@
     .counter-panel{padding:12px 14px}
     .counter-bubble::before{top:-10px;left:70%;transform:rotate(135deg)}
   }
-  @media(prefers-reduced-motion:reduce){.work-prop .shop-tool{animation:none!important}.counter-scene .groove-actor .npc-art{transition:none!important}}
+
+  /* Gestos presos ao mesmo viewBox do corpo; só o cenário ocupa a sala inteira. */
+  .counter-scene .groove-actor .merchant-head{transform-box:view-box;transform-origin:63px 94px}
+  .counter-scene .groove-actor[data-busy="true"] .merchant-head{transform:rotate(7deg) translateY(1.5px)}
+  .counter-scene .groove-actor[data-busy="true"] .npc-blink{animation:none}
+  .counter-scene .groove-actor[data-busy="false"] .merchant-head{animation:merchant-notice .27s ease-out both}
+  .counter-scene .groove-player{right:64%;top:-11%}
+  .merchant-routine .merchant-nail-file,.merchant-routine .merchant-phone-tap,.merchant-routine .merchant-mouse,.merchant-routine .merchant-page{transform-box:fill-box;transform-origin:80% 75%}
+  .merchant-nail-file{animation:nail-pass 3.4s ease-in-out infinite}
+  .merchant-phone-tap{animation:phone-swipe 3.8s ease-in-out infinite}
+  .merchant-mouse{animation:mouse-shift 4.1s ease-in-out infinite}
+  .merchant-page{animation:zine-page 4.8s ease-in-out infinite}
+  .merchant-cursor{animation:crt-cursor 1.2s steps(1,end) infinite}
+  @keyframes merchant-notice{from{transform:rotate(7deg) translateY(1.5px)}to{transform:rotate(0) translateY(0)}}
+  @keyframes nail-pass{0%,29%,82%,100%{transform:translate(0)}15%,45%,68%{transform:translate(-4px,1px) rotate(-4deg)}}
+  @keyframes phone-swipe{0%,44%,72%,100%{transform:translateY(0)}56%,84%{transform:translateY(-4px)}}
+  @keyframes mouse-shift{0%,37%,75%,100%{transform:translate(0)}24%,52%{transform:translate(3px,-2px)}}
+  @keyframes zine-page{0%,63%,100%{transform:rotate(0)}78%{transform:translate(-3px,-1px) rotate(-24deg)}}
+  @keyframes crt-cursor{50%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.merchant-routine *,.counter-scene .groove-actor[data-busy="false"] .merchant-head{animation:none!important}}
 
 </style>
 </head>
@@ -645,9 +652,32 @@ const HAIR={
  sweep:'<path d="M29 67Q22 38 42 29 54 23 66 28 82 23 96 42L91 70 83 58 78 42Q64 56 47 55L42 73Z"/>',
  hood:'<path d="M26 92 27 52Q30 26 62 18 92 27 100 51L104 92 83 100 84 67 77 44 47 44 44 75 48 97Z"/>'
 };
-function npcArt(key,mood="calm"){
+function merchantRoutine(motif,skin,shade,coat,busy){
+  const arm=(d)=>`<path d="${d}" fill="none" stroke="#231d2c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${coat}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hand=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="${skin}" stroke="${shade}" stroke-width="1.25"><path d="M-7 4Q-10 0-8-5l3-3 2 2-1 3 3-5 2 .4 1 3 2-2 2 1-1 4 2-2 2 2-2 5-6 3Z"/></g>`;
+  const crt=`<g stroke="#2b2839" stroke-width="1.6"><path d="M22 111h10l1 8h7v3H14v-3h8Z" fill="#777a76"/><path d="M7 87h35l6 4-4 20H9l-3-5Z" fill="#a7a5a0"/><path d="M10 90h27l3 3-2 14H11Z" fill="#354448"/><path d="M13 94h19m-19 4h17m-17 4h8" stroke="#acd6aa" stroke-width="1.2"/>${busy?'<path class="merchant-cursor" d="M25 102h4" stroke="#dbf6ae" stroke-width="1.8"/>':""}</g>`;
+  if(!busy)return motif==="computer"?crt:motif==="magazine"?'<path d="M55 116l37-7 10 5-35 8Z" fill="#ca8992" stroke="#463040" stroke-width="1.8"/>':"";
+  const routines={
+    nails:`${arm("M31 111l15 8 13-13")}${hand(61,103,-35)}
+      ${arm("M100 111l-9 8-14-12")}<g class="merchant-nail-file"><path d="M56 103q0-1 2-2l26-5 1 3-28 6Z" fill="#f3ca8f" stroke="#725049" stroke-width="1.1"/><path d="M59 103l12-2" stroke="#ffecbd" stroke-width="1"/>${hand(82,103,-47)}</g>`,
+    phone:`${arm("M31 111l18 9 14-14")}${hand(64,107,-28)}
+      <g transform="rotate(-12 72 103)"><rect x="65" y="89" width="15" height="27" rx="3" fill="#262938" stroke="#9f9ec0" stroke-width="1.5"/><rect x="67.5" y="92" width="10" height="18" rx="1" fill="#496768"/><path d="M69 96h6m-6 3h5m-5 3h6" stroke="#a9e5dc" stroke-width="1.25"/><circle cx="72.5" cy="113" r="1" fill="#afb6ca"/></g>
+      ${arm("M98 109l-7 9-11-9")}<g class="merchant-phone-tap"><path d="M84 111q-3 3-7-1l-4-6 2-2 5 4 5 1Z" fill="${skin}" stroke="${shade}" stroke-width="1.3"/></g>`,
+    computer:`${arm("M32 111l-9 9 13 2")}${crt}
+      ${arm("M95 111l-11 13-17-5")}<g class="merchant-mouse"><ellipse cx="60" cy="120" rx="7" ry="5" fill="#a9aeb1" stroke="#282839" stroke-width="1.5"/>${hand(63,116,-55)}</g>`,
+    magazine:`${arm("M30 109l13 10 10-5")}${arm("M96 108l-4 14-11-8")}
+      <path d="M43 103q14-5 23 2 10-9 26-7l4 19q-18 1-26 7-15-5-27 0Z" fill="#efd6aa" stroke="#493140" stroke-width="2"/>
+      <path d="m66 106 4 18m-20-13 10 1m-10 4 11 1m13-8 13-3m-12 8 13-3" fill="none" stroke="#9f666e" stroke-width="1.4"/>
+      ${hand(49,118,-44)}<g class="merchant-page"><path d="m81 104 10-4 2 9-10 1Z" fill="#f7dcac" stroke="#b4867d" stroke-width="1"/>${hand(90,112,-23)}</g>`
+  };
+  return `<g class="merchant-routine" data-routine="${motif}">${routines[motif]||""}</g>`;
+}
+
+
+function npcArt(key,mood="calm",work=null){
   const data=CAST[key];if(!data)return '<span class="npc-headphones" aria-hidden="true">◉</span>';
   const [skin,shade,hair,coat,accent,style,detail]=data;
+  const dx=work?.busy?(work.motif==="computer"?-2:1):0,dy=work?.busy?2:0;
   const mouth=mood==="up"?'M52 81Q63 96 77 79Q66 86 52 81Z':mood==="down"?'M53 87Q63 77 74 84':'M55 84Q65 88 73 82';
   const eye=mood==="down"?'M45 62l11 4m14 0 10-4':'M45 65q5-3 11 0m14 0q6-3 11 0';
   const extras={
@@ -667,16 +697,17 @@ function npcArt(key,mood="calm"){
    <path d="M16 143 24 125 41 110 43 125 35 144M112 142l-12-20-16-12-4 16 8 18" fill="#121326" opacity=".36"/>
    <path d="M51 87h25l3 20-16 15-17-12z" fill="${shade}" stroke="#2c2338" stroke-width="2"/>
    <path d="m35 112 12-6 16 16-10 10zm53 0-9-6-16 16 9 10z" fill="var(--accent)" opacity=".8"/>
-   <path d="M40 59Q28 55 33 70l10 11m43-22q13-5 9 10l-10 12" fill="${shade}" stroke="#2c2338" stroke-width="2"/>
+   <g class="merchant-head"><path d="M40 59Q28 55 33 70l10 11m43-22q13-5 9 10l-10 12" fill="${shade}" stroke="#2c2338" stroke-width="2"/>
    <path d="M40 46Q53 34 78 40 90 46 89 64L85 82Q78 97 65 100 48 98 41 84L37 63Z" fill="${skin}" stroke="#2c2338" stroke-width="2.4"/>
    <path d="M75 44Q85 54 86 68 85 82 75 91L66 98Q82 95 88 80l3-20-8-17Z" fill="${shade}"/>
    <path d="m64 66-3 10 5 1" stroke="${shade}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
    <g fill="${hair}" stroke="#241f33" stroke-width="1.6" stroke-linejoin="round">${HAIR[style]}</g>
    <path d="${eye}" fill="none" stroke="#2d2433" stroke-width="2.5" stroke-linecap="round"/>
-   <g class="npc-blink"><circle cx="51" cy="69" r="2.1" fill="#231d2a"/><circle cx="75" cy="69" r="2.1" fill="#231d2a"/></g>
+   <g class="npc-blink"><circle cx="${51+dx}" cy="${69+dy}" r="2.1" fill="#231d2a"/><circle cx="${75+dx}" cy="${69+dy}" r="2.1" fill="#231d2a"/></g>
    ${extras}
    ${detail==="mask"?"":`<path d="${mouth}" fill="${mood==="up"?"#442436":"none"}" stroke="#592f3b" stroke-width="2" stroke-linecap="round"/>`}
-   <path d="M23 132q2-11 13-15m60 0 8 16" stroke="var(--accent)" stroke-opacity=".36" stroke-width="3" fill="none"/>
+   </g><path d="M23 132q2-11 13-15m60 0 8 16" stroke="var(--accent)" stroke-opacity=".36" stroke-width="3" fill="none"/>
+   ${work?merchantRoutine(work.motif,skin,shade,coat,work.busy):""}
   </svg>`;
 }
 function npcAvatar(actor,size="",mood="calm",id=""){
@@ -963,9 +994,9 @@ const COUNTER_CAST={
       "#c39a89",
       "#5b7697"
     ],
-    "action": "Limpando uma capa de vinil",
-    "motif": "cloth",
-    "greet": "Pois não, meu filho? Quer uma mão pra escolher o que vai na maleta?",
+    "action": "Lixando as unhas",
+    "motif": "nails",
+    "greet": "Opa, nem te vi chegar. Quer uma mão pra escolher o que vai na maleta?",
     "closed": "Já baixei a porta, meu filho. Amanhã cedo a gente garimpa com calma.",
     "bye": "Valeu, Dona Marta.",
     "boost": "Guarda esse empurrão pra hora que a roda começar a esfriar.",
@@ -1000,9 +1031,9 @@ const COUNTER_CAST={
       "#827eb7",
       "#496c89"
     ],
-    "action": "Conferindo a passagem no fone",
-    "motif": "phones",
-    "greet": "Ah, oi. Tava ouvindo a subida. Você quer achar um som pra levar a pista junto?",
+    "action": "Rolando a tela do celular",
+    "motif": "phone",
+    "greet": "Ah, oi. Deixa eu guardar o celular. Você quer achar um som pra levar a pista junto?",
     "closed": "Fechei a loja. Amanhã a gente escuta de novo, sem pressa.",
     "bye": "Valeu, Íris.",
     "boost": "Escuta a pista antes. Um empurrão na hora certa é melhor que atropelar a subida.",
@@ -1037,9 +1068,9 @@ const COUNTER_CAST={
       "#b77561",
       "#718473"
     ],
-    "action": "Carimbando capas que acabaram de chegar",
-    "motif": "stamp",
-    "greet": "Salve, DJ! Chegou caixa nova. Tá atrás de batida quebrada ou de grave pra mexer o chão?",
+    "action": "Fuçando no computador",
+    "motif": "computer",
+    "greet": "Salve, DJ! Deixa eu sair daqui. Tá atrás de batida quebrada ou de grave pra mexer o chão?",
     "closed": "Já era por hoje. Cola amanhã que ainda tem caixa pra abrir.",
     "bye": "Fechou, Quebra.",
     "boost": "Se a pista travar, um boost dá aquele tranco. Se já tá correndo, guarda pro próximo corre.",
@@ -1074,9 +1105,9 @@ const COUNTER_CAST={
       "#d5a3a2",
       "#673f62"
     ],
-    "action": "Enrolando o cabo da caixa de som",
-    "motif": "cable",
-    "greet": "Opa. Dá um segundo que esse cabo deu nó. Pronto. Vai querer pressão ou só testar a agulha?",
+    "action": "Folheando um fanzine",
+    "motif": "magazine",
+    "greet": "Opa. Só marcando onde eu parei. Vai querer pressão ou só testar a agulha?",
     "closed": "Caixa desligada, porta fechada. Amanhã tem barulho de novo.",
     "bye": "Fechou, Vera.",
     "boost": "Não gasta quando a pista já tá pegando fogo. É pra quando a chama baixar.",
@@ -1134,16 +1165,6 @@ function grooveBuy(id){
   if(!S||S.phase!=="day"||S.view!=="shop"||t?.genre!==S.shopGenre||S.owned.includes(id)||priceOf(t)>S.cash)return;
   buy(id);
 }
-function counterProp(motif){
-  const shapes={
-    cloth:'<rect x="9" y="13" width="49" height="40" rx="3" fill="#805a55" stroke="#e0a676"/><circle cx="34" cy="33" r="13" fill="#443746" stroke="#daa484"/><path class="shop-tool" d="m15 17 15-4 8 11-16 5Z" fill="#ffe2aa" stroke="#875d55"/>',
-    phones:'<path class="shop-tool" d="M17 40V28a17 17 0 0 1 34 0v12m-34-5h8v13h-8zm26 0h8v13h-8z" fill="#36404e" stroke="#a1e0eb" stroke-width="3"/><path d="M44 50q0 8 16 8" fill="none" stroke="#a1e0eb"/>',
-    stamp:'<rect x="7" y="31" width="52" height="21" rx="2" fill="#d1b57d" stroke="#6d5e4c"/><path d="M12 36h34m-34 5h14" stroke="#7f6e55"/><path class="shop-tool" d="M36 38h21v7H36zm6-3v-9q0-6 5-6t5 6v9z" fill="#bdcf89" stroke="#3e5247" stroke-width="2"/>',
-    cable:'<path class="shop-tool" d="M14 43q34 16 41-3t-17-19q-21 0-19 15t20 8q16-5 4-13T9 40" fill="none" stroke="#f4a5aa" stroke-width="3"/><path d="m8 40-5 7m39-16 7 2" stroke="#eed3a1" stroke-width="4"/>'
-  };
-  return `<svg class="work-prop prop-${motif}" viewBox="0 0 68 60" aria-hidden="true">${shapes[motif]}</svg>`;
-}
-
 function grooveRoom(seller,day,playing,voice){
   const colors=voice.disc;
   const stack=(x,y,n)=>Array.from({length:n},(_,i)=>{
@@ -1157,7 +1178,7 @@ function grooveRoom(seller,day,playing,voice){
     <path d="M9 52h25m3 0h12" stroke="#ffe2af" stroke-width="2"/>
    </g>`).join("");
   return `<div class="groove-room" data-day="${day}" data-playing="${playing}">
-   <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <svg class="groove-room-art" viewBox="0 0 900 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
      <linearGradient id="grooveWall" x2="0%" y2="100%"><stop stop-color="${voice.wall}"/><stop offset="1" stop-color="${voice.shadow}"/></linearGradient>
      <linearGradient id="grooveWindow" x2="0%" y2="100%"><stop stop-color="${day?"#91a7ae":"#292c47"}"/><stop offset="1" stop-color="${day?"#dfb38a":"#684a6d"}"/></linearGradient>
@@ -1190,8 +1211,7 @@ function grooveRoom(seller,day,playing,voice){
     <text x="176" y="375" text-anchor="middle" fill="#f9dbad" font-family="Verdana" font-size="16" letter-spacing="3">${GENRES[S.shopGenre].name.toUpperCase()}</text>
     ${stack(70,287,13)}
    </svg>
-   <button type="button" id="merchant-button" class="groove-actor" data-groove-focus="actor" data-busy="${!counterOpen}" data-npc="${seller.key}" aria-expanded="${counterOpen}" ${counterOpen?'aria-controls="counter-bubble"':""} aria-label="Conversar com ${seller.name}" onclick="counterGreet()">${npcArt(seller.key,counterOpen?"up":"calm")}</button>
-   ${counterOpen?"":counterProp(voice.motif)}
+   <button type="button" id="merchant-button" class="groove-actor" data-groove-focus="actor" data-busy="${!counterOpen}" data-npc="${seller.key}" aria-expanded="${counterOpen}" ${counterOpen?'aria-controls="counter-bubble"':""} aria-label="Conversar com ${seller.name}" onclick="counterGreet()">${npcArt(seller.key,counterOpen?"up":"calm",{motif:voice.motif,busy:!counterOpen})}</button>
    ${counterOpen?"":`<span class="counter-room-call" aria-hidden="true">Chamar ${seller.name}</span>`}
    <div class="groove-counter"><span>Escuta no balcão</span><div class="groove-player"><i></i><b></b><em></em></div></div>
   </div>`;
@@ -1229,7 +1249,7 @@ function renderShop(){
       </article>${bought&&best?`<button class="btn alt groove-next" data-groove-focus="next" onclick="grooveAsk('${grooveMode}')">Tem outro?</button>`:""}`:
       answer>=0?`<p class="groove-empty">${hasStock?"Nenhum disco disponível cabe no seu caixa agora.":"Você já tem todos os discos desta loja."}</p>`:""}`:""}
       <button class="btn alt counter-bye" onclick="counterLeave()">${voice.bye}</button>
-     </div>`:`<p class="counter-idle">${day?voice.action:"Arrumando o balcão antes de sair"}.</p><p class="counter-hint">Clique no personagem para conversar.</p>`}
+     </div>`:`<p class="counter-idle">${voice.action}.</p><p class="counter-hint">Clique no personagem para conversar.</p>`}
      <div class="groove-actions row">${day?`<button class="btn pink" onclick="setPhase('night')">Esperar a noite</button>`:`<button class="btn pink" onclick="go('venues')">Ir para as festas</button>`}</div>
     </div>
    </section>

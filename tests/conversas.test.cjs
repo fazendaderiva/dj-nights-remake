@@ -15,3 +15,18 @@ test('a troca direta de loja não está disponível no balcão',()=>{
   assert.doesNotMatch(html,/onclick="go\('shop'\)"/);
   assert.equal((html.match(/onclick="openShop\('/g)||[]).length,1);
 });
+test('os objetos da rotina fazem parte do retrato do vendedor',()=>{
+  const code=html.slice(html.indexOf('const CAST='),html.indexOf('function fmtTime('));
+  const art=vm.runInNewContext(code+'\nnpcArt');
+  const items=[['marta','nails','merchant-nail-file'],['iris','phone','merchant-phone-tap'],['quebra','computer','merchant-mouse'],['vera','magazine','merchant-page']];
+  for(const [key,motif,move] of items){
+    const busy=art(key,'calm',{motif,busy:true}),talk=art(key,'up',{motif,busy:false});
+    assert.equal((busy.match(/<svg\b/g)||[]).length,1);
+    assert.ok(busy.indexOf('data-routine="'+motif+'"')<busy.lastIndexOf('</svg>'));
+    assert.ok(busy.includes(move));
+    assert.doesNotMatch(talk,/data-routine|merchant-(?:nail-file|phone-tap|mouse|page)/);
+    assert.doesNotMatch(art(key),/data-routine/);
+  }
+  assert.match(html,/\.groove-room>\.groove-room-art\{/);
+  assert.doesNotMatch(html,/\.groove-room>svg\{/);
+});

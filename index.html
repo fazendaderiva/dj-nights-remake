@@ -366,6 +366,14 @@
     .arrival-panel .character{flex-direction:column}
   }
 
+.mix-action.mix-window{outline:2px solid var(--green);outline-offset:2px}
+  #mixTiming{min-height:2.2em;line-height:1.15}
+    .meter-stack[hidden]{display:none}
+  .gig-screen.practice-screen{grid-template-rows:minmax(0,1fr) auto auto;background:radial-gradient(ellipse at 50% 0,#342719,#0d0a10 72%)}
+  .practice-screen .clubscene{background:radial-gradient(ellipse at 50% 100%,#5c3e25,#1b1516 64%);border-color:#a87548}
+  .practice-screen .beam,.practice-screen .smoke,.practice-screen .ledwall{display:none}
+  .practice-screen .gig-reaction{top:42%;width:100%;max-width:82%}
+  .practice-screen .gig-reaction .reaction{color:#ffd49b;text-shadow:none}
 </style>
 </head>
 <body>
@@ -658,6 +666,8 @@ function renderHome(){
    <h2>${esc(S.djName)}</h2>
    <p>${S.won?"Você já é uma lenda da cidade — mas a noite continua chamando.":distinctClubWins()>=5?"O convite chegou: o <b>Mystery Club</b> abre no sábado. Prepare o set da sua vida.":`Faltam <b>${5-distinctClubWins()}</b> clube(s) vencido(s) para o convite do Mystery Club.`}</p>
    <p class="muted">Coleção: ${S.owned.length} disco(s) • Maleta: ${S.pack.length}/10 • Boosts: ${S.boosts} • Sets: ${S.gigs}</p>
+   <div class="row"><button class="btn cyan" ${S.pack.length<2?"disabled":""} onclick="startPractice()">🎛️ Ensaiar no loft</button>
+   <span class="small muted">${S.pack.length<2?"Coloque dois discos na maleta para ensaiar.":"Teste viradas sem gastar energia."}</span></div>
    <p class="small">💿 Oferta do dia: “${featured.name}” por ${money(priceOf(featured))} na ${SELLERS[featured.genre].shop}.</p>
    <div class="row"><button class="btn" onclick="go('map')">🗺️ Mapa</button><button class="btn cyan" onclick="go('pack')">🎒 Maleta</button>
    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Cair na noite</button>`:`<button class="btn pink" onclick="go('venues')">🎉 Escolher a festa</button>`}</div>
@@ -763,7 +773,19 @@ function renderVenues(){
      ${lock?`<span class="badge lock">${lock}</span>`:S.energy<6?`<span class="badge lock">🥱 Energia insuficiente — durma</span>`:""}</div></article>`}).join("")}</div></section>`;
 }
 let gigTimer=null;
-function gigVenue(){return S.venues.find(x=>x.id===gig.venueId)}
+const PRACTICE={id:"practice",type:"practice",name:"Sala de ensaio",prefs:{house:32,trance:32,dnb:32,hardcore:32},difficulty:50,known:{}};
+function gigVenue(){return gig.practice?PRACTICE:S.venues.find(x=>x.id===gig.venueId)}
+function startPractice(){
+  if(gig||S.pack.length<2)return;
+  stopPreview();
+  gig={practice:true,phase:"ready",groove:35,party:33,scores:[],played:[],currentId:null,nextId:null,deck:0,
+    currentScore:null,lastGenre:null,lastTrack:null,startedAt:0,endsAt:0,duration:0,pausedRemaining:0,silenceSince:0,boostUsed:false,
+    transitions:[],reaction:"Dois decks, sem pressão",detail:"Prepare dois discos. Na janela de virada, use o mixer ou a barra de espaço.",hostLine:"Aqui você não gasta energia nem altera sua carreira."};
+  render(false);
+}
+function endPractice(){
+  stopGigTimer();AudioBox.stop();setBeat(null);gig=null;render(false);
+}
 function crowdMood(){if(!gig||gig.phase==="silence"||gig.groove<28)return"boo";if(gig.groove<45)return"idle";if(gig.groove<68)return"dance";return"party"}
 function dancersHTML(){
   const skins=["#f2b183","#c68642","#8d5524","#ffdbac","#a0663a"],hairs=["#16051f","#3a2115","#7a4a24","#b26bff","#27e8ff","#ff2e88"],
@@ -777,7 +799,7 @@ function startGig(id){
   const host=hostFor(v);
   gig={venueId:id,phase:"arrival",groove:35,party:33,scores:[],played:[],currentId:null,nextId:null,deck:0,
     currentScore:null,lastGenre:null,lastTrack:null,startedAt:0,endsAt:0,duration:0,pausedRemaining:0,silenceSince:0,boostUsed:false,
-    reaction:"A pista está te encarando…",detail:"Prepare um disco em cada toca-discos: um toca, o outro espera a virada.",
+    transitions:[],sampleLogged:false,reaction:"A pista está te encarando…",detail:"Prepare um disco em cada toca-discos: um toca, o outro espera a virada.",
     hostLine:v.successes?`Você voltou, ${esc(S.djName)}! A galera ainda fala da última noite. Não estraga a reputação, hein?`:
       v.type==="house"?`Chegou o DJ! A casa é sua — só não deixa minha tia sentar. ${venueHint(v)}`:
       v.type==="club"?`Boa noite, ${esc(S.djName)}. A pista é exigente e o relógio não perdoa: deixa sempre o próximo disco pronto. ${venueHint(v)}`:
@@ -790,8 +812,8 @@ function cancelGig(){
   gig=null;S.view="venues";save();render();
 }
 function renderGig(){
-  const v=gigVenue(),host=hostFor(v);
-  const sceneTop=`<div class="gig-title"><div class="genre hardcore">${v.type==="house"?"Festa em casa":v.type==="club"?"Clube":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
+  const v=gigVenue(),host=gig.practice?{name:"Retorno",face:"🎧",color:"#27e8ff"}:hostFor(v);
+  const sceneTop=`<div class="gig-title"><div class="genre hardcore">${v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
   if(gig.phase==="arrival"){
     const known=Object.entries(v.known).sort((x,y)=>y[1]-x[1]);
     $("#app").innerHTML=`<section class="screen arrival-screen">
@@ -826,7 +848,7 @@ function renderGig(){
       t?`<div class="track-timer" style="color:var(--cyan)" title="duração quando entrar">${fmtTime(t.duration)}</div>`:`<div class="track-timer" style="color:#665">--:--</div>`}
     </article>`;
   };
-  $("#app").innerHTML=`<section class="screen gig-screen">
+  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":""}">
    <section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
      <div class="gig-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
      <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.32+(i%6)*.06}s;opacity:${.35+gig.groove/160}"></i>`).join("")}</div>
@@ -834,8 +856,8 @@ function renderGig(){
      <div class="beam a"></div><div class="beam b"></div>
      <div class="host-dock"><div class="avatar" style="--char:${host.color}">${host.face}</div>
        <div class="speech"><b>${host.name}:</b> “<span id="hostLine">${gig.hostLine}</span>”</div></div>
-     <div class="dancefloor mood-${crowdMood()}" id="dancefloor">${dancersHTML()}</div></section>
-   <div class="meter-stack">
+     <div class="dancefloor mood-${crowdMood()}" id="dancefloor">${gig.practice?"":dancersHTML()}</div></section>
+   <div class="meter-stack" ${gig.practice?"hidden":""}>
      <div class="groove"><i id="grooveFill" style="width:${gig.groove}%"></i><span id="grooveText">GROOVE ${Math.round(gig.groove)} / 100</span></div>
      <div class="party-meter"><i id="partyFill" style="width:${gig.party}%"></i><em style="left:${v.difficulty}%"></em>
        <span id="partyText">PARTY ${Math.round(gig.party)} / 100 • meta ${v.difficulty} • faixa ${trackNo}/6</span></div>
@@ -847,11 +869,13 @@ function renderGig(){
        ${gig.phase==="ready"?`<button class="btn pink" ${current?"":"disabled"} onclick="startSet()">▶ Soltar o som</button>
          <p class="small muted" style="margin:0">${next?"Já tem disco em espera.":"Clique em outro disco p/ deixar em espera."}</p>`:""}
        ${gig.phase==="playing"||gig.phase==="paused"?`
-         <button class="btn pink" ${next&&gig.phase==="playing"?"":"disabled"} onclick="crossfadeNow()">↔️ Virar p/ o próximo</button>
+         <button class="btn pink mix-action" id="mixAction" ${next&&gig.phase==="playing"?"":"disabled"} onclick="crossfadeNow()">Virar para o próximo</button>
+         <div id="mixTiming" class="small muted">${mixTimingLabel()}</div>
          <div class="row" style="flex-wrap:nowrap"><button class="btn alt" style="flex:1" onclick="togglePauseGig()">${gig.phase==="paused"?"▶ Continuar":"⏸ Pausar"}</button>
          <button class="btn alt" onclick="toggleSound()" title="som">${AudioBox.muted?"🔇":"🔊"}</button></div>`:""}
-       ${gig.phase==="silence"?`<p class="small" style="color:var(--pink);margin:0"><b>Vaia no silêncio!</b> Escolha um disco já.</p>`:""}
-       <button class="btn cyan" ${S.boosts>0&&!gig.boostUsed&&gig.phase!=="ready"?"":"disabled"} onclick="useBoost()">⚡ Boost (${S.boosts})</button>
+       ${gig.phase==="silence"?`<p class="small" style="color:var(--pink);margin:0"><b>${gig.practice?"Fim da faixa.":"Vaia no silêncio!"}</b> Escolha outro disco.</p>`:""}
+       ${gig.practice?`<button class="btn alt" onclick="endPractice()">Sair do ensaio</button>`:
+       `<button class="btn cyan" ${S.boosts>0&&!gig.boostUsed&&gig.phase!=="ready"?"":"disabled"} onclick="useBoost()">⚡ Boost (${S.boosts})</button>`}
        ${next&&gig.phase!=="ready"?`<button class="btn alt" onclick="removeNext()">Tirar o próximo</button>`:""}
      </article>${deckPanel(1)}</div>
    <div class="crate-row"><h3>🎒 Maleta</h3>
@@ -865,7 +889,7 @@ function renderGig(){
 }
 function prepareDecks(){gig.phase="ready";render(false)}
 function queueTrack(id){
-  if(!gig)return;
+  if(!gig||!S.pack.includes(id))return;
   if(gig.phase==="ready"){
     if(id===gig.currentId){gig.currentId=gig.nextId;gig.nextId=null}
     else if(id===gig.nextId)gig.nextId=null;
@@ -887,7 +911,7 @@ function startSet(){
 }
 function scoreTrack(t){
   const v=gigVenue(),desired=[5,6,8,9,7,10][Math.min(5,gig.scores.length)];
-  let score=v.prefs[t.genre]*1.18+t.power*3.1-Math.abs(t.energy-desired)*1.25+(Math.random()*8-4);
+  let score=v.prefs[t.genre]*1.18+t.power*3.1-Math.abs(t.energy-desired)*1.25;
   if(gig.lastGenre&&gig.lastGenre!==t.genre)score+=5;
   if(gig.lastGenre===t.genre)score-=4;
   if(gig.lastTrack===t.id)score-=13;else if(gig.played.includes(t.id))score-=7;
@@ -901,26 +925,42 @@ function crowdWords(score){
     el.style.left=(12+Math.random()*68)+"%";el.style.bottom=(120+Math.random()*70)+"px";el.style.animationDelay=(i*.28)+"s";
     scene.appendChild(el);setTimeout(()=>el.remove(),2900)});
 }
+function mixGrade(remaining,duration,bpm,auto){
+  if(auto)return {name:"Automática",party:0,groove:0};
+  const bar=240/bpm,played=duration-remaining;
+  if(played<duration*.6)return {name:"Corte cedo",party:-7,groove:-8};
+  const beat=60/bpm,beats=played/beat,offset=Math.abs(beats-Math.round(beats));
+  if(remaining<=bar*2&&offset<=.21)return {name:"Na batida",party:5,groove:5};
+  if(remaining<=bar*2)return {name:"Fora da batida",party:0,groove:-2};
+  return {name:"Virada adiantada",party:-3,groove:-4};
+}
+function mixTimingLabel(){
+  if(!gig?.nextId)return "Prepare um disco no outro deck.";
+  if(gig.phase!=="playing")return "O tempo para durante a pausa.";
+  const t=trackById(gig.currentId),remain=Math.max(0,(gig.endsAt-performance.now())/1000);
+  if(remain>480/GENRES[t.genre].bpm)return "Segure a faixa até a janela.";
+  const grade=mixGrade(remain,gig.duration,GENRES[t.genre].bpm,false);
+  return grade.party>0?"AGORA • na batida":"Janela aberta • escute a batida";
+}
 function beginTrack(id,opts={}){
-  const t=trackById(id),v=gigVenue(),host=hostFor(v),score=scoreTrack(t);
+  const t=trackById(id),score=gig.practice?50:scoreTrack(t);
   const previousDeck=gig.deck,silenceFor=gig.silenceSince?(performance.now()-gig.silenceSince)/1000:0;
   if(opts.crossfade)gig.deck=previousDeck===0?1:0;
   gig.currentId=id;gig.currentScore=score;gig.phase="playing";gig.duration=t.duration;
   gig.startedAt=performance.now();gig.endsAt=gig.startedAt+t.duration*1000;gig.silenceSince=0;
   if(opts.queued)gig.nextId=opts.queued;
-  v.known[t.genre]=Math.max(v.known[t.genre]||0,score);
-  gig.reaction=score>=82?"🔥 A pista EXPLODIU!":score>=68?"🙌 Todo mundo dançando!":score>=54?"😄 O groove está subindo":score>=42?"😐 Reação morna…":score>=28?"🥶 A galera esfriou":"🚪 Vaias na pista!";
+  gig.sampleLogged=false;
+  gig.reaction="A pista está ouvindo…";
   gig.detail=`“${t.name}” (${GENRES[t.genre].name}) está no deck ${gig.deck===0?"A":"B"} por ${fmtTime(t.duration)}. ${gig.nextId?"O próximo já está em espera — capricha na virada.":"Prepare o próximo disco antes do tempo acabar!"}`;
-  gig.hostLine=score>=68?"É ISSO! Olha essa pista, DJ!":score>=54?"Boa… continua lendo a galera.":score>=42?"Tá morno. Me surpreende na próxima.":"DJ… a galera tá olhando pra porta. Troca o rumo!";
-  if(opts.late){const silent=Math.min(12,silenceFor||4);
+  gig.hostLine="Dá um tempo para a pista sentir o disco."
+  if(gig.practice){gig.reaction="Ensaio • "+(gig.transitions.at(-1)||"primeiro disco");gig.hostLine="Ouça o encaixe. A troca automática mantém o som, mas não conta como virada na batida."}
+  if(opts.late&&!gig.practice){const silent=Math.min(12,silenceFor||4);
     gig.party=Math.max(0,gig.party-silent);gig.groove=Math.max(0,gig.groove-8);
     gig.hostLine="Finalmente! Silêncio em festa é crime, DJ."}
   if(opts.crossfade)AudioBox.crossfadeTo(t,previousDeck,2.6);
   else AudioBox.play(t,gig.deck,.9);
-  previewId=null;setBeat(t);save();render(false);ensureGigTimer();
-  const level=score>=68?2:score>=54?1:score>=42?0:-1;
-  setTimeout(()=>{if(gig&&gig.currentId===id&&gig.phase==="playing"){AudioBox.crowd(level);crowdWords(score);
-    if(score>=82)spawnConfetti(46)}},850);
+  previewId=null;setBeat(t);if(!gig.practice)save();render(false);ensureGigTimer();
+
 }
 function ensureGigTimer(){if(gigTimer)return;gigTimer=setInterval(tickGig,100)}
 function stopGigTimer(){if(gigTimer)clearInterval(gigTimer);gigTimer=null}
@@ -929,8 +969,25 @@ function tickGig(){
   if(gig.phase==="playing"){
     const remaining=(gig.endsAt-performance.now())/1000;
     const target=gig.currentScore??35;
-    gig.groove+=(target-gig.groove)*.018;
-    gig.party=Math.max(0,Math.min(100,gig.party+(gig.groove-50)/380));
+    const played=Math.max(0,gig.duration-remaining);
+    if(!gig.practice){
+      const t=trackById(gig.currentId),sampleAt=Math.min(5,gig.duration*.25);
+      gig.groove+=(target-gig.groove)*(played<sampleAt?.009:.035);
+      gig.party=Math.max(0,Math.min(100,gig.party+(gig.groove-50)/380));
+      if(played>=sampleAt&&!gig.sampleLogged){
+        const v=gigVenue();
+        v.known[t.genre]=Math.max(v.known[t.genre]||0,target);
+        gig.sampleLogged=true;
+        gig.reaction=target>=68?"A pista comprou a ideia!":target>=48?"A pista ainda está dividida.":"A pista perdeu o interesse.";
+        gig.hostLine=target>=68?"É isso! Dá para ir mais longe.":target>=48?"Boa… agora encontra o próximo disco.":"Tenta outro rumo antes que esfriem.";
+        const label=$("#gigReaction"),line=$("#hostLine");
+        if(label)label.textContent=gig.reaction;
+        if(line)line.textContent=gig.hostLine;
+        const level=target>=68?2:target>=54?1:target>=42?0:-1;
+        AudioBox.crowd(level);crowdWords(target);
+        if(target>=82)spawnConfetti(46);
+      }
+    }
     updateGigDom(remaining);
     if(remaining<=0)endCurrent(true);
   }else if(gig.phase==="silence"){
@@ -947,30 +1004,45 @@ function updateGigDom(remaining){
   if(partyFill)partyFill.style.width=gig.party+"%";
   if(partyText)partyText.textContent=`PARTY ${Math.round(gig.party)} / 100 • meta ${v.difficulty} • faixa ${Math.min(6,gig.scores.length+(gig.currentId?1:0)||1)}/6`;
   if(floor)floor.className="dancefloor mood-"+crowdMood();
+  const hint=$("#mixTiming"),action=$("#mixAction");
+  if(hint){const msg=mixTimingLabel();if(hint.textContent!==msg)hint.textContent=msg;}
+  if(action)action.classList.toggle("mix-window",hint?.textContent.startsWith("AGORA")??false);
 }
 function endCurrent(auto){
   if(!gig||gig.phase!=="playing"||!gig.currentId)return;
   const finished=gig.currentId,score=gig.currentScore,remaining=Math.max(0,(gig.endsAt-performance.now())/1000);
   const elapsedFraction=1-remaining/gig.duration;
-  gig.scores.push(score);gig.played.push(finished);
+  if(!gig.practice){gig.scores.push(Math.round(score*Math.min(1,elapsedFraction/.72)));gig.played.push(finished);}
   gig.lastGenre=trackById(finished).genre;gig.lastTrack=finished;gig.currentId=null;gig.currentScore=null;
-  if(gig.scores.length>=6){finishGig();return}
+  if(!gig.practice&&gig.scores.length>=6){finishGig();return}
   if(gig.nextId){
     const next=gig.nextId;gig.nextId=null;
-    if(auto){gig.party=Math.min(100,gig.party+2);gig.groove=Math.min(100,gig.groove+2)}
-    else if(remaining<=6){gig.party=Math.min(100,gig.party+3);gig.groove=Math.min(100,gig.groove+3)}
-    else if(elapsedFraction<.4){gig.party=Math.max(0,gig.party-4);gig.groove=Math.max(0,gig.groove-6);
-      setTimeout(()=>AudioBox.crowd(-1),500)}
+    const grade=mixGrade(remaining,gig.duration,GENRES[trackById(finished).genre].bpm,auto);
+    if(gig.practice)gig.transitions[0]=grade.name;else gig.transitions.push(grade.name);
+    if(!gig.practice){
+      gig.party=Math.max(0,Math.min(100,gig.party+grade.party));
+      gig.groove=Math.max(0,Math.min(100,gig.groove+grade.groove));
+    }
     beginTrack(next,{crossfade:true});
+    if(!gig.practice){
+      gig.detail=grade.name+" • "+gig.detail;
+      const detail=$("#gigDetail");if(detail)detail.textContent=gig.detail;
+      if(grade.party<0)AudioBox.crowd(-1);
+    }
   }else{
     gig.phase="silence";gig.silenceSince=performance.now();AudioBox.stopChannel(gig.deck,1.2);setBeat(null);
-    gig.reaction="🔇 SILÊNCIO… E VAIA!";
-    gig.detail="O disco acabou e não tinha nenhum em espera. Escolha outro agora — cada segundo custa party meter.";
+    gig.reaction=gig.practice?"O disco acabou":"🔇 SILÊNCIO… E VAIA!";
+    gig.detail=gig.practice?"Escolha outro disco para seguir ensaiando.":"O disco acabou e não tinha nenhum em espera. Cada segundo custa party meter.";
     gig.hostLine="DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
-    save();render(false);ensureGigTimer();AudioBox.crowd(-1);crowdWords(10);
+    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);crowdWords(10);}
   }
 }
 function crossfadeNow(){if(gig&&gig.phase==="playing"&&gig.nextId)endCurrent(false)}
+document.addEventListener("keydown",event=>{
+  if(event.code!=="Space"||event.repeat||!gig?.nextId||gig.phase!=="playing"||event.defaultPrevented)return;
+  if(event.target.closest?.("input,button,textarea,select,a,[contenteditable]"))return;
+  event.preventDefault();crossfadeNow();
+});
 function togglePauseGig(){
   if(!gig)return;
   if(gig.phase==="playing"){gig.pausedRemaining=Math.max(0,gig.endsAt-performance.now());gig.phase="paused";
@@ -979,7 +1051,7 @@ function togglePauseGig(){
     if(AudioBox.ctx)AudioBox.ctx.resume();render(false);ensureGigTimer()}
 }
 function useBoost(){
-  if(!gig||S.boosts<=0||gig.boostUsed||gig.phase==="ready")return;
+  if(!gig||gig.practice||S.boosts<=0||gig.boostUsed||gig.phase==="ready")return;
   S.boosts--;gig.boostUsed=true;gig.groove=Math.min(100,gig.groove+11);gig.party=Math.min(100,gig.party+6);
   gig.reaction="⚡ BOOST NA PISTA!";gig.hostLine="Aí sim! A galera acordou de novo!";
   AudioBox.crowd(2);save();render(false);crowdWords(90);spawnConfetti(34);
@@ -1003,13 +1075,14 @@ function finishGig(){
     if(v.type==="mystery"){S.won=true;extra+=`<p style="font-size:20px">👑 <b>VOCÊ É UM DJ GOD.</b> A cidade inteira sabe seu nome agora. Continue tocando pelo prazer — sem paywall, para sempre.</p>`}
   }
   const title=success?(avg>=78?"Você foi ABSURDO!! 🔥":avg>=65?"Você foi ótimo! 🙌":"Você mandou bem! 😄"):(avg>=40?"Foi melhor que nada… 😐":"A pista não perdoou. 🥶");
-  const scores=gig.scores.join(" • "),party=Math.round(gig.party);
+  const scores=gig.scores.join(" • "),party=Math.round(gig.party),mixes=gig.transitions.join(" · ");
   AudioBox.crowd(success?(avg>=68?2:1):-1);
   gig=null;save();
   showModal(title,`<div class="character"><div class="avatar" style="--char:${host.color}">${host.face}</div>
     <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado."}”</p></div></div>
     <p><b>${v.name}</b> — party meter final <b>${party}/100</b> (meta ${v.difficulty}).</p>
     <p>Faixas: <b>${scores}</b> (média ${avg.toFixed(0)}/100)</p>
+    ${mixes?`<p>Viradas: <b>${mixes}</b></p>`:""}
     <p>💵 Cachê: <b>${money(pay)}</b> &nbsp; ⭐ Respeito: <b>${respectDelta>=0?"+":""}${respectDelta}</b></p>${extra}
     <div class="row">${S.energy>=6?`<button class="btn pink" onclick="closeModal()">🌙 Continuar a noite — energia ${S.energy}/15, dá outro set</button>`:`<span class="badge lock">🥱 Energia ${S.energy}/15 — sem fôlego para outro set</span>`}
     <button class="btn" onclick="closeModal();sleep(true)">🌅 Dormir e acordar no dia ${S.day+1}</button></div>`);

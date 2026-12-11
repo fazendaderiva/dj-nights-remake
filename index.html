@@ -430,14 +430,14 @@
   body:has(.laje-scene):before,body[data-screen="shop"]:before{opacity:.07}
   .laje-scene[data-paused="true"] .laje-person{animation-play-state:paused}
   @media(max-width:760px){
-    .laje-gig .deck-console{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .laje-gig .mixer{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
-    .laje-gig .mixer .crossfader,.laje-gig .mixer #mixTiming,.laje-gig .mixer .row{grid-column:1/-1}
-    .laje-gig .mixer .crossfader{margin:3px 3px 0}
-    .laje-gig #mixTiming{min-height:0;text-align:center}
-    .laje-gig .mixer #mixAction{grid-column:1/-1}
-    .laje-gig .mixer .btn{min-height:30px}
-    .laje-gig .groove span,.laje-gig .party-meter span{font-size:8px;white-space:nowrap;letter-spacing:0}
+    :is(.laje-gig,.porao-gig) .deck-console{grid-template-columns:repeat(2,minmax(0,1fr))}
+    :is(.laje-gig,.porao-gig) .mixer{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+    :is(.laje-gig,.porao-gig) .mixer .crossfader,:is(.laje-gig,.porao-gig) .mixer #mixTiming,:is(.laje-gig,.porao-gig) .mixer .row{grid-column:1/-1}
+    :is(.laje-gig,.porao-gig) .mixer .crossfader{margin:3px 3px 0}
+    :is(.laje-gig,.porao-gig) #mixTiming{min-height:0;text-align:center}
+    :is(.laje-gig,.porao-gig) .mixer #mixAction{grid-column:1/-1}
+    :is(.laje-gig,.porao-gig) .mixer .btn{min-height:30px}
+    :is(.laje-gig,.porao-gig) .groove span,:is(.laje-gig,.porao-gig) .party-meter span{font-size:8px;white-space:nowrap;letter-spacing:0}
     .laje-scene .laje-reaction p{display:none}
     .laje-gig .laje-readout{right:8px;top:54px}
     .laje-scene .laje-reaction{top:78px}
@@ -547,6 +547,54 @@
     .counter-float .counter-bubble{max-height:none;overflow:visible}
   }
 
+  body:has(.porao-scene):before{opacity:.07}
+  .porao-arrival,.porao-gig{background:radial-gradient(ellipse at 56% 6%,#593943,#171523 72%);color:#f8e7cc}
+  .porao-scene{isolation:isolate;background:#45313c;border:1px solid #a87766}
+  .porao-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .porao-scene .gig-title{background:#2d2535e8;border:1px solid #a77c6b;border-radius:5px;box-shadow:3px 3px #241e2f}
+  .porao-scene .gig-title h2{color:#ffe0b3}
+  .porao-readout{position:absolute;right:10px;top:12px;z-index:8;padding:5px 8px;background:#302837eb;border:1px solid #a97762;border-radius:4px;color:#f6d4ae;font-size:10px;letter-spacing:.08em}
+  .porao-readout b{color:#ffbf82;text-transform:uppercase;margin-right:7px}
+  .porao-scene[data-mood="silent"] .porao-readout{color:#ffb3a0}
+  .porao-scene[data-mood="hot"] .porao-readout{background:#603e41}
+  .porao-scene .porao-reaction{top:60px;width:min(430px,63%);padding:5px 9px;background:#282133d9;border:1px solid #976651;border-radius:5px}
+  .porao-scene .porao-reaction .reaction{font-size:clamp(14px,2vw,25px);color:#ffe3be;text-shadow:1px 2px #251e2d}
+  .porao-scene .porao-reaction p{font-size:10px;color:#f9e2cf}
+  .porao-person{transform-box:fill-box;transform-origin:50% 75%;animation:porao-step calc(var(--beat)*2) var(--offset) ease-in-out infinite alternate;animation-play-state:paused}
+  .porao-scene[data-mood="warming"] .porao-person:not(.porao-late),.porao-scene[data-mood="hot"] .porao-person{animation-play-state:running}
+  .porao-scene[data-mood="hot"] .porao-person{animation-duration:var(--beat)}
+  .porao-scene[data-paused="true"] .porao-person{animation-play-state:paused}
+  @keyframes porao-step{from{transform:rotate(calc(var(--sway)*-.6))}to{transform:rotate(var(--sway)) translateY(-3px)}}
+  .porao-light{transition:opacity .4s}.porao-scene[data-mood="silent"] .porao-light{opacity:.27}.porao-scene[data-mood="cold"] .porao-light{opacity:.6}
+  .porao-host{position:absolute;left:10px;bottom:8px;z-index:8;display:flex;align-items:end;gap:6px;width:min(390px,58%);pointer-events:none}
+  .porao-host .npc-portrait{flex:0 0 56px;width:56px;height:62px}
+  .porao-host>div:last-child{padding:6px 8px;background:#2a2335ef;border:1px solid #99746a;border-radius:5px;font-size:11px;color:#f7e2ca}
+  .porao-host b,.porao-bubble b{color:#ffbf82}.porao-host p,.porao-bubble p{margin:3px 0;line-height:1.33}
+  .porao-door-npc{position:absolute;right:12%;bottom:8%;z-index:8;width:min(260px,39%);height:66%}
+  .porao-call{position:absolute;right:0;bottom:15%;width:min(155px,100%);height:auto;aspect-ratio:126/146;background:transparent;padding:0;border:0;cursor:pointer}
+  .porao-call .npc-art{display:block;width:100%;height:100%;filter:drop-shadow(4px 6px 0 #291e31a8)}
+  .porao-call:focus-visible{outline:2px solid #ffe5ae;outline-offset:1px;border-radius:6px}
+  .porao-call .merchant-knob{transform-box:fill-box;transform-origin:80% 70%;animation:porao-check 3.2s ease-in-out infinite}
+  @keyframes porao-check{0%,24%,76%,100%{transform:rotate(0)}45%,60%{transform:rotate(-12deg) translateX(-1px)}}
+  .porao-sound-rack{position:absolute;right:0;bottom:0;width:min(162px,100%);height:20%;background:repeating-linear-gradient(0deg,#37313b 0 6px,#413844 7px 9px);border:2px solid #83695d;border-top:5px solid #be8c63;border-radius:4px;box-shadow:0 6px #262131;pointer-events:none}
+  .porao-call-hint{position:absolute;bottom:0;right:5%;padding:5px 8px;background:#2b2432ee;border:1px solid #b99576;border-radius:4px;color:#ffe7be;font-size:10px;letter-spacing:.08em;pointer-events:none}
+  .porao-bubble{position:absolute;right:min(152px,76%);bottom:24%;width:min(280px,42vw);padding:8px 10px;background:#292134f2;border:1px solid #ab7960;border-radius:5px;color:#ffebd6;font-size:12px;box-shadow:3px 4px #241c2d}
+  .porao-bubble:focus{outline:2px solid #e4be8b}
+  .porao-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f7e2c9;background:linear-gradient(150deg,#493842,#2b2536);border-color:#9f756a}
+  .porao-entry p{margin:5px 0 0;font-size:12px}
+  @media(max-width:760px){
+    .porao-readout{top:51px;right:7px;font-size:8px;padding:4px 5px}
+    .porao-scene .porao-reaction{top:75px;width:91%;max-width:91%}
+    .porao-scene .porao-reaction p{display:none}
+    .porao-host{width:79%;bottom:5px;left:6px}
+    .porao-host .npc-portrait{flex:0 0 40px;width:40px;height:48px}
+    .porao-door-npc{right:7%}
+    .porao-bubble{right:83%;width:49vw;font-size:11px}
+    .porao-entry{align-items:flex-start;flex-direction:column}
+  }
+  @media(max-height:590px){.porao-host .npc-portrait,.porao-scene .porao-reaction p{display:none}.porao-host>div:last-child{font-size:10px}}
+  @media(prefers-reduced-motion:reduce){.porao-person,.porao-call .merchant-knob{animation:none}.porao-light{transition:none}}
+
 </style>
 </head>
 <body>
@@ -605,6 +653,7 @@ const CLUB_HOSTS=[
  ["Clara","clara","curadora"],["Breno","breno","dono da sala"]
 ];
 function hostFor(v){
+  if(v.id===PORAO_ID)return{name:"Tio Zé",key:"ze",role:"anfitrião do porão",color:"#deb07c"};
   if(v.type==="mystery")return{name:"A Figura Mascarada",key:"mystery",role:"guardiã do Mystery Club",color:"#7a4dff"};
   const n=parseInt(v.id.replace(/\D/g,""),10)-1;
   const h=v.type==="club"?CLUB_HOSTS[n%CLUB_HOSTS.length]:HOST_PEOPLE[n%HOST_PEOPLE.length];
@@ -655,6 +704,7 @@ function merchantRoutine(motif,skin,shade,coat,busy){
   const crt=`<g stroke="#2b2839" stroke-width="1.6"><path d="M22 111h10l1 8h7v3H14v-3h8Z" fill="#777a76"/><path d="M7 87h35l6 4-4 20H9l-3-5Z" fill="#a7a5a0"/><path d="M10 90h27l3 3-2 14H11Z" fill="#354448"/><path d="M13 94h19m-19 4h17m-17 4h8" stroke="#acd6aa" stroke-width="1.2"/>${busy?'<path class="merchant-cursor" d="M25 102h4" stroke="#dbf6ae" stroke-width="1.8"/>':""}</g>`;
   if(!busy)return motif==="computer"?crt:motif==="magazine"?'<path d="M55 116l37-7 10 5-35 8Z" fill="#ca8992" stroke="#463040" stroke-width="1.8"/>':"";
   const routines={
+    soundcheck:`${arm("M96 110l-9 15-15-8")}<rect x="39" y="106" width="42" height="22" rx="3" fill="#534752" stroke="#292333" stroke-width="2"/><path d="M45 110h14m-14 5h14m-14 5h13" stroke="#caa377" stroke-width="1.5"/><circle cx="73" cy="116" r="4" fill="#eab780"/><g class="merchant-knob">${hand(75,115,-42)}</g>`,
     nails:`${arm("M31 111l15 8 13-13")}${hand(61,103,-35)}
       ${arm("M100 111l-9 8-14-12")}<g class="merchant-nail-file"><path d="M56 103q0-1 2-2l26-5 1 3-28 6Z" fill="#f3ca8f" stroke="#725049" stroke-width="1.1"/><path d="M59 103l12-2" stroke="#ffecbd" stroke-width="1"/>${hand(82,103,-47)}</g>`,
     phone:`${arm("M31 111l18 9 14-14")}${hand(64,107,-28)}
@@ -758,7 +808,7 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
    ch.gain.gain.setValueAtTime(fade?0:volume,this.ctx.currentTime);
    if(fade)ch.gain.gain.linearRampToValueAtTime(volume,this.ctx.currentTime+fade);
    const spb=60/GENRES[track.genre].bpm/4;
-   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);if(room==="laje")this.lajePhrase(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
+   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);if(room==="laje")this.lajePhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="porao")this.poraoPhrase(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
  stopChannel(channel=0,fade=0){const ch=this.channels[channel];if(!ch)return;
    if(fade&&this.ctx){ch.gain.gain.cancelScheduledValues(this.ctx.currentTime);
      ch.gain.gain.setValueAtTime(ch.gain.gain.value,this.ctx.currentTime);
@@ -784,6 +834,13 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
        this.noise(t,.055+Math.random()*.05,level===0?.018:.055,1700+Math.random()*900,this.master,"bandpass")}
      if(level===2)for(let i=0;i<10;i++){const t=now+Math.random()*1.5;
        this.tone(t,620+Math.random()*520,.28,"triangle",.035,900+Math.random()*500)}}},
+ poraoPhrase(step,t,dest,tr){
+   const s=step%16,bar=step>>4,root=[55,49,58.27,65.41][tr.seed%4];
+   if(tr.genre==="house"&&[3,11,14].includes(s))this.tone(t,root*(bar%2?3:2.5),.21,"triangle",.062,null,dest);
+   else if(tr.genre==="trance"&&s===8)this.tone(t,root*(bar%2?6:4),.4,"sine",.046,null,dest);
+   else if(tr.genre==="dnb"&&[3,13].includes(s))this.tone(t,root*2,.18,"triangle",.075,root*1.5,dest);
+   else if(tr.genre==="hardcore"&&bar%2&&s===10)this.tone(t,root*2,.15,"sawtooth",.043,root,dest);
+ },
  lajePhrase(step,t,dest,tr){
    const sixteenth=step%16,bar=step>>4,root=[110,98,116.54,130.81][tr.seed%4];
    const triad=bar<2?[1,1.189,1.498]:[1.122,1.335,1.682];
@@ -1290,6 +1347,7 @@ function renderPack(){
 }
 
 function venueHint(v){
+  if(v.id===PORAO_ID)return "Aqui o grave entra aos poucos. Vale falar com o Tio Zé antes de abrir o set.";
   const sorted=Object.keys(GENRES).sort((a,b)=>v.prefs[b]-v.prefs[a]);
   return `Boato da porta: a galera curte ${GENRES[sorted[0]].clue}… ou talvez ${GENRES[sorted[1]].clue}.`;
 }
@@ -1427,11 +1485,122 @@ function lajeAdvice(){
   render(false);
 }
 
+/* ===== Porão do Tio Zé: começar baixo, subir junto ===== */
+const PORAO_ID="house7";
+const PORAO_STEPS=[
+  {label:"Chegada",energy:[3,4],taste:{house:1,trance:.85,dnb:.60,hardcore:.49}},
+  {label:"Esquenta",energy:[5,6],taste:{house:.92,trance:1,dnb:.88,hardcore:.69}},
+  {label:"Pico",energy:[7,8],taste:{house:.84,trance:.94,dnb:1.04,hardcore:1.02}}
+];
+function poraoStep(index){return PORAO_STEPS[Math.min(2,Math.floor(Math.max(0,index)/2))]}
+function poraoTrackScore(track,index,lastGenre,lastTrack,played){
+  const step=poraoStep(index),desired=step.energy[index%2];
+  let score=49+(step.taste[track.genre]-.8)*36+track.power*3.5-Math.abs(track.energy-desired)*4;
+  if(index<2&&track.energy>=8)score-=16;
+  if(index<2&&track.genre==="hardcore")score-=10;
+  if(index>=4&&lastGenre&&lastGenre!==track.genre)score+=4;
+  if(lastGenre===track.genre)score-=4;
+  if(lastTrack===track.id)score-=13;else if(played.includes(track.id))score-=7;
+  return Math.max(2,Math.min(100,Math.round(score)));
+}
+function poraoMood(phase,groove){
+  if(phase==="silence")return "silent";
+  if(phase==="ready"||phase==="arrival")return "waiting";
+  return groove<40?"cold":groove<63?"warming":"hot";
+}
+const PORAO_READOUT={waiting:"Conversa baixa",silent:"A caixa calou",cold:"A roda recuou",warming:"Pés marcando",hot:"A roda fechou"};
+function poraoReaction(track,index,score){
+  const first=index<2;
+  if(first&&(track.energy>=8||track.genre==="hardcore"))return ["O grave bateu antes da hora.","Ouviu a conversa voltar? Baixa a mão agora, que ainda dá pra trazer a turma."];
+  if(score>=62)return first?["A primeira roda se formou.","Isso. Primeiro faz o pé marcar. A hora de subir ainda vem."]:
+    index<4?["A roda começou a fechar.","Agora sim. Na próxima, dá pra puxar um disco com mais pressão."]:
+      ["O porão inteiro entrou no compasso.","Viu? Guardar o peso pro fim deu espaço pra turma vir junto."];
+  if(score>=48)return ["Uma parte ficou no ritmo.","Tem gente chegando na roda. Experimenta variar a próxima sem dar um salto."];
+  return ["A turma abriu espaço no meio.","Esse disco não pegou. Volta pro balanço e observa quem fica."];
+}
+function poraoAsk(){
+  if(gig?.venueId!==PORAO_ID||gig.phase!=="arrival"||gig.askedHost)return;
+  gig.askedHost=true;
+  gig.hostLine="Ô, DJ. Começa com um House mais manso. Um Trance sem pressa também entra. Quando o pessoal largar as cadeiras e os pés começarem a bater, aí sim dá pra chamar o grave.";
+  render(false);requestAnimationFrame(()=>$("#poraoGreeting")?.focus({preventScroll:true}));
+}
+
+function poraoLiveMood(){
+  const phase=gig.scores.length===0&&!gig.sampleLogged&&gig.phase==="playing"?"ready":gig.phase;
+  return poraoMood(phase,gig.groove);
+}
+function poraoStage(title,arrival){
+  const group=[
+    [220,285,.70,"#945b4a","#53696a"],[339,267,.68,"#c88869","#7d575c"],
+    [408,298,.91,"#d9a17b","#766a42"],[493,277,.69,"#875447","#775c77"],
+    [563,305,.96,"#b8795d","#4e6871"],[650,285,.77,"#deb391","#66506c"],
+    [725,306,.89,"#99604b","#986448"],[824,274,.67,"#ba7d66","#4b7370"],
+    [938,301,.9,"#9c654f","#75516b"]
+  ];
+  const people=group.filter(([x])=>!arrival||x<765).map(([x,y,k,skin,coat],i)=>`<g transform="translate(${x} ${y}) scale(${k})">
+   <g class="porao-person ${i%2?"porao-late":""}" style="--offset:-${i*.13}s;--sway:${i%2?6:-6}deg">
+    <ellipse cx="0" cy="51" rx="25" ry="5" fill="#171923" opacity=".53"/>
+    <path d="m-10 18-9 30m28-31 8 30" fill="none" stroke="${i%3===0?"#4d454d":"#383746"}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M-13-10q12-8 26 0l4 35q-18 7-34 0Z" fill="${coat}" stroke="#282333" stroke-width="2"/>
+    <path d="M-13-7-21 10l${i%2?13:7} 5m19-22 9 13-9 9" stroke="${skin}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M-11-30q4-10 14-10 12 3 12 16-3 12-13 13-11 0-14-11Z" fill="${skin}" stroke="#292433" stroke-width="2"/>
+    <path d="${i%3===0?"M-12-26q-4-15 12-17 12 0 16 12l-7 4-4-7-16 8Z":i%3===1?"M-12-27q-5-18 11-18 15 0 17 12l7 5-10 3-7-7-18 5Z":"M-13-24q-4-17 12-18 17-1 16 16l-6-3-5-9-14 11Z"}" fill="#2b2538"/>
+    <path d="M-5-24h2m8-1h2" stroke="#322537" stroke-width="2" stroke-linecap="round"/>
+   </g></g>`).join("");
+  return `<section class="clubscene porao-scene" id="clubscene" data-mood="${poraoLiveMood()}" data-paused="${gig.phase==="paused"}">
+   <svg class="porao-art" viewBox="0 0 1160 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="poraoWall" x2="0%" y2="100%"><stop stop-color="#493846"/><stop offset="1" stop-color="#754944"/></linearGradient>
+      <linearGradient id="poraoFloor" x2="0%" y2="100%"><stop stop-color="#694f4a"/><stop offset="1" stop-color="#352b38"/></linearGradient>
+      <pattern id="poraoBrick" width="66" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h66m-33 0v14m0 14v-7M0 14h66" fill="none" stroke="#40313f" stroke-width="2" opacity=".52"/></pattern>
+      <radialGradient id="poraoLight"><stop stop-color="#f4b16d" stop-opacity=".45"/><stop offset="1" stop-color="#cf7d5b" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M0 0h1160v317H0z" fill="url(#poraoWall)"/>
+    <path d="M0 32h1160v263H0z" fill="url(#poraoBrick)"/>
+    <path d="M0 227h1160v153H0z" fill="url(#poraoFloor)"/>
+    <path d="M0 237h1160M0 275h1160M0 337h1160M87 380l316-153m-122 153 219-153m79 0-16 153m110-153 121 153m-49-153 271 153" fill="none" stroke="#ae7767" stroke-opacity=".31" stroke-width="2"/>
+    <path d="M0 0h1160v43H0z" fill="#2b2537"/><path d="M0 37h1160v12H0z" fill="#604547"/><path d="M0 73h1160" stroke="#3a303c" stroke-width="8"/>
+    <path d="M18 57h170v173H18z" fill="#292735" stroke="#997261" stroke-width="4"/>
+    <path d="M26 83h53v22h23v23h26v23h22v23h32v56H26z" fill="#423440"/>
+    <path d="M26 83h53v22h23v23h26v23h22v23h32" fill="none" stroke="#b89476" stroke-width="4"/>
+    <path d="M38 84 177 172" stroke="#755f59" stroke-width="4"/>
+    <ellipse class="porao-light" cx="572" cy="158" rx="390" ry="150" fill="url(#poraoLight)"/>
+    <path d="M302 47v27m267-27v35m268-35v27" stroke="#211e2b" stroke-width="5"/>
+    <path d="M280 74h44l13 13h-70zm268 8h43l14 13h-71zm268-8h43l14 13h-71z" fill="#d69c68" stroke="#5a3e42" stroke-width="3"/>
+    <rect x="462" y="122" width="240" height="40" rx="4" fill="#3a333b" stroke="#ab7c62" stroke-width="2"/>
+    <text x="582" y="147" fill="#f0c494" text-anchor="middle" font-family="Verdana" font-size="15" letter-spacing="4">SOM DE PORÃO</text>
+    <g fill="#282631" stroke="#a17b6b" stroke-width="3">
+      <rect x="208" y="145" width="73" height="113" rx="5"/><rect x="902" y="132" width="100" height="123" rx="5"/>
+      <circle cx="245" cy="218" r="25" fill="#201f2b"/><circle cx="245" cy="166" r="12" fill="#242231"/><circle cx="952" cy="208" r="31" fill="#201f2b"/><circle cx="952" cy="151" r="10" fill="#242231"/>
+    </g>
+    <path d="M54 262h104v19H54zm9 18h7v56h-7zm78 0h7v56h-7zM1017 253h95v17h-95zm5 17h8v55h-8zm75 0h8v55h-8z" fill="#66504c" stroke="#38303b" stroke-width="3"/>
+    <path d="M261 258q113 38 63 60t-175 10m811-73q-123 41-95 54t148 9" fill="none" stroke="#2b2733" stroke-width="4" stroke-linecap="round"/>
+    ${people}
+   </svg>${title}
+   ${arrival?`<div class="porao-door-npc">
+     <button class="porao-call" type="button" aria-label="Chamar Tio Zé" aria-expanded="${Boolean(gig.askedHost)}" onclick="poraoAsk()">${npcArt("ze",gig.askedHost?"up":"calm",{motif:"soundcheck",busy:!gig.askedHost})}</button><div class="porao-sound-rack" aria-hidden="true"></div>
+     ${gig.askedHost?`<div id="poraoGreeting" class="porao-bubble" tabindex="-1"><b>Tio Zé</b><p>${gig.hostLine}</p></div>`:'<span class="porao-call-hint">Chamar Tio Zé</span>'}
+   </div>`:`<div class="porao-readout"><b id="poraoStep">${poraoStep(gig.scores.length).label}</b><span id="poraoMood">${PORAO_READOUT[poraoLiveMood()]}</span></div>
+   <div class="gig-reaction porao-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
+   <div class="porao-host">${npcAvatar(hostFor(gigVenue()),"",gig.sampleLogged&&gig.currentScore>=62?"up":gig.phase==="silence"?"down":"calm","poraoLiveNpc")}<div><b>Tio Zé</b><p id="hostLine">${gig.hostLine}</p></div></div>`}
+  </section>`;
+}
+function renderPoraoArrival(title,v){
+  const known=Object.keys(v.known).sort((a,b)=>v.known[b]-v.known[a]);
+  $("#app").innerHTML=`<section class="screen arrival-screen porao-arrival">
+   ${poraoStage(title,true)}
+   <section class="arrival-panel porao-entry">
+    <div><div class="genre house">Festa em casa · Meta ${v.difficulty}</div><p>${gig.askedHost?"Leve o recado do Tio Zé para os decks.":"Tio Zé está testando o som. Chame-o se quiser saber como a turma costuma começar."}</p>${known.length?`<p class="small muted">Caderninho: ${known.map(k=>GENRES[k].name).join(" · ")}. Aqui, o momento da faixa muda a reação.</p>`:""}</div>
+    <div class="row"><button class="btn pink" onclick="prepareDecks()">Assumir os toca-discos</button><button class="btn alt" onclick="cancelGig()">Voltar sem tocar</button></div>
+   </section></section>`;
+}
+
 function renderGig(){
   const v=gigVenue(),host=gig.practice?{name:"Retorno",color:"#27e8ff"}:hostFor(v);
-  const featured=v.id==="house1";
-  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
+  const featured=v.id==="house1",basement=v.id===PORAO_ID;
+  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
   if(gig.phase==="arrival"){
+    if(basement)return renderPoraoArrival(sceneTop,v);
     const known=Object.entries(v.known).sort((x,y)=>y[1]-x[1]);
     $("#app").innerHTML=`<section class="screen arrival-screen ${featured?"laje-arrival":""}">
      ${featured?lajeStage(sceneTop,true):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
@@ -1466,8 +1635,8 @@ function renderGig(){
       t?`<div class="track-timer" style="color:var(--cyan)" title="duração quando entrar">${fmtTime(t.duration)}</div>`:`<div class="track-timer" style="color:#665">--:--</div>`}
     </article>`;
   };
-  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":""}">
-   ${featured?lajeStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
+  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":""}">
+   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
      <div class="gig-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
      <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.32+(i%6)*.06}s;opacity:${.35+gig.groove/160}"></i>`).join("")}</div>
      <div class="smoke" style="left:2%;bottom:70px"></div><div class="smoke" style="right:2%;bottom:100px;animation-delay:-4s"></div>
@@ -1528,6 +1697,7 @@ function startSet(){
   beginTrack(first,{queued});
 }
 function scoreTrack(t){
+  if(gig.venueId===PORAO_ID)return poraoTrackScore(t,gig.scores.length,gig.lastGenre,gig.lastTrack,gig.played);
   const v=gigVenue(),desired=[5,6,8,9,7,10][Math.min(5,gig.scores.length)];
   let score=v.prefs[t.genre]*1.18+t.power*3.1-Math.abs(t.energy-desired)*1.25;
   if(gig.lastGenre&&gig.lastGenre!==t.genre)score+=5;
@@ -1575,7 +1745,7 @@ function beginTrack(id,opts={}){
   if(opts.late&&!gig.practice){const silent=Math.min(12,silenceFor||4);
     gig.party=Math.max(0,gig.party-silent);gig.groove=Math.max(0,gig.groove-8);
     gig.hostLine="Finalmente! Silêncio em festa é crime, DJ."}
-  const room=gig.venueId==="house1"?"laje":"";
+  const room=gig.venueId==="house1"?"laje":gig.venueId===PORAO_ID?"porao":"";
   if(opts.crossfade)AudioBox.crossfadeTo(t,previousDeck,2.6,room);
   else AudioBox.play(t,gig.deck,.9,0,room);
   previewId=null;setBeat(t);if(!gig.practice)save();render(false);ensureGigTimer();
@@ -1604,13 +1774,18 @@ function tickGig(){
         if(line)line.textContent=gig.hostLine;
         const level=target>=68?2:target>=54?1:target>=42?0:-1;
         AudioBox.crowd(level);
-        if(v.id!=="house1")crowdWords(target);
+        if(v.id===PORAO_ID){
+          [gig.reaction,gig.hostLine]=poraoReaction(t,gig.scores.length,target);
+          if(label)label.textContent=gig.reaction;
+          if(line)line.textContent=gig.hostLine;
+          const npc=$("#poraoLiveNpc");if(npc)npc.innerHTML=npcArt("ze",target>=62?"up":target<48?"down":"calm");
+        }else if(v.id!=="house1")crowdWords(target);
         else {
           gig.hostLine=target>=68?"Olha a fileira de trás. Até quem só veio conversar levantou.":target>=48?"Os da frente compraram. O fundo ainda está parado; experimenta mudar o peso.":"Perdemos a roda perto da caixa. Muda a textura, não só o volume.";
           if(line)line.textContent=gig.hostLine;
           const npc=$("#liveNpc");if(npc)npc.innerHTML=npcArt("rafa",lajeHostMood());
         }
-        if(target>=82)spawnConfetti(46);
+        if(target>=82&&v.id!==PORAO_ID)spawnConfetti(46);
       }
     }
     updateGigDom(remaining);
@@ -1633,6 +1808,11 @@ function updateGigDom(remaining){
     const stage=$("#clubscene"),readout=$("#lajeReadout"),mood=lajeMood(gig.phase,gig.groove);
     if(stage&&stage.dataset.mood!==mood)stage.dataset.mood=mood;
     if(readout&&readout.textContent!==LAJE_READOUT[mood])readout.textContent=LAJE_READOUT[mood];
+  }
+  if(v.id===PORAO_ID){
+    const stage=$("#clubscene"),readout=$("#poraoMood"),mood=poraoLiveMood();
+    if(stage&&stage.dataset.mood!==mood)stage.dataset.mood=mood;
+    if(readout&&readout.textContent!==PORAO_READOUT[mood])readout.textContent=PORAO_READOUT[mood];
   }
   const hint=$("#mixTiming"),action=$("#mixAction");
   if(hint){const msg=mixTimingLabel();if(hint.textContent!==msg)hint.textContent=msg;}
@@ -1661,10 +1841,10 @@ function endCurrent(auto){
     }
   }else{
     gig.phase="silence";gig.silenceSince=performance.now();AudioBox.stopChannel(gig.deck,1.2);setBeat(null);
-    gig.reaction=gig.practice?"O disco acabou":"🔇 SILÊNCIO… E VAIA!";
+    gig.reaction=gig.practice?"O disco acabou":gig.venueId===PORAO_ID?"A caixa calou.":"🔇 SILÊNCIO… E VAIA!";
     gig.detail=gig.practice?"Escolha outro disco para seguir ensaiando.":"O disco acabou e não tinha nenhum em espera. Cada segundo custa party meter.";
-    gig.hostLine="DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
-    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);if(gig.venueId!=="house1")crowdWords(10);}
+    gig.hostLine=gig.venueId===PORAO_ID?"A roda abriu. Bota outro disco e traz o compasso de volta.":"DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
+    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);if(gig.venueId!=="house1"&&gig.venueId!==PORAO_ID)crowdWords(10);}
   }
 }
 function crossfadeNow(){if(gig&&gig.phase==="playing"&&gig.nextId)endCurrent(false)}
@@ -1709,7 +1889,7 @@ function finishGig(){
   AudioBox.crowd(success?(avg>=68?2:1):-1);
   gig=null;save();
   showModal(title,`<div class="character">${npcAvatar(host,"",success?"up":"down")}
-    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${v.id==="house1"?(success?"A vizinhança pediu mais uma quando você desligou. Toma o cachê. A cabine fica aberta pra você.":"A laje foi esvaziando perto do fim. Volta outro dia com o disco que fez a roda mexer."):(success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado.")}”</p></div></div>
+    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${v.id===PORAO_ID?(success?"Começou no sapatinho e acabou com o chão inteiro marcando. Toma o cachê.":"Abriram a roda cedo. Da próxima vez, segura o peso até o pessoal se juntar."):v.id==="house1"?(success?"A vizinhança pediu mais uma quando você desligou. Toma o cachê. A cabine fica aberta pra você.":"A laje foi esvaziando perto do fim. Volta outro dia com o disco que fez a roda mexer."):(success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado.")}”</p></div></div>
     <p><b>${v.name}</b> — party meter final <b>${party}/100</b> (meta ${v.difficulty}).</p>
     <p>Faixas: <b>${scores}</b> (média ${avg.toFixed(0)}/100)</p>
     ${mixes?`<p>Viradas: <b>${mixes}</b></p>`:""}

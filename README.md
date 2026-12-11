@@ -1,0 +1,25 @@
+# DJ Nights — Remake
+
+Recriação jogável, em um único `index.html`, do clássico Flash de 2000 enviado pelo usuário (`djnights.zip`). A estrutura segue o jogo original como ponto de partida; melhorias vêm depois dessa base.
+
+## Estrutura inspirada no original
+- **Imersão em tela cheia**: cada lugar é uma tela única e focada, sem página rolando por trás — no mapa só o mapa (com painel do lugar sobreposto), no loft só o loft, na festa só a festa. HUD mínima em pílulas no topo e navegação em dock inferior; durante o set, nem a dock aparece. Loja, maleta e lista de festas rolam apenas dentro da própria tela.
+- **Festa numa tela só**: plateia animada, host, groove/party meter, os dois toca-discos com mixer e a maleta cabem juntos na viewport, sem rolagem — a cena da pista absorve o espaço que sobra e os decks encolhem em janelas baixas.
+- **Mapa da cidade** clicável: loft, 4 lojas, 10 festas em casa, 10 clubes e o Mystery Club escondido.
+- **Dia/noite**: de manhã as lojas abrem; à noite, festas e clubes. Dormir avança o dia e restaura a energia.
+- **Vendedores** com nome, rosto e falas próprias em cada loja (House, Trance, Drum 'n' Bass e Hardcore): comentam previews e compras, dão dicas e vendem boost de pista.
+- **Hosts** em cada festa/clube: recebem o DJ na porta com o boato do gosto da pista, reagem durante o set, dão o veredito no fim e podem entregar convites de clube.
+- **Dois toca-discos**: um disco toca enquanto o próximo fica **em espera** no outro deck. Cada faixa tem duração e **tempo restante** visível; a virada pode ser manual (crossfade com bônus perto do fim, vaia se cortar cedo demais) ou automática. Se o disco acabar sem próximo em espera, a pista vaia o silêncio e o party meter cai.
+- **Groove meter + party meter** em tempo real, pista animada que muda com o humor da multidão (dançando, mãos pro alto, vaiando), **aplausos, gritos e vaias** sintetizados, confete nas faixas explosivas e boost de pista para o momento crítico.
+- Início igual ao guest do original: $100, respeito 0, energia 15. Discos básicos custam $22–$30, então os $100 iniciais compram 4 básicos de estilos diferentes ($88) ou 3 básicos mais fortes (até $90); níveis superiores custam $38–$50, $58–$74 e $82–$104.
+- Gosto escondido de cada pista (pesos por estilo, como nos dados do arquivo guest), cachê, respeito, clubes em dias específicos da semana e Mystery Club após vencer em 5 clubes diferentes.
+
+## O que é novo / sem paywall
+- Tudo liberado pela progressão do jogo — nada atrás de pagamento.
+- Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.
+- Caderninho: o jogo registra o que cada pista amou/odiou.
+- Oferta do dia, venda de discos, seguro contra disco roubado, pausa durante o set e save automático no navegador (saves antigos são migrados).
+- Interface em português e responsiva.
+
+## Como jogar
+Abra `index.html` no navegador. Para publicar (GitHub Pages etc.), basta servir esse arquivo.

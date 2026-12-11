@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Nights — Remake</title>
+<style>
+  :root{--orange:#ff6633;--orange2:#ffb347;--pink:#ff2e88;--cyan:#27e8ff;--green:#9dff3f;--panel:#17121f;--panel2:#241a33;--line:#4a3566;--text:#fff4e8;--muted:#cbb8dd}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#050308;color:var(--text);font-family:Verdana,Geneva,sans-serif;background-image:radial-gradient(circle at 20% 0,#3b103f 0,transparent 38%),radial-gradient(circle at 85% 10%,#07304a 0,transparent 35%),linear-gradient(#050308,#0d0714)}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 3px 4px);z-index:50}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 14px 42px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(42px,8vw,78px);letter-spacing:2px;line-height:.9;color:var(--orange);text-shadow:3px 3px 0 #7a1600,6px 6px 0 #16051f,0 0 28px #ff663388;transform:rotate(-2deg)}
+  .logo span{color:var(--cyan);text-shadow:3px 3px 0 #00465a,6px 6px 0 #16051f,0 0 28px #27e8ff88}
+  .tag{color:var(--orange2);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-top:8px}
+  .hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .stat{background:#120b1bee;border:2px solid var(--line);box-shadow:inset 0 0 0 2px #000,3px 3px 0 #000;padding:8px 11px;min-width:92px}
+  .stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+  .stat b{font-size:19px;color:#fff}
+  .nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}
+  .btn{background:linear-gradient(#ff8a4d,#e84e12);color:#fff;border:2px solid #ffd0a8;box-shadow:inset 0 1px #fff8,3px 3px 0 #000;padding:10px 15px;font-weight:bold;text-transform:uppercase;letter-spacing:.6px;font-size:13px}
+  .btn:hover{filter:brightness(1.12)} .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+  .btn.alt{background:linear-gradient(#3b2a57,#211638);border-color:#8d6fc0}
+  .btn.cyan{background:linear-gradient(#19b8d6,#08758f);border-color:#a9f3ff}
+  .btn.pink{background:linear-gradient(#ff4d9a,#c40f5f);border-color:#ffb8d7}
+  .btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5)}
+  .btn.active{outline:3px solid var(--green);outline-offset:1px}
+  .stage{position:relative;overflow:hidden;border:3px solid #5a3c7d;box-shadow:0 0 0 3px #000,0 18px 50px #000c;background:#100818;min-height:300px}
+  .stage-inner{position:relative;z-index:3;padding:24px}
+  .city{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,#000d),repeating-linear-gradient(90deg,#1b0f2b 0 54px,#2a1740 54px 58px,#12081e 58px 112px);clip-path:polygon(0 42%,7% 42%,7% 18%,15% 18%,15% 48%,24% 48%,24% 8%,33% 8%,33% 38%,43% 38%,43% 22%,54% 22%,54% 52%,64% 52%,64% 14%,74% 14%,74% 44%,84% 44%,84% 26%,93% 26%,93% 48%,100% 48%,100% 100%,0 100%)}
+  .moon{position:absolute;right:7%;top:34px;width:72px;height:72px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 45px #ffcf70}
+  .windows{position:absolute;inset:42% 0 0;background-image:radial-gradient(#ffd76a 1.5px,transparent 2px),radial-gradient(#27e8ff 1.2px,transparent 2px);background-size:47px 31px,61px 39px;opacity:.75}
+  h1,h2,h3{font-family:Impact,"Arial Black",sans-serif;letter-spacing:1px;text-transform:uppercase}
+  h2{font-size:34px;margin:0 0 8px;color:#fff;text-shadow:2px 2px 0 #000}
+  h3{font-size:21px;margin:0 0 6px}
+  p{line-height:1.55}.muted{color:var(--muted)} .small{font-size:12px}
+  .hero-copy{max-width:620px;background:#0a0512cc;border-left:6px solid var(--orange);padding:16px 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin-top:14px}
+  .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:2px solid var(--line);box-shadow:4px 4px 0 #000;padding:15px;position:relative}
+  .card:hover{border-color:#8d6fc0}
+  .genre{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
+  .house{color:var(--orange2)} .trance{color:var(--cyan)} .dnb{color:var(--green)} .hardcore{color:var(--pink)}
+  .vinyl{width:76px;height:76px;border-radius:50%;float:right;margin:0 0 8px 10px;background:repeating-radial-gradient(circle,#050505 0 3px,#1c1c22 3px 5px);border:2px solid #000;position:relative;box-shadow:3px 3px 0 #000}
+  .vinyl:after{content:"";position:absolute;inset:27px;border-radius:50%;background:var(--orange);border:3px solid #fff3}
+  .vinyl.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .meters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0;font-size:11px;color:var(--muted)}
+  .bar{height:9px;background:#09050f;border:1px solid #5a4478;margin-top:3px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2))}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+  .price{font-size:21px;font-weight:bold;color:var(--green)}
+  .badge{display:inline-block;padding:3px 7px;background:#000;border:1px solid var(--line);font-size:11px;margin:2px}
+  .badge.good{border-color:var(--green);color:var(--green)} .badge.lock{color:#ff8fab}
+  .notice{background:#24102b;border:2px dashed var(--orange);padding:13px 15px;margin:13px 0}
+  .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+  input[type=text]{background:#09050f;color:#fff;border:2px solid var(--line);padding:11px;font:inherit;min-width:min(320px,100%)}
+  .clubscene{height:330px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 15%,#5b1b6e,#150821 58%,#050308)}
+  .beam{position:absolute;top:-30px;width:130px;height:360px;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:.34;mix-blend-mode:screen;animation:sweep 3.2s ease-in-out infinite alternate;transform-origin:top center}
+  .beam.a{left:12%;background:linear-gradient(var(--cyan),transparent)} .beam.b{right:12%;background:linear-gradient(var(--pink),transparent);animation-delay:-1.4s}
+  @keyframes sweep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+  .djbooth{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);text-align:center;z-index:3}
+  .djface{font-size:64px;filter:drop-shadow(4px 4px 0 #000)}
+  .decks{display:flex;gap:14px;justify-content:center;background:#0a0512;border:3px solid var(--line);padding:10px 16px;box-shadow:5px 5px 0 #000}
+  .deck{width:66px;height:66px;border-radius:50%;background:repeating-radial-gradient(circle,#050505 0 3px,#222 3px 5px);position:relative}.deck:after{content:"";position:absolute;inset:23px;border-radius:50%;background:var(--cyan)}
+  .deck.playing{animation:spin 1.2s linear infinite}
+  .crowd{position:absolute;left:0;right:0;bottom:-8px;height:130px;display:flex;align-items:flex-end;justify-content:center;gap:2px;z-index:4}
+  .person{width:34px;text-align:center;font-size:34px;filter:drop-shadow(2px 2px 0 #000);transform-origin:bottom center}
+  .person.dance{animation:bounce .48s ease-in-out infinite alternate}
+  @keyframes bounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(calc(-4px - var(--jump,8px))) rotate(3deg)}}
+  .groove{height:24px;background:#09050f;border:2px solid #fff3;position:relative;overflow:hidden}
+  .groove i{display:block;height:100%;width:35%;background:linear-gradient(90deg,#ff2e4d,var(--orange),var(--green));transition:width .7s}
+  .groove span{position:absolute;inset:0;display:grid;place-items:center;font-weight:bold;text-shadow:1px 1px #000;font-size:12px;letter-spacing:2px}
+  .reaction{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(25px,5vw,44px);text-align:center;color:var(--orange2);text-shadow:3px 3px 0 #000;min-height:54px;text-transform:uppercase}
+  .modal{position:fixed;inset:0;background:#000c;z-index:80;display:grid;place-items:center;padding:16px}
+  .modal-box{max-width:640px;width:100%;background:linear-gradient(160deg,#2b1745,#120a1e);border:3px solid var(--orange);box-shadow:8px 8px 0 #000;padding:24px;max-height:90vh;overflow:auto}
+  .hidden{display:none!important}
+  .footer{color:#8f7aa8;font-size:11px;text-align:center;margin-top:24px;line-height:1.6}
+  @media(max-width:640px){.stage-inner{padding:16px}.hud{justify-content:flex-start}.stat{min-width:76px}.person{font-size:27px;width:27px}.clubscene{height:300px}}
+
+  /* ===== Direção de arte v2: cena viva de jogo, não página ===== */
+  :root{--beat:.48s}
+  body{background:#030208}
+  body:after{content:"";position:fixed;inset:-40%;pointer-events:none;z-index:0;opacity:.5;
+    background:radial-gradient(circle at 25% 30%,#ff2e8833,transparent 32%),radial-gradient(circle at 78% 22%,#27e8ff2b,transparent 30%),radial-gradient(circle at 55% 85%,#ff663322,transparent 36%);
+    animation:aurora 14s ease-in-out infinite alternate}
+  @keyframes aurora{from{transform:translate(-2%,-1%) rotate(-2deg)}to{transform:translate(2%,2%) rotate(2deg)}}
+  .wrap{position:relative;z-index:1;max-width:1180px}
+  .logo{animation:neonFlicker 5s linear infinite}
+  @keyframes neonFlicker{0%,91%,94%,100%{opacity:1}92%{opacity:.55}93%{opacity:.85}96%{opacity:.7}97%{opacity:1}}
+  .nav{position:sticky;top:8px;z-index:40;background:#0a0514d9;backdrop-filter:blur(8px);border:2px solid var(--line);padding:8px;box-shadow:0 10px 30px #000a}
+  .btn{position:relative;overflow:hidden;transition:transform .12s,filter .12s}
+  .btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,#fff6,transparent);transform:skewX(-20deg);transition:left .45s}
+  .btn:hover:after{left:130%}
+  #app>*{animation:viewIn .45s cubic-bezier(.2,.9,.25,1.15) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+  .stage{min-height:460px;border-radius:14px}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .scene svg{width:100%;height:100%;display:block}
+  .stage-inner{padding:28px;min-height:460px;display:flex;align-items:flex-end}
+  .hero-copy{border-radius:10px;box-shadow:0 18px 45px #000b;backdrop-filter:blur(3px)}
+  .twinkle{animation:twinkle 2.6s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.25}to{opacity:1}}
+  .win{animation:winFlicker 4s steps(1) infinite}
+  @keyframes winFlicker{0%,88%{opacity:.95}90%{opacity:.25}92%,100%{opacity:.95}}
+  .carlight{animation:drive 7s linear infinite}
+  .carlight.b{animation-duration:11s;animation-delay:-5s}
+  @keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(1180px)}}
+  .speaker-cone{transform-origin:center;transform-box:fill-box;animation:pulse var(--beat) ease-in-out infinite alternate}
+  @keyframes pulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
+  .eqbar{transform-origin:bottom;transform-box:fill-box;animation:eq .5s ease-in-out infinite alternate}
+  @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  .discospin{transform-origin:center;transform-box:fill-box;animation:spin 7s linear infinite}
+  .sparkle{animation:twinkle 1.1s ease-in-out infinite alternate}
+  .dj-bob{animation:bob var(--beat) ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+  .armwave{transform-origin:bottom center;transform-box:fill-box;animation:wave .55s ease-in-out infinite alternate}
+  @keyframes wave{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+  .card{border-radius:12px;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:7px 10px 0 #000,0 18px 35px #0009}
+  .sleeve{height:128px;border-radius:9px;margin:-4px -4px 12px;position:relative;overflow:hidden;border:2px solid #000;box-shadow:inset 0 0 0 2px #fff2}
+  .sleeve:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,#ffffff14 14px 16px)}
+  .sleeve.house{background:radial-gradient(circle at 78% 22%,#ffe29a 0 13%,transparent 14%),linear-gradient(140deg,#ff8a3d,#c22e6d 58%,#2a0f45)}
+  .sleeve.trance{background:radial-gradient(circle at 50% 55%,transparent 0 18%,#27e8ff88 19% 21%,transparent 22% 34%,#b26bff77 35% 37%,transparent 38%),linear-gradient(150deg,#062a4a,#173a8f 55%,#3b0f63)}
+  .sleeve.dnb{background:repeating-linear-gradient(90deg,#07130a 0 18px,#0e2b16 18px 20px),linear-gradient(140deg,#123d1e,#07130a);background-blend-mode:screen}
+  .sleeve.hardcore{background:radial-gradient(circle at 50% 110%,#ffb347 0 18%,#ff2e4d 42%,#2b0212 74%)}
+  .sleeve .vinyl{position:absolute;right:12px;top:22px;float:none;margin:0;width:86px;height:86px}
+  .sleeve .sleeve-title{position:absolute;left:13px;bottom:10px;right:108px;font-family:Impact,"Arial Black",sans-serif;font-size:21px;line-height:1.05;text-transform:uppercase;text-shadow:2px 2px 0 #000}
+  .sleeve .sleeve-genre{position:absolute;left:13px;top:10px;font-size:10px;letter-spacing:2px;font-weight:bold;background:#000a;padding:4px 7px;border:1px solid #fff5}
+  .venue-banner{height:104px;border-radius:9px;margin:-4px -4px 12px;position:relative;overflow:hidden;border:2px solid #000}
+  .venue-banner.house{background:linear-gradient(#1b2a5e 0 55%,#0a0514 56%)}
+  .venue-banner.club{background:linear-gradient(140deg,#3b0f63,#12051f 65%)}
+  .venue-banner.mystery{background:radial-gradient(circle at 50% 0,#7a4dff66,transparent 55%),linear-gradient(#160a2e,#050308)}
+  .venue-banner .skyline{position:absolute;left:0;right:0;bottom:0;height:62px;background:#05030c;clip-path:polygon(0 55%,8% 55%,8% 25%,17% 25%,17% 62%,27% 62%,27% 8%,38% 8%,38% 48%,50% 48%,50% 20%,62% 20%,62% 58%,73% 58%,73% 30%,84% 30%,84% 52%,92% 52%,92% 18%,100% 18%,100% 100%,0 100%)}
+  .venue-banner .lit{position:absolute;inset:34px 0 0;background-image:radial-gradient(#ffd76a 1.6px,transparent 2.2px),radial-gradient(#27e8ff 1.3px,transparent 2px);background-size:34px 21px,47px 27px}
+  .venue-banner .bigicon{position:absolute;right:14px;top:8px;font-size:44px;filter:drop-shadow(3px 3px 0 #000);animation:bob .7s ease-in-out infinite alternate}
+  .venue-banner .neonsign{position:absolute;left:13px;top:12px;font-family:Impact,"Arial Black",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff;text-shadow:0 0 8px var(--pink),0 0 20px var(--pink),2px 2px 0 #000}
+  .clubscene{height:420px;border-radius:14px;border:3px solid #5a3c7d;box-shadow:0 0 0 3px #000,0 20px 55px #000c}
+  .ledwall{position:absolute;inset:0;background:radial-gradient(circle at 50% 8%,#8a2be255,transparent 42%),repeating-linear-gradient(0deg,#ffffff08 0 2px,transparent 2px 6px)}
+  .eqwall{position:absolute;left:4%;right:4%;top:34px;height:150px;display:flex;align-items:flex-end;gap:5px;opacity:.8}
+  .eqwall i{flex:1;background:linear-gradient(to top,var(--cyan),var(--pink),var(--orange2));border-radius:4px 4px 0 0;animation:eqwall .45s ease-in-out infinite alternate;box-shadow:0 0 14px #ff2e8855}
+  @keyframes eqwall{from{height:18%}to{height:96%}}
+  .smoke{position:absolute;width:340px;height:120px;border-radius:50%;background:radial-gradient(ellipse,#cbb8dd33,transparent 70%);filter:blur(8px);animation:smokeDrift 9s ease-in-out infinite alternate}
+  @keyframes smokeDrift{from{transform:translateX(-40px)}to{transform:translateX(70px)}}
+  .crowd{height:165px}
+  .person{font-size:46px;width:44px}
+  .reaction{animation:reactionPop .55s cubic-bezier(.2,1.4,.3,1) both}
+  @keyframes reactionPop{from{opacity:0;transform:scale(.6) rotate(-3deg)}to{opacity:1;transform:scale(1) rotate(-1deg)}}
+  .groove{border-radius:8px}
+  .groove i{position:relative;background:linear-gradient(90deg,#ff2e4d,var(--orange),var(--orange2),var(--green));background-size:200% 100%;animation:grooveFlow 1.6s linear infinite}
+  @keyframes grooveFlow{from{background-position:0 0}to{background-position:200% 0}}
+  .confetti{position:absolute;top:-12px;width:9px;height:15px;z-index:6;animation:confettiFall 1.7s ease-in forwards}
+  @keyframes confettiFall{to{transform:translateY(450px) rotate(720deg);opacity:.15}}
+  .modal-box{border-radius:14px;animation:reactionPop .4s cubic-bezier(.2,1.3,.3,1) both}
+  .notice{border-radius:10px}
+  @media(max-width:640px){.stage{min-height:520px}.stage-inner{min-height:520px;padding:16px}.clubscene{height:380px}.person{font-size:34px;width:33px}.eqwall{height:105px}}
+
+  /* ===== v3: estrutura do original — mapa, personagens, decks ===== */
+  .phase-pill{display:inline-block;padding:5px 10px;border:2px solid #000;background:linear-gradient(#ffe29a,#ff9d3d);color:#2b1200;font-weight:bold;border-radius:999px;box-shadow:3px 3px 0 #000}
+  .phase-pill.night{background:linear-gradient(#3b2a7a,#150a33);color:#fff;border-color:#8d6fc0}
+  .map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+  .city-map{position:relative;min-height:560px;border:3px solid #5a3c7d;border-radius:16px;overflow:hidden;box-shadow:0 20px 55px #000c;background:linear-gradient(160deg,#101d3d,#1b0f33 55%,#090514)}
+  .city-map:before{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,transparent 0 12%,#2c3558 12% 15%,transparent 15% 34%,#2c3558 34% 37%,transparent 37% 58%,#2c3558 58% 61%,transparent 61% 82%,#2c3558 82% 85%,transparent 85%),
+    linear-gradient(transparent 0 22%,#2c3558 22% 25%,transparent 25% 48%,#2c3558 48% 51%,transparent 51% 74%,#2c3558 74% 77%,transparent 77%)}
+  .city-map:after{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(#ffd76a 1.4px,transparent 2px),radial-gradient(#27e8ff 1.2px,transparent 2px);background-size:53px 41px,71px 59px}
+  .map-river{position:absolute;left:-8%;right:-8%;top:43%;height:54px;background:linear-gradient(90deg,#07304a,#0b5f7a,#07304a);transform:rotate(-4deg);opacity:.85;border-top:3px solid #27e8ff55;border-bottom:3px solid #27e8ff55}
+  .map-park{position:absolute;right:4%;bottom:5%;width:24%;height:18%;background:#123d24;border:3px solid #1f6b3a;border-radius:45% 55% 50% 50%;opacity:.9}
+  .map-district{position:absolute;z-index:2;font-family:Impact,"Arial Black",sans-serif;letter-spacing:2px;color:#ffffff55;text-transform:uppercase;font-size:15px}
+  .map-pin{position:absolute;z-index:4;transform:translate(-50%,-100%);background:none;border:0;color:#fff;text-align:center;padding:0;filter:drop-shadow(3px 4px 0 #000)}
+  .map-pin .pin-icon{display:grid;place-items:center;width:42px;height:42px;margin:auto;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:linear-gradient(145deg,var(--orange),#a52a08);border:3px solid #fff;font-size:21px}
+  .map-pin .pin-icon i{font-style:normal;transform:rotate(45deg)}
+  .map-pin.shop .pin-icon{background:linear-gradient(145deg,#19b8d6,#075a78)}
+  .map-pin.club .pin-icon{background:linear-gradient(145deg,#ff4d9a,#7a0f4d)}
+  .map-pin.house .pin-icon{background:linear-gradient(145deg,#ffb347,#9a5200)}
+  .map-pin.mystery .pin-icon{background:linear-gradient(145deg,#7a4dff,#24004d)}
+  .map-pin small{display:block;margin-top:3px;background:#05030cd9;border:1px solid #ffffff55;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:bold;white-space:nowrap}
+  .map-pin:hover,.map-pin.selected{z-index:8}
+  .map-pin:hover .pin-icon,.map-pin.selected .pin-icon{animation:pinBounce .45s ease-in-out infinite alternate;outline:3px solid var(--green)}
+  .map-pin.locked{opacity:.58;filter:grayscale(.65) drop-shadow(3px 4px 0 #000)}
+  @keyframes pinBounce{from{translate:0 0}to{translate:0 -7px}}
+  .map-panel{position:sticky;top:76px}
+  .character{display:flex;gap:13px;align-items:flex-start}
+  .avatar{flex:0 0 76px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:45px;background:radial-gradient(circle at 35% 28%,#fff8,transparent 34%),linear-gradient(145deg,var(--char,#ff6633),#241a33);border:3px solid #fff;box-shadow:4px 4px 0 #000;animation:bob .8s ease-in-out infinite alternate}
+  .avatar.big{flex-basis:112px;width:112px;height:112px;font-size:68px}
+  .speech{position:relative;background:#fff7e8;color:#241326;border:3px solid #000;border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 #000;line-height:1.45}
+  .speech:before{content:"";position:absolute;left:-13px;top:24px;border-width:7px 13px 7px 0;border-style:solid;border-color:transparent #fff7e8 transparent transparent}
+  .speech b{color:#8a2b00}
+  .scene-panel{position:relative;overflow:hidden;border:3px solid #5a3c7d;border-radius:16px;min-height:330px;box-shadow:0 18px 50px #000b;background:linear-gradient(160deg,#2b1745,#120a1e)}
+  .shop-scene{background:linear-gradient(#24102b 0 58%,#3a2115 59% 100%)}
+  .shop-shelves{position:absolute;inset:22px 4% auto;height:150px;background:repeating-linear-gradient(0deg,transparent 0 42px,#5a341d 42px 50px),repeating-linear-gradient(90deg,#ff663366 0 24px,#27e8ff55 24px 48px,#ff2e8855 48px 72px,#9dff3f44 72px 96px);border:4px solid #5a341d;opacity:.9}
+  .counter{position:absolute;left:0;right:0;bottom:0;height:92px;background:repeating-linear-gradient(90deg,#4a2a16 0 70px,#3a2115 70px 74px);border-top:8px solid #7a4a24}
+  .scene-content{position:relative;z-index:3;padding:22px}
+  .hotspot{position:absolute;z-index:5;border:2px solid #fff;background:#05030cc9;color:#fff;border-radius:999px;padding:8px 11px;font-weight:bold;box-shadow:3px 3px 0 #000}
+  .hotspot:hover{outline:3px solid var(--green);transform:translateY(-2px)}
+  .crate-slots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:14px 0}
+  .crate-slot{min-height:58px;border:2px dashed #8d6fc0;border-radius:9px;display:grid;place-items:center;text-align:center;padding:5px;font-size:10px;background:#0a0514aa}
+  .crate-slot.full{border-style:solid;background:linear-gradient(160deg,#3b2a57,#17121f)}
+  .deck-console{display:grid;grid-template-columns:1fr 190px 1fr;gap:14px;align-items:stretch;margin-top:14px}
+  .turntable{position:relative;overflow:hidden;background:linear-gradient(160deg,#2b2138,#100a18);border:3px solid #6b4d91;border-radius:16px;padding:16px;box-shadow:6px 6px 0 #000;min-height:252px}
+  .turntable.live{border-color:var(--green);box-shadow:0 0 24px #9dff3f44,6px 6px 0 #000}
+  .turntable.queued{border-color:var(--cyan)}
+  .platter{position:relative;width:154px;height:154px;margin:8px auto;border-radius:50%;background:repeating-radial-gradient(circle,#050505 0 3px,#20202a 3px 6px);border:5px solid #333;box-shadow:inset 0 0 0 3px #000,0 10px 25px #000}
+  .platter.playing{animation:spin 1.45s linear infinite}
+  .platter .label{position:absolute;inset:48px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:bold;color:#16051f;background:var(--label,#ffb347);border:3px solid #fff8;padding:5px}
+  .tonearm{position:absolute;right:18px;top:58px;width:92px;height:8px;background:linear-gradient(90deg,#ddd,#777);border-radius:99px;transform-origin:right center;transform:rotate(24deg);transition:transform 1s;box-shadow:2px 2px 0 #000}
+  .turntable.live .tonearm{transform:rotate(7deg)}
+  .deck-status{font-family:Impact,"Arial Black",sans-serif;letter-spacing:2px;text-align:center}
+  .deck-track{text-align:center;min-height:42px}
+  .track-timer{font-family:"Courier New",monospace;font-size:34px;font-weight:bold;text-align:center;color:var(--green);text-shadow:0 0 14px #9dff3f66}
+  .track-progress{height:13px;background:#09050f;border:2px solid #fff5;border-radius:99px;overflow:hidden}
+  .track-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green),var(--orange2))}
+  .mixer{background:linear-gradient(160deg,#241a33,#0d0716);border:3px solid #6b4d91;border-radius:16px;padding:16px;text-align:center;box-shadow:6px 6px 0 #000}
+  .crossfader{position:relative;height:16px;background:#050308;border:2px solid #8d6fc0;border-radius:99px;margin:18px 4px}
+  .crossfader i{position:absolute;top:-9px;width:24px;height:30px;background:linear-gradient(#fff,#999);border:2px solid #000;border-radius:5px;transition:left 1.2s}
+  .meter-stack{display:grid;gap:9px;margin-top:12px}
+  .party-meter{height:24px;background:#09050f;border:2px solid #fff3;border-radius:8px;position:relative;overflow:hidden}
+  .party-meter i{display:block;height:100%;background:linear-gradient(90deg,#7a4dff,var(--pink),var(--orange2));transition:width .25s}
+  .party-meter span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:bold;letter-spacing:2px;text-shadow:1px 1px #000}
+  .party-meter em{position:absolute;top:0;bottom:0;width:4px;background:#fff;box-shadow:0 0 8px #fff}
+  .crate-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:12px}
+  .crate-track{text-align:left;background:linear-gradient(160deg,#2b2138,#120a1e);color:#fff;border:2px solid var(--line);border-radius:12px;padding:11px;box-shadow:3px 3px 0 #000}
+  .crate-track:hover{border-color:#fff;transform:translateY(-2px)}
+  .crate-track.current{border-color:var(--green);outline:2px solid #9dff3f55}
+  .crate-track.next{border-color:var(--cyan);outline:2px solid #27e8ff55}
+  .crate-track.played{opacity:.58}
+  .dancefloor{position:absolute;left:2%;right:2%;bottom:0;height:205px;z-index:4;display:flex;align-items:flex-end;justify-content:center;gap:5px;pointer-events:none}
+  .dancer{position:relative;width:48px;height:118px;flex:0 0 48px;transform-origin:bottom center}
+  .dancer .head{position:absolute;left:12px;top:0;width:25px;height:25px;border-radius:50%;background:var(--skin,#f2b183);border:2px solid #0008;z-index:2}
+  .dancer .hair{position:absolute;left:10px;top:-3px;width:29px;height:15px;border-radius:50% 50% 35% 35%;background:var(--hair,#16051f);z-index:3}
+  .dancer .body{position:absolute;left:10px;top:27px;width:29px;height:52px;border-radius:14px 14px 7px 7px;background:var(--clothes,#ff6633);border:2px solid #0008}
+  .dancer .arm{position:absolute;top:34px;width:10px;height:48px;border-radius:99px;background:var(--skin,#f2b183);border:2px solid #0007;transform-origin:top center}
+  .dancer .arm.left{left:1px;transform:rotate(24deg)} .dancer .arm.right{right:1px;transform:rotate(-24deg)}
+  .dancer .legs{position:absolute;left:13px;bottom:0;width:23px;height:42px;background:linear-gradient(90deg,#1b2438 0 45%,transparent 45% 55%,#1b2438 55%);border-radius:0 0 8px 8px}
+  .dancefloor.mood-idle .dancer{animation:sway 1.2s ease-in-out infinite alternate}
+  .dancefloor.mood-dance .dancer{animation:danceBounce var(--beat) ease-in-out infinite alternate}
+  .dancefloor.mood-party .dancer{animation:danceJump var(--beat) ease-in-out infinite alternate}
+  .dancefloor.mood-boo .dancer{animation:booShake .28s ease-in-out infinite alternate;filter:saturate(.45)}
+  .dancefloor.mood-party .arm.left{transform:rotate(155deg)} .dancefloor.mood-party .arm.right{transform:rotate(-155deg)}
+  .dancefloor.mood-dance .arm.left{animation:armPump var(--beat) ease-in-out infinite alternate}
+  .dancefloor.mood-dance .arm.right{animation:armPump var(--beat) ease-in-out infinite alternate-reverse}
+  .dancefloor.mood-boo .arm.left{transform:rotate(72deg)} .dancefloor.mood-boo .arm.right{transform:rotate(-72deg)}
+  @keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-3px)}}
+  @keyframes danceBounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-13px) rotate(3deg)}}
+  @keyframes danceJump{from{transform:translateY(0) scaleY(.96)}to{transform:translateY(-27px) rotate(4deg)}}
+  @keyframes booShake{from{transform:translateX(-3px) rotate(-2deg)}to{transform:translateX(3px) rotate(2deg)}}
+  @keyframes armPump{from{transform:rotate(105deg)}to{transform:rotate(150deg)}}
+  .crowd-word{position:absolute;z-index:7;background:#fff;color:#241326;border:2px solid #000;border-radius:999px;padding:4px 9px;font-weight:bold;box-shadow:3px 3px 0 #000;animation:wordFloat 2.4s ease-out forwards}
+  @keyframes wordFloat{from{opacity:0;transform:translateY(18px) scale(.8)}20%{opacity:1}to{opacity:0;transform:translateY(-72px) rotate(-4deg) scale(1.08)}}
+  .host-dock{position:absolute;right:16px;bottom:150px;z-index:6;width:min(330px,42%);display:flex;gap:9px;align-items:flex-end}
+  .host-dock .avatar{flex-basis:64px;width:64px;height:64px;font-size:38px}
+  .host-dock .speech{font-size:13px;padding:9px 11px}
+  @media(max-width:900px){.map-wrap{grid-template-columns:1fr}.map-panel{position:static}.deck-console{grid-template-columns:1fr 1fr}.mixer{grid-column:1/-1;order:3}.host-dock{display:none}}
+  @media(max-width:640px){.city-map{min-height:520px}.map-pin small{display:none}.map-pin.selected small{display:block}.deck-console{grid-template-columns:1fr}.dancer{flex-basis:34px;width:34px;transform:scale(.82)}.crate-slots{grid-template-columns:repeat(5,1fr)}}
+
+
+  /* ===== v4: imersão — cada tela é só aquela tela ===== */
+  html,body{height:100%}
+  body{height:100dvh;overflow:hidden}
+  .wrap{height:100dvh;max-width:none;margin:0;padding:0}
+  .footer{display:none}
+  header.top{position:fixed;top:0;left:0;right:0;z-index:70;padding:10px 14px;pointer-events:none;align-items:flex-start}
+  header.top .hud{pointer-events:auto;margin-left:auto}
+  body:not([data-screen="start"]) .logo,body:not([data-screen="start"]) .tag{display:none}
+  body[data-screen="start"] header.top{display:none}
+  .hud{gap:6px}
+  .stat{min-width:0;padding:5px 9px;border-radius:999px;background:#0a0514cc;backdrop-filter:blur(6px)}
+  .stat small{display:inline;margin-right:5px}
+  .stat b{font-size:15px}
+  .nav{position:fixed;top:auto;height:auto;left:50%;bottom:10px;transform:translateX(-50%);z-index:70;margin:0;padding:6px;border-radius:999px;background:#0a0514d9;flex-wrap:nowrap;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav .btn{padding:7px 11px;font-size:11px;border-radius:999px;white-space:nowrap}
+  body[data-screen="gig"] .nav{display:none}
+  #app{height:100dvh}
+  .screen{position:relative;height:100dvh;overflow:hidden}
+  .scroll-screen{overflow-y:auto;padding:58px 18px 84px;scrollbar-width:thin}
+  .screen-title{position:absolute;left:16px;top:52px;z-index:9;background:#0a0514cc;border:2px solid var(--line);border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px);max-width:min(430px,calc(100vw - 32px))}
+  .screen-title h2{font-size:26px;margin:4px 0 2px}
+  .screen-title p{margin:0;font-size:12px}
+  .offer-chip{position:absolute;left:16px;bottom:64px;z-index:9;max-width:min(460px,calc(100vw - 32px));background:#24102bd9;border:2px dashed var(--orange);border-radius:12px;padding:8px 11px;font-size:12px;backdrop-filter:blur(6px)}
+  /* Mapa: só o mapa */
+  .map-screen .city-map{position:absolute;inset:0;min-height:0;border:0;border-radius:0}
+  .map-screen .map-panel{position:absolute;top:auto;right:14px;bottom:64px;z-index:10;width:min(350px,calc(100vw - 28px));max-height:calc(100dvh - 190px);overflow-y:auto;border-radius:16px;background:linear-gradient(160deg,#241a33ee,#120a1eee);backdrop-filter:blur(8px)}
+  .map-screen .map-panel .speech{font-size:13px}
+  /* Loft e abertura: só a cena */
+  .stage{height:100dvh;min-height:0;border:0;border-radius:0}
+  .stage-inner{min-height:100dvh;padding:70px 22px 88px;align-items:flex-end}
+  .hero-copy{max-width:min(600px,calc(100vw - 36px));max-height:calc(100dvh - 170px);overflow-y:auto}
+  .hotspot{top:auto}
+  /* Festa: plateia + decks + maleta numa tela só */
+  .gig-screen{display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;gap:7px;padding:50px 12px 10px;background:radial-gradient(circle at 50% 0,#3b103f,#050308 62%)}
+  .gig-screen .clubscene{height:auto;min-height:0;border-radius:16px}
+  .gig-screen .eqwall{top:18px;height:min(120px,17vh)}
+  .gig-screen .dancefloor{height:min(190px,27vh)}
+  .gig-screen .dancer{transform:scale(.86)}
+  .gig-screen .host-dock{bottom:min(150px,21vh);width:min(320px,44%)}
+  .gig-title{position:absolute;left:14px;top:12px;z-index:8;background:#05030cb8;border:1px solid #ffffff44;border-radius:12px;padding:7px 11px;backdrop-filter:blur(5px)}
+  .gig-title h2{font-size:24px;margin:0}
+  .gig-reaction{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:8;width:max-content;max-width:62%;text-align:center;pointer-events:none}
+  .gig-reaction .reaction{min-height:0;font-size:clamp(20px,3.4vw,36px)}
+  .gig-reaction p{margin:2px 0 0;font-size:12px;text-shadow:1px 1px 0 #000}
+  .meter-stack{grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  .groove,.party-meter{height:21px}
+  .deck-console{margin:0;gap:9px;grid-template-columns:minmax(0,1fr) 178px minmax(0,1fr)}
+  .turntable{min-height:0;padding:9px 12px;border-radius:14px}
+  .platter{width:min(126px,17vh);height:min(126px,17vh);margin:4px auto}
+  .platter .label{inset:31%}
+  .tonearm{top:44px;width:72px}
+  .deck-track{min-height:0;font-size:13px;line-height:1.25}
+  .track-timer{font-size:25px;line-height:1.05}
+  .mixer{padding:9px 11px;border-radius:14px;display:flex;flex-direction:column;gap:6px;align-items:stretch;justify-content:center}
+  .mixer h3{margin:0;font-size:18px}
+  .mixer .btn{padding:7px 9px;font-size:11px}
+  .crossfader{margin:10px 4px 4px}
+  .crate-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center}
+  .crate-row h3{margin:0;font-size:16px;white-space:nowrap}
+  .crate-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,1fr);grid-template-columns:none;gap:7px;margin:0;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+  .crate-track{padding:7px 9px;font-size:12px;border-radius:10px}
+  .arrival-screen{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:50px 12px 10px;background:radial-gradient(circle at 50% 0,#3b103f,#050308 62%)}
+  .arrival-screen .clubscene{height:auto;min-height:0;border-radius:16px 16px 0 0}
+  .arrival-panel{border:3px solid #5a3c7d;border-top:0;border-radius:0 0 16px 16px;background:linear-gradient(160deg,#241a33,#120a1e);padding:14px 18px;max-height:44dvh;overflow-y:auto}
+  .arrival-panel .avatar.big{flex-basis:84px;width:84px;height:84px;font-size:52px}
+  @media(max-height:640px){
+    .gig-screen{padding-top:44px;gap:5px}
+    .gig-screen .dancer{transform:scale(.68)}
+    .gig-screen .host-dock{display:none}
+    .platter{width:min(92px,15vh);height:min(92px,15vh)}
+    .track-timer{font-size:20px}
+    .crate-track{padding:5px 8px}
+    .hero-copy{font-size:14px}
+  }
+  /* ===== v4.1: correção do círculo gigante ===== */
+  body:after{display:none}
+  .scene{background:linear-gradient(#1a0b2e,#0d0714 55%,#050308)}
+  .scroll-screen{background:linear-gradient(#140826,#050308 60%)}
+  body[data-screen="start"] .nav{display:none}
+  /* ===== v4.2: menos popup, mais jogo ===== */
+  .stat{padding:4px 8px}.stat b{font-size:13px}
+  .screen-title{left:12px;top:50px;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px}
+  .screen-title .btn{padding:6px 11px;font-size:11px;border-radius:999px}
+  .phase-pill{font-size:11px;padding:5px 9px}
+  .map-screen .map-panel{width:min(302px,calc(100vw - 28px));padding:13px 15px;bottom:62px;max-height:calc(100dvh - 130px)}
+  .map-panel h3{font-size:20px;margin:2px 0 4px}
+  .map-panel p{margin:7px 0;font-size:13px;line-height:1.45}
+  .map-panel .speech{font-size:12.5px;padding:9px 11px}
+  .map-panel .avatar{flex-basis:52px;width:52px;height:52px;font-size:31px}
+  .map-panel .btn{padding:8px 12px;font-size:12px}
+  .panel-close{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#0a0514;color:#fff;font-size:12px;line-height:1;z-index:2}
+  .hero-copy{max-width:min(470px,calc(100vw - 36px));padding:13px 16px}
+  .hero-copy h2{font-size:27px}
+  .hero-copy p{margin:7px 0;font-size:14px}
+  @media(max-width:760px){
+    .stat{padding:4px 7px}.stat small{display:none}
+    .screen-title{top:46px;padding:8px 11px}.screen-title h2{font-size:21px}
+    .map-screen .map-panel{left:10px;right:10px;bottom:60px;width:auto;max-height:40dvh}
+    .offer-chip{display:none}
+    .deck-console{grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);gap:6px}
+    .turntable{padding:7px}
+    .platter{width:min(88px,15vh);height:min(88px,15vh)}
+    .tonearm{display:none}
+    .deck-status{font-size:11px}
+    .mixer{padding:7px}.mixer .genre{display:none}
+    .crate-row{grid-template-columns:1fr}
+    .crate-row h3{display:none}
+    .gig-screen .host-dock{display:none}
+    .gig-reaction{max-width:92%;top:52px}
+    .arrival-panel .character{flex-direction:column}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="logo">DJ <span>NIGHTS</span></div><div class="tag">Remake completo • sem paywall • direto do navegador</div></div>
+    <div class="hud" id="hud"></div>
+  </header>
+  <nav class="nav" id="nav"></nav>
+  <main id="app"></main>
+  <div class="footer">Homenagem jogável inspirada no clássico Flash de 2000. Arte, textos e loops foram recriados do zero para esta versão — nenhum arquivo do jogo original é usado.<br>Progresso salvo automaticamente neste navegador.</div>
+</div>
+<div id="modal"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const GENRES={
+  house:{name:"House",icon:"🏠",color:"house",bpm:124,clue:"groove quente e piano de pista"},
+  trance:{name:"Trance",icon:"🌀",color:"trance",bpm:138,clue:"melodia hipnótica subindo sem parar"},
+  dnb:{name:"Drum 'n' Bass",icon:"🥁",color:"dnb",bpm:174,clue:"batida quebrada e grave correndo"},
+  hardcore:{name:"Hardcore",icon:"🔥",color:"hardcore",bpm:160,clue:"bumbo pesado e energia no talo"}
+};
+const TRACK_NAMES={
+ house:["Varanda 94","Café com Leite","Sábado no Bairro","Piano da Esquina","Terraço Azul","Meia-Noite em Casa","Funk da Cozinha","Sol nascendo","Disco de Quintal","Coração de Neon","Última Dança","Casa Cheia"],
+ trance:["Horizonte Elétrico","Voo Noturno","Espiral","Aurora Sintética","Portal","Maré de Luz","Céu de Vidro","Eclipse","Viagem Interior","Estrela Cadente","Além do Amanhecer","Transcendência"],
+ dnb:["Corre que é Tarde","Metrô Fantasma","Chuva no Asfalto","Sinal Fechado","Selva Urbana","Ritmo Partido","Noite sem Freio","Código Verde","Fuga em 174","Pressão Máxima","Cidade Acesa","Impacto Final"],
+ hardcore:["Porta Arrombada","Sirene","Sem Respirar","Muro de Som","Fúria Neon","Cabeça Baixa","Tempestade","Zero Descanso","Alarme Geral","Forno Aceso","Impacto Bruto","Fim do Mundo"]
+};
+const TRACKS=[];
+// Economia inicial: com os $100 dá para sair com 4 discos básicos de estilos
+// diferentes ($88) ou 3 discos básicos mais fortes (até $90).
+const TIER_PRICES=[[22,26,30],[38,44,50],[58,66,74],[82,92,104]];
+Object.keys(GENRES).forEach(g=>TRACK_NAMES[g].forEach((name,i)=>{
+  const tier=Math.floor(i/3)+1;
+  TRACKS.push({id:g+(i+1),genre:g,name,tier,power:Math.min(10,2+tier*2+(i%3===2?1:0)),energy:Math.min(10,3+((i*3+tier)%8)),price:TIER_PRICES[tier-1][i%3],duration:16+tier*3+((i*2+tier)%3),seed:i*7+tier*13});
+}));
+const trackById=id=>TRACKS.find(t=>t.id===id);
+const WEEK=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const HOUSE_NAMES=["Festa da Laje","Aniversário do Rafa","Casa da Bia","Churrasco Elétrico","República Neon","Varanda da Ju","Porão do Tio Zé","Festa Surpresa","Casa Amarela","Último Andar"];
+const CLUB_NAMES=["Subversion","Round House","Beta Version","First Knight","Good Night","Porão 404","Neon District","Clube Aurora","Warehouse 9","Sala Vermelha"];
+const SELLERS={
+ house:{name:"Dona Marta",face:"👵🏾",shop:"Casa do Groove",color:"#ff8a3d",hello:"Entra, meu filho. House bom é que nem feijão bem temperado: a pista sente na primeira colherada.",tip:"Pra festa em casa, leva variedade. Um house quentinho salva quando a galera ainda está chegando."},
+ trance:{name:"Íris",face:"🧝‍♀️",shop:"Portal Sonoro",color:"#27e8ff",hello:"Fecha os olhos e ouve a subida. Se arrepiar, esse disco já escolheu você.",tip:"Trance pede paciência: coloca no meio do set, quando a pista já confia em você."},
+ dnb:{name:"Rafael Quebra",face:"🧢",shop:"Selva Urbana Records",color:"#9dff3f",hello:"Aqui o grave corre mais que metrô atrasado. Segura firme na maleta.",tip:"Drum 'n' bass acorda pista cansada, mas se a galera quer romance, ele espanta todo mundo."},
+ hardcore:{name:"Vera Fúria",face:"🦹‍♀️",shop:"Forno Aceso Discos",color:"#ff2e88",hello:"Só entra quem aguenta o bumbo no peito. O resto pode esperar lá fora.",tip:"Hardcore é tempero forte: uma faixa certa vira lenda, três seguidas viram incêndio."}
+};
+const HOST_PEOPLE=[
+ ["Rafa","🧑🏽","anfitrião da laje","#ffb347"],["Bia","👩🏻‍🦱","dona da casa","#ff2e88"],["Tio Zé","👴🏽","dono do porão","#9dff3f"],
+ ["Ju","👩🏾","anfitriã da varanda","#27e8ff"],["Léo","🧑🏻","república neon","#b26bff"],["Cris","👩🏽‍🎤","produtora da festa","#ff6633"],
+ ["Madu","👧🏾","aniversariante","#ffd76a"],["Igor","🧔🏻","dono do som","#19b8d6"],["Sônia","👵🏻","vizinha que liberou a casa","#ff8fab"],
+ ["Theo","🧑🏿‍🦱","anfitrião do último andar","#7a4dff"]
+];
+const CLUB_HOSTS=[
+ ["Nina","💃🏽","promoter"],["Otávio","🕴🏻","gerente da casa"],["Luna","👩🏻‍🎤","curadora"],["Marcos","🧔🏾","dono do clube"],
+ ["Alice","👱🏻‍♀️","promoter"],["Davi","🧑🏽‍💻","produtor"],["Rita","👩🏾‍🦱","gerente"],["Enzo","😎","relações públicas"],
+ ["Clara","👩🏻","curadora"],["Breno","🧑🏻‍🎤","dono da sala"]
+];
+function hostFor(v){
+  if(v.type==="mystery")return{name:"A Figura Mascarada",face:"🎭",role:"guardiã do Mystery Club",color:"#7a4dff"};
+  const n=parseInt(v.id.replace(/\D/g,""),10)-1;
+  const h=v.type==="club"?CLUB_HOSTS[n%CLUB_HOSTS.length]:HOST_PEOPLE[n%HOST_PEOPLE.length];
+  return{name:h[0],face:h[1],role:h[2],color:h[3]||"#ff6633"};
+}
+function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")}
+function powerLetter(t){return["D","C","B","A"][t.tier-1]}
+function rng(seed){let x=seed>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+function makePrefs(rand,sharp){
+  const raw=Object.keys(GENRES).map(()=>Math.pow(rand(),sharp)+.04);
+  const total=raw.reduce((a,b)=>a+b,0);let used=0;const p={};
+  Object.keys(GENRES).forEach((g,i)=>{if(i===3)p[g]=100-used;else{p[g]=Math.round(raw[i]/total*100);used+=p[g]}});
+  return p;
+}
+function newState(djName){
+  const seed=Math.floor(Math.random()*1e9),rand=rng(seed),venues=[];
+  HOUSE_NAMES.forEach((name,i)=>venues.push({id:"house"+(i+1),type:"house",name,prefs:makePrefs(rand,1.5),difficulty:48+Math.floor(i/3),pay:38+i*5,attempts:0,successes:0,known:{}}));
+  CLUB_NAMES.forEach((name,i)=>venues.push({id:"club"+(i+1),type:"club",name,weekday:i%7,respectReq:i*9,difficulty:55+Math.floor(i/2),pay:85+i*18,attempts:0,successes:0,known:{}}));
+  venues.push({id:"mystery",type:"mystery",name:"Mystery Club",weekday:5,respectReq:70,difficulty:74,pay:650,attempts:0,successes:0,known:{}});
+  return {version:1,djName:djName||"DJ Convidado",seed,day:1,cash:100,respect:0,energy:15,owned:[],pack:[],venues,invites:[],won:false,gigs:0,view:"map",shopGenre:"house",venueFilter:"house",priceRebalance:true,phase:"day",boosts:0};
+}
+let S=null;
+try{S=JSON.parse(localStorage.getItem("dj-nights-remake-save")||"null")}catch(e){S=null}
+let gig=null, previewId=null, selectedMapId=null, sellerLine="", sellerGenre="house";
+function save(){if(S)localStorage.setItem("dj-nights-remake-save",JSON.stringify(S))}
+// Save antigo: devolve a diferença dos discos já comprados pelos preços antigos,
+// para ninguém ficar preso sem conseguir montar a maleta mínima de 3 discos.
+if(S&&!S.priceRebalance){
+  const refund=(S.owned||[]).reduce((total,id)=>{const t=trackById(id);if(!t)return total;
+    const variant=(parseInt(id.replace(/\D/g,""),10)-1)%3;
+    return total+Math.max(0,(18+t.tier*16+variant*7)-t.price)},0);
+  S.cash=(S.cash||0)+refund;S.priceRebalance=true;save();
+}
+if(S){S.phase=S.phase||"day";S.boosts=S.boosts||0;const _m=S.venues&&S.venues.find(v=>v.type==="mystery");if(_m&&!S.won)_m.difficulty=74;if(!["map","home","shop","pack","venues"].includes(S.view))S.view="map"}
+function weekday(){return WEEK[(S.day-1)%7]}
+function money(n){return "$"+Math.round(n)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function distinctClubWins(){return S.venues.filter(v=>v.type==="club"&&v.successes>0).length}
+function priceOf(t){const featured=TRACKS[(S.day*5)%TRACKS.length];return t.id===featured.id?Math.round(t.price*.8):t.price}
+
+/* ===== Loops sintetizados (WebAudio) ===== */
+const AudioBox={ctx:null,master:null,channels:[],muted:false,
+ init(){if(this.ctx)return;this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.gain.value=.55;
+   const comp=this.ctx.createDynamicsCompressor();this.master.connect(comp);comp.connect(this.ctx.destination);
+   this.channels=[0,1].map(()=>{const gain=this.ctx.createGain();gain.gain.value=0;gain.connect(this.master);
+     return{timer:null,step:0,nextTime:0,track:null,gain}})},
+ play(track,channel=0,volume=.9,fade=0){this.init();this.ctx.resume();this.stopChannel(channel,0);
+   const ch=this.channels[channel];ch.track=track;ch.step=0;ch.nextTime=this.ctx.currentTime+.06;
+   ch.gain.gain.cancelScheduledValues(this.ctx.currentTime);
+   ch.gain.gain.setValueAtTime(fade?0:volume,this.ctx.currentTime);
+   if(fade)ch.gain.gain.linearRampToValueAtTime(volume,this.ctx.currentTime+fade);
+   const spb=60/GENRES[track.genre].bpm/4;
+   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
+ stopChannel(channel=0,fade=0){const ch=this.channels[channel];if(!ch)return;
+   if(fade&&this.ctx){ch.gain.gain.cancelScheduledValues(this.ctx.currentTime);
+     ch.gain.gain.setValueAtTime(ch.gain.gain.value,this.ctx.currentTime);
+     ch.gain.gain.linearRampToValueAtTime(0,this.ctx.currentTime+fade);
+     const timer=ch.timer;setTimeout(()=>{if(ch.timer===timer){clearInterval(timer);ch.timer=null;ch.track=null}},fade*1000+80)}
+   else{if(ch.timer)clearInterval(ch.timer);ch.timer=null;ch.track=null;if(ch.gain)ch.gain.gain.value=0}},
+ stop(){this.stopChannel(0);this.stopChannel(1)},
+ crossfadeTo(track,fromChannel,fade=2.6){const toChannel=fromChannel===0?1:0;
+   this.play(track,toChannel,.9,fade);this.stopChannel(fromChannel,fade);return toChannel},
+ toggleMute(){this.muted=!this.muted;if(this.master)this.master.gain.value=this.muted?0:.55;return this.muted},
+ env(g,t,a,d,peak){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.001,t+a+d)},
+ kick(t,hard,dest){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type="sine";o.frequency.setValueAtTime(hard?180:150,t);o.frequency.exponentialRampToValueAtTime(hard?38:46,t+.13);this.env(g,t,.002,hard?.24:.18,hard?.95:.8);o.connect(g);g.connect(dest||this.master);o.start(t);o.stop(t+.3)},
+ noise(t,dur,peak,hp,dest,type="highpass"){const len=Math.max(1,this.ctx.sampleRate*dur),buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+   const src=this.ctx.createBufferSource();src.buffer=buf;const f=this.ctx.createBiquadFilter();f.type=type;f.frequency.value=hp;const g=this.ctx.createGain();this.env(g,t,.001,dur,peak);src.connect(f);f.connect(g);g.connect(dest||this.master);src.start(t)},
+ tone(t,freq,dur,type,peak,slide,dest){const o=this.ctx.createOscillator(),g=this.ctx.createGain(),f=this.ctx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);f.type="lowpass";f.frequency.value=type==="sawtooth"?2600:900;this.env(g,t,.005,dur,peak);o.connect(f);f.connect(g);g.connect(dest||this.master);o.start(t);o.stop(t+dur+.05)},
+ crowd(level){ // -1 vaia, 0 murmúrio, 1 aplausos, 2 gritos de festa
+   this.init();if(this.muted)return;this.ctx.resume();const now=this.ctx.currentTime+.03;
+   if(level<0){for(let i=0;i<7;i++){const t=now+i*.16+Math.random()*.06;
+       this.tone(t,320-Math.random()*70,.42,"sawtooth",.055,150+Math.random()*45);
+       this.noise(t,.28,.035,900,this.master,"bandpass")}}
+   else{const bursts=level===2?90:level===1?48:14,spread=level===0?1.4:2.2;
+     for(let i=0;i<bursts;i++){const t=now+Math.random()*spread;
+       this.noise(t,.055+Math.random()*.05,level===0?.018:.055,1700+Math.random()*900,this.master,"bandpass")}
+     if(level===2)for(let i=0;i<10;i++){const t=now+Math.random()*1.5;
+       this.tone(t,620+Math.random()*520,.28,"triangle",.035,900+Math.random()*500)}}},
+ schedule(step,t,dest,tr){const g=tr.genre,s=step%16,bar=Math.floor(step/16),root=[55,49,58.27,65.41][tr.seed%4],scale=[1,1.189,1.335,1.498,1.782,2];
+   const note=scale[(tr.seed+bar*2+s)%scale.length];
+   if(g==="house"){if(s%4===0)this.kick(t,false,dest);if(s%4===2)this.noise(t,.05,.16,7000,dest);if(s===4||s===12)this.noise(t,.14,.25,1800,dest);
+     if(s%2===0)this.tone(t,root*2,.16,"triangle",.20,null,dest);if([0,3,6,10].includes(s)&&tr.tier>1)this.tone(t,root*8*note,.12,"square",.055,null,dest)}
+   else if(g==="trance"){if(s%4===0)this.kick(t,false,dest);if(s%2===0)this.noise(t,.035,.10,8000,dest);if(s%4!==0)this.tone(t,root*2,.11,"sawtooth",.11,null,dest);
+     this.tone(t,root*8*note,.13,"sawtooth",.045,null,dest);if(bar===3&&s%4===0)this.tone(t,root*4,.5,"triangle",.12,null,dest)}
+   else if(g==="dnb"){if([0,7,10].includes(s))this.kick(t,false,dest);if(s===4||s===12)this.noise(t,.16,.34,1200,dest);if(s%2===0)this.noise(t,.03,.09,9000,dest);
+     if([0,3,6,10,12].includes(s))this.tone(t,root*1.5,.28,"sine",.34,root,dest);if(tr.tier>2&&s%8===6)this.tone(t,root*6*note,.18,"square",.05,null,dest)}
+   else{if(s%4===0)this.kick(t,true,dest);if(s%4===2)this.noise(t,.06,.18,6000,dest);if([0,6,8,14].includes(s))this.tone(t,root*4*note,.16,"sawtooth",.10,root*2,dest);
+     if(s%2===1&&tr.tier>1)this.tone(t,root*2,.08,"square",.08,null,dest)}
+ }
+};
+function preview(id){const t=trackById(id);
+  if(previewId===id){AudioBox.stop();previewId=null;setBeat(null)}
+  else{AudioBox.play(t,0,.9);previewId=id;setBeat(t);
+    if(S&&S.view==="shop"){const seller=SELLERS[t.genre];sellerLine=`<b>${seller.name}:</b> “Esse é o <b>${t.name}</b> — força ${powerLetter(t)}, ${fmtTime(t.duration)} de pista. Ouve o grave e decide.”`;sellerGenre=t.genre}}
+  render(false)}
+function stopPreview(){if(!gig)AudioBox.stop();previewId=null;if(!gig)setBeat(null)}
+
+/* ===== Interface ===== */
+function render(scroll=true){
+  document.body.dataset.screen=!S?"start":gig?"gig":S.view;
+  $("#hud").innerHTML=S?`
+    <div class="stat"><small>${S.phase==="day"?"☀️ Dia":"🌙 Noite"}</small><b>${S.day}</b> <span class="small muted">${weekday()}</span></div>
+    <div class="stat"><small>Grana</small><b>${money(S.cash)}</b></div>
+    <div class="stat"><small>Respeito</small><b>${S.respect}</b></div>
+    <div class="stat"><small>Energia</small><b>${S.energy}/15</b></div>`:"";
+  $("#nav").innerHTML=S?`
+    <button class="btn ${S.view==="map"?"active":"alt"}" onclick="go('map')">🗺️ Mapa</button>
+    <button class="btn ${S.view==="home"?"active":"alt"}" onclick="go('home')">🏠 Loft</button>
+    <button class="btn ${S.view==="shop"?"active":"alt"}" onclick="go('shop')">💿 Lojas</button>
+    <button class="btn ${S.view==="pack"?"active":"alt"}" onclick="go('pack')">🎒 Maleta (${S.pack.length}/10)</button>
+    <button class="btn ${S.view==="venues"?"active":"pink"}" onclick="go('venues')">🌙 Noite</button>
+    <button class="btn alt" onclick="toggleSound()">${AudioBox.muted?"🔇 Som":"🔊 Som"}</button>
+    <button class="btn alt" onclick="confirmReset()">↺ Novo jogo</button>`:"";
+  if(!S)return renderStart();
+  if(gig)return renderGig();
+  ({map:renderMap,home:renderHome,shop:renderShop,pack:renderPack,venues:renderVenues}[S.view]||renderMap)();
+
+}
+function go(view){if(gig)return;if(view!=="shop"&&view!=="pack")stopPreview();S.view=view;save();render()}
+function setPhase(phase){if(gig)return;stopPreview();S.phase=phase;S.view=phase==="night"?"venues":"map";save();render()}
+function openShop(genre){if(gig)return;S.shopGenre=genre;sellerGenre=genre;sellerLine="";S.view="shop";save();render()}
+function openVenues(filter){if(gig)return;stopPreview();S.venueFilter=filter;S.view="venues";save();render()}
+function toggleSound(){AudioBox.init();AudioBox.toggleMute();render(false)}
+function setBeat(track){document.documentElement.style.setProperty("--beat",track?(60/GENRES[track.genre].bpm)+"s":".48s")}
+function cityScene(kind){
+  const stars=Array.from({length:42},(_,i)=>`<circle class="twinkle" cx="${(i*67)%1000}" cy="${18+(i*37)%150}" r="${1+(i%3)*.7}" fill="#fff" style="animation-delay:${(i%9)*-.3}s"/>`).join("");
+  const wins=Array.from({length:90},(_,i)=>`<rect class="${i%7===0?"win":""}" x="${12+(i*53)%960}" y="${205+(i*41)%165}" width="7" height="10" fill="${i%5===0?"#27e8ff":"#ffd76a"}" opacity="${.45+(i%5)*.12}" style="animation-delay:${(i%11)*-.4}s"/>`).join("");
+  const eq=Array.from({length:18},(_,i)=>`<rect class="eqbar" x="${330+i*20}" y="${118-((i*29)%58)}" width="12" height="${34+((i*29)%58)}" rx="3" fill="${["#27e8ff","#ff2e88","#ffb347","#9dff3f"][i%4]}" opacity=".85" style="animation-delay:${(i%7)*-.09}s;animation-duration:${.34+(i%5)*.07}s"/>`).join("");
+  const speaker=x=>`<g><rect x="${x}" y="238" width="86" height="132" rx="10" fill="#0a0514" stroke="#5a3c7d" stroke-width="4"/>
+    <circle class="speaker-cone" cx="${x+43}" cy="282" r="27" fill="#241a33" stroke="#ff6633" stroke-width="5"/><circle cx="${x+43}" cy="282" r="9" fill="#ffb347"/>
+    <circle class="speaker-cone" cx="${x+43}" cy="338" r="19" fill="#241a33" stroke="#27e8ff" stroke-width="4"/></g>`;
+  return `<div class="scene"><svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+   <defs><linearGradient id="sky${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a33"/><stop offset=".55" stop-color="#3b0f4f"/><stop offset="1" stop-color="#0a0514"/></linearGradient></defs>
+   <rect width="1000" height="460" fill="url(#sky${kind})"/>${stars}
+   <circle cx="862" cy="76" r="42" fill="#ffe9b8"/><circle cx="862" cy="76" r="62" fill="#ffcf70" opacity=".18"/>
+   <path d="M0 390 L0 250 L70 250 L70 185 L145 185 L145 285 L215 285 L215 140 L300 140 L300 255 L380 255 L380 195 L470 195 L470 300 L555 300 L555 160 L645 160 L645 270 L725 270 L725 205 L815 205 L815 290 L895 290 L895 225 L1000 225 L1000 390 Z" fill="#150a26"/>
+   ${wins}
+   <rect y="388" width="1000" height="72" fill="#05030c"/>
+   <g class="carlight"><rect x="0" y="414" width="92" height="5" rx="3" fill="#27e8ff"/><rect x="18" y="424" width="58" height="4" rx="2" fill="#ff2e88"/></g>
+   <g class="carlight b"><rect x="0" y="438" width="110" height="5" rx="3" fill="#ffb347"/></g>
+   ${eq}${speaker(92)}${speaker(822)}
+   <g class="dj-bob"><circle cx="500" cy="238" r="34" fill="#f2b183"/><path d="M462 232 a38 38 0 0 1 76 0 l0 12 l-76 0 Z" fill="#16051f"/>
+   <rect x="452" y="224" width="17" height="42" rx="8" fill="#ff2e88"/><rect x="531" y="224" width="17" height="42" rx="8" fill="#ff2e88"/>
+   <circle cx="487" cy="242" r="4" fill="#16051f"/><circle cx="513" cy="242" r="4" fill="#16051f"/><path d="M486 260 Q500 270 514 260" stroke="#16051f" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M452 330 Q500 272 548 330 L560 386 L440 386 Z" fill="#ff6633"/><path d="M452 330 Q410 350 392 374" stroke="#f2b183" stroke-width="17" fill="none" stroke-linecap="round"/>
+   <path d="M548 330 Q592 306 612 282" stroke="#f2b183" stroke-width="17" fill="none" stroke-linecap="round"/></g>
+   <rect x="352" y="378" width="296" height="54" rx="10" fill="#0a0514" stroke="#5a3c7d" stroke-width="4"/>
+   <g class="discospin"><circle cx="425" cy="405" r="24" fill="#050505" stroke="#333" stroke-width="4"/><circle cx="425" cy="405" r="8" fill="#27e8ff"/><rect x="423" y="383" width="4" height="14" fill="#fff"/></g>
+   <g class="discospin"><circle cx="575" cy="405" r="24" fill="#050505" stroke="#333" stroke-width="4"/><circle cx="575" cy="405" r="8" fill="#ff2e88"/><rect x="573" y="383" width="4" height="14" fill="#fff"/></g>
+   <rect x="486" y="392" width="28" height="7" rx="3" fill="#9dff3f"/>
+   <g class="discospin"><circle cx="500" cy="58" r="27" fill="#cbb8dd"/><path d="M473 58 H527 M500 31 V85 M481 39 Q500 58 519 39 M481 77 Q500 58 519 77" stroke="#5a3c7d" stroke-width="3" fill="none"/></g>
+   ${Array.from({length:16},(_,i)=>`<path class="sparkle" d="M${455+(i*23)%100} ${38+(i*31)%80} l3 8 l8 3 l-8 3 l-3 8 l-3-8 l-8-3 l8-3Z" fill="#fff" style="animation-delay:${(i%6)*-.2}s"/>`).join("")}
+  </svg></div>`;
+}
+function renderStart(){
+  $("#app").innerHTML=`<section class="stage">${cityScene("start")}
+   <div class="stage-inner"><div class="hero-copy"><h2>Respeito, grana e<br>som que levanta a pista.</h2>
+   <p>De dia, garimpe discos de <b>House</b>, <b>Trance</b>, <b>Drum 'n' Bass</b> e <b>Hardcore</b>. Monte sua maleta. À noite, leia a pista: cada festa tem um gosto escondido — e a multidão é a única juíza.</p>
+   <p>Suba das festinhas de casa para os clubes. Vença em <b>5 clubes diferentes</b> e receba o convite para o lendário <b>Mystery Club</b>.</p>
+   <div class="row"><input id="djname" type="text" maxlength="24" placeholder="Seu nome de DJ" value="DJ Convidado">
+   <button class="btn" onclick="startGame()">▶ Começar a carreira</button></div>
+   <p class="small muted">Você começa como no original: $100, respeito 0 e energia 15. Mas aqui ninguém pede cartão pra liberar o resto do jogo. 😄</p>
+   </div></div></section>`;
+}
+function startGame(){S=newState($("#djname").value.trim());save();render();showModal("Dia 1 — o loft",`<p>Bem-vindo, <b>${esc(S.djName)}</b>. A cidade ainda não sabe seu nome.</p><p>1. Abra o <b>Mapa</b>, visite as lojas e monte sua primeira maleta: com $100 dá para levar <b>4 discos básicos de estilos diferentes por $88</b> — ou 3 básicos mais fortes por até $90.<br>2. Confira os discos na <b>Maleta</b>.<br>3. Quando cair a noite, escolha uma festa no mapa, converse com o host e descubra o gosto da pista faixa a faixa — sempre com o próximo disco esperando no outro toca-discos.</p><p class="muted">Dica de veterano: não gaste tudo num estilo só. A pista muda — sua maleta precisa mudar junto.</p>`)}
+function confirmReset(){showModal("Começar do zero?",`<p>Isso apaga a carreira atual salva neste navegador.</p><div class="row"><button class="btn pink" onclick="resetGame()">Apagar e recomeçar</button><button class="btn alt" onclick="closeModal()">Cancelar</button></div>`)}
+function resetGame(){stopGigTimer();AudioBox.stop();previewId=null;gig=null;S=null;localStorage.removeItem("dj-nights-remake-save");closeModal();render()}
+function mapLocations(){
+  const locs=[{id:"loft",type:"loft",name:"Seu loft",icon:"🏠",x:11,y:31}];
+  const shopPos={house:[27,17],trance:[49,14],dnb:[72,18],hardcore:[89,34]};
+  Object.keys(GENRES).forEach(g=>locs.push({id:"shop-"+g,type:"shop",genre:g,name:SELLERS[g].shop,icon:GENRES[g].icon,x:shopPos[g][0],y:shopPos[g][1]}));
+  const housePos=[[10,61],[20,72],[30,60],[39,73],[47,61],[13,87],[24,88],[35,86],[45,88],[52,76]];
+  const clubPos=[[61,61],[70,72],[79,60],[88,72],[94,58],[62,87],[72,88],[82,86],[91,88],[96,76]];
+  S.venues.forEach(v=>{
+    if(v.type==="house"){const i=parseInt(v.id.replace(/\D/g,""),10)-1;locs.push({id:v.id,type:"house",venue:v,name:v.name,icon:"🎉",x:housePos[i][0],y:housePos[i][1]})}
+    if(v.type==="club"){const i=parseInt(v.id.replace(/\D/g,""),10)-1;locs.push({id:v.id,type:"club",venue:v,name:v.name,icon:"🪩",x:clubPos[i][0],y:clubPos[i][1]})}
+    if(v.type==="mystery")locs.push({id:v.id,type:"mystery",venue:v,name:distinctClubWins()>=5?"Mystery Club":"???",icon:"👑",x:53,y:91});
+  });
+  return locs;
+}
+function selectMap(id){selectedMapId=id;render(false)}
+function closeMapPanel(){selectedMapId=null;render(false)}
+function mapPanel(loc){
+  if(!loc)return "";
+  if(loc.type==="loft")return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" title="Fechar">✕</button><div class="genre house">🏠 Seu loft</div><h3>Base de operações</h3>
+    <p class="muted">Aqui você prepara a maleta, descansa e decide quando a cidade acorda — ou quando ela ferve.</p>
+    <p><span class="badge">🎒 Maleta ${S.pack.length}/10</span><span class="badge">💿 Coleção ${S.owned.length}</span><span class="badge">⚡ Boosts ${S.boosts}</span></p>
+    <div class="row"><button class="btn" onclick="go('home')">Entrar no loft</button>
+    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`:`<button class="btn alt" onclick="sleep()">😴 Dormir</button>`}</div></article>`;
+  if(loc.type==="shop"){const seller=SELLERS[loc.genre];return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" title="Fechar">✕</button>
+    <div class="character"><div class="avatar" style="--char:${seller.color}">${seller.face}</div>
+    <div><div class="genre ${GENRES[loc.genre].color}">${GENRES[loc.genre].icon} Loja de ${GENRES[loc.genre].name}</div><h3>${seller.shop}</h3>
+    <p class="muted small">Com <b>${seller.name}</b> atrás do balcão.</p></div></div>
+    <p class="speech" style="margin-top:14px"><b>${seller.name}:</b> “${S.phase==="day"?seller.hello:"Já fechei a loja, DJ. Amanhã cedo eu abro as caixas de novo."}”</p>
+    <div class="row"><button class="btn" onclick="openShop('${loc.genre}')">${S.phase==="day"?"Entrar na loja":"Ver a vitrine"}</button></div></article>`}
+  const v=loc.venue,host=hostFor(v),lock=venueLocked(v);
+  return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" title="Fechar">✕</button>
+    <div class="character"><div class="avatar" style="--char:${host.color}">${host.face}</div>
+    <div><div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"🎉 Festa em casa":v.type==="club"?"🪩 Clube • "+WEEK[v.weekday]:"👑 O clube final • Sábado"}</div>
+    <h3>${v.type==="mystery"&&distinctClubWins()<5?"???":v.name}</h3><p class="muted small">${host.name}, ${host.role}.</p></div></div>
+    <p class="speech" style="margin-top:14px"><b>${host.name}:</b> “${v.type==="mystery"&&distinctClubWins()<5?"Você ainda não deveria saber que este lugar existe…":venueHint(v)}”</p>
+    <p><span class="badge">💵 Cachê até ${money(v.pay*1.5)}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
+    ${v.successes?`<span class="badge good">✓ Vencida ${v.successes}x</span>`:""}${S.invites.includes(v.id)?`<span class="badge good">✉️ Convite</span>`:""}</p>
+    ${lock?`<p><span class="badge lock">${lock}</span></p>`:""}
+    <div class="row"><button class="btn pink" ${lock||S.pack.length<3||S.energy<6?"disabled":""} onclick="startGig('${v.id}')">▶ Ir tocar</button>
+    <button class="btn alt" onclick="openVenues('${v.type}')">Ver todas</button>
+    ${S.phase==="day"?`<button class="btn cyan" onclick="setPhase('night')">🌙 Cair a noite</button>`:""}</div></article>`;
+}
+function renderMap(){
+  const locs=mapLocations(),selected=locs.find(l=>l.id===selectedMapId)||null;
+  const featured=TRACKS[(S.day*5)%TRACKS.length];
+  $("#app").innerHTML=`<section class="screen map-screen">
+   <section class="city-map"><div class="map-river"></div><div class="map-park"></div>
+     <span class="map-district" style="left:4%;top:12%">Centro</span><span class="map-district" style="left:5%;top:50%">Bairro das festas</span>
+     <span class="map-district" style="right:5%;top:50%">Distrito dos clubes</span><span class="map-district" style="right:7%;bottom:9%">Parque</span>
+     ${locs.map(loc=>{const locked=loc.venue&&venueLocked(loc.venue,true);
+       return `<button class="map-pin ${loc.type} ${selected&&selected.id===loc.id?"selected":""} ${locked?"locked":""}" style="left:${loc.x}%;top:${loc.y}%"
+        onclick="selectMap('${loc.id}')" title="${loc.name}"><span class="pin-icon"><i>${loc.icon}</i></span><small>${loc.name}</small></button>`}).join("")}
+   </section>
+   <div class="screen-title"><span class="phase-pill ${S.phase==="night"?"night":""}">${S.phase==="day"?"☀️":"🌙"} ${weekday()} • Dia ${S.day}</span>
+     ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`:`<button class="btn alt" onclick="sleep()">😴 Dormir</button>`}</div>
+   ${mapPanel(selected)}</section>`;
+}
+function renderHome(){
+  const featured=TRACKS[(S.day*5)%TRACKS.length];
+  $("#app").innerHTML=`<section class="screen loft-screen"><section class="stage">${cityScene("home")}
+   <button class="hotspot" style="left:16px;top:56px" onclick="go('map')">🚪 Sair pro mapa</button>
+   <button class="hotspot" style="right:16px;top:56px" onclick="go('pack')">📦 Caixas de disco (${S.owned.length})</button>
+   <button class="hotspot" style="right:16px;bottom:76px" onclick="sleep()">🛋️ Sofá — dormir</button>
+   ${S.phase==="day"?`<button class="hotspot" style="left:16px;bottom:76px" onclick="setPhase('night')">🌇 Janela — esperar a noite</button>`:`<button class="hotspot" style="left:16px;bottom:76px" onclick="go('venues')">🎉 Porta da noite — festas</button>`}
+   <div class="stage-inner"><div class="hero-copy"><div class="genre house">${weekday()} • Dia ${S.day} • ${S.phase==="day"?"☀️ Manhã no loft":"🌙 Noite no loft"}</div>
+   <h2>${esc(S.djName)}</h2>
+   <p>${S.won?"Você já é uma lenda da cidade — mas a noite continua chamando.":distinctClubWins()>=5?"O convite chegou: o <b>Mystery Club</b> abre no sábado. Prepare o set da sua vida.":`Faltam <b>${5-distinctClubWins()}</b> clube(s) vencido(s) para o convite do Mystery Club.`}</p>
+   <p class="muted">Coleção: ${S.owned.length} disco(s) • Maleta: ${S.pack.length}/10 • Boosts: ${S.boosts} • Sets: ${S.gigs}</p>
+   <p class="small">💿 Oferta do dia: “${featured.name}” por ${money(priceOf(featured))} na ${SELLERS[featured.genre].shop}.</p>
+   <div class="row"><button class="btn" onclick="go('map')">🗺️ Mapa</button><button class="btn cyan" onclick="go('pack')">🎒 Maleta</button>
+   ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Cair na noite</button>`:`<button class="btn pink" onclick="go('venues')">🎉 Escolher a festa</button>`}</div>
+   </div></div></section></section>`;
+}
+function trackCard(t,mode){
+  const owned=S.owned.includes(t.id),inPack=S.pack.includes(t.id),price=priceOf(t),discount=price<t.price;
+  let action="";
+  if(mode==="shop")action=owned?`<span class="badge good">✓ Na coleção</span>`:S.phase!=="day"?`<span class="badge lock">🌙 Loja fechada</span>`:`<button class="btn" ${S.cash<price?"disabled":""} onclick="buy('${t.id}')">Comprar ${money(price)}</button>`;
+  else action=`<button class="btn ${inPack?"pink":"cyan"}" ${!inPack&&S.pack.length>=10?"disabled":""} onclick="togglePack('${t.id}')">${inPack?"Tirar da maleta":"Pôr na maleta"}</button>
+                <button class="btn alt" onclick="sell('${t.id}')">Vender ${money(t.price/2)}</button>`;
+  return `<article class="card"><div class="sleeve ${t.genre}"><span class="sleeve-genre">${GENRES[t.genre].icon} ${GENRES[t.genre].name}</span><div class="vinyl ${previewId===t.id?"spin":""}"></div><div class="sleeve-title">${t.name}</div></div>
+   <div class="genre ${GENRES[t.genre].color}">Disco nível ${t.tier} ${"★".repeat(t.tier)}${"☆".repeat(4-t.tier)}</div><div class="muted small">${GENRES[t.genre].bpm} BPM • ⏱️ ${fmtTime(t.duration)} • força ${powerLetter(t)}</div>
+   <div class="meters"><label>Força na pista<div class="bar"><i style="width:${t.power*10}%"></i></div></label>
+   <label>Energia<div class="bar"><i style="width:${t.energy*10}%"></i></div></label></div>
+   ${discount&&mode==="shop"?`<span class="badge good">Oferta do dia −20%</span>`:""} ${inPack?`<span class="badge good">🎒 Na maleta</span>`:""}
+   <div class="row spread" style="margin-top:10px"><button class="btn alt" onclick="preview('${t.id}')">${previewId===t.id?"⏹ Parar":"▶ Ouvir loop"}</button>${action}</div></article>`;
+}
+function renderShop(){
+  const seller=SELLERS[S.shopGenre];
+  const tabs=Object.keys(GENRES).map(g=>`<button class="btn ${S.shopGenre===g?"active":"alt"}" onclick="openShop('${g}')">${GENRES[g].icon} ${SELLERS[g].shop}</button>`).join("");
+  const list=TRACKS.filter(t=>t.genre===S.shopGenre);
+  const line=sellerGenre===S.shopGenre&&sellerLine?sellerLine:`<b>${seller.name}:</b> “${S.phase==="day"?seller.hello:"A loja já fechou por hoje, DJ. A vitrine fica, a venda só amanhã."}”`;
+  $("#app").innerHTML=`<section class="screen scroll-screen"><div class="row spread"><div><span class="phase-pill ${S.phase==="night"?"night":""}">${S.phase==="day"?"☀️ Lojas abertas":"🌙 Lojas fechadas"}</span>
+   <h2 style="margin-top:10px">💿 ${seller.shop}</h2></div><button class="btn alt" onclick="go('map')">🗺️ Voltar ao mapa</button></div>
+   <div class="tabs">${tabs}</div>
+   <section class="scene-panel shop-scene"><div class="shop-shelves"></div><div class="counter"></div>
+     <div class="scene-content"><div class="character"><div class="avatar big" style="--char:${seller.color}">${seller.face}</div>
+       <div style="flex:1;min-width:240px"><div class="genre ${GENRES[S.shopGenre].color}">${GENRES[S.shopGenre].icon} ${GENRES[S.shopGenre].name}</div>
+       <h3>${seller.name}</h3><p class="speech">${line}</p>
+       <div class="row" style="margin-top:12px">
+         <button class="btn cyan" onclick="sellerTip()">💬 Pedir uma dica</button>
+         <button class="btn" ${S.phase!=="day"||S.cash<15||S.boosts>=3?"disabled":""} onclick="buyBoost()">⚡ Boost de pista — $15 (${S.boosts}/3)</button>
+         ${S.phase==="night"?`<button class="btn pink" onclick="go('venues')">🎉 Ir pras festas</button>`:`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`}
+       </div><p class="small muted">Boost: um empurrão de energia guardado para o momento crítico do set. Discos básicos custam $22–$30.</p></div></div>
+     </div></section>
+   <div class="grid">${list.map(t=>trackCard(t,"shop")).join("")}</div></section>`;
+}
+function sellerTip(){
+  const seller=SELLERS[S.shopGenre];
+  const candidates=TRACKS.filter(t=>t.genre===S.shopGenre&&!S.owned.includes(t.id)).sort((a,b)=>(b.power/b.price)-(a.power/a.price));
+  const pick=candidates[0];
+  sellerGenre=S.shopGenre;
+  sellerLine=`<b>${seller.name}:</b> “${seller.tip}${pick?` Se o bolso está curto, olha o <b>${pick.name}</b>: força ${powerLetter(pick)}, ${fmtTime(pick.duration)}, ${money(priceOf(pick))}.`:" Você já levou tudo daqui. Respeito."}”`;
+  render(false);
+}
+function buyBoost(){
+  if(S.phase!=="day"||S.cash<15||S.boosts>=3)return;
+  S.cash-=15;S.boosts++;const seller=SELLERS[S.shopGenre];sellerGenre=S.shopGenre;
+  sellerLine=`<b>${seller.name}:</b> “Boost na maleta. Usa quando a pista estiver olhando pro relógio — não desperdiça com a festa já ganha.”`;
+  save();render(false);
+}
+function buy(id){
+  const t=trackById(id),p=priceOf(t);if(S.phase!=="day"||S.cash<p||S.owned.includes(id))return;
+  S.cash-=p;S.owned.push(id);if(S.pack.length<10)S.pack.push(id);
+  const seller=SELLERS[t.genre];sellerGenre=t.genre;
+  sellerLine=`<b>${seller.name}:</b> “<b>${t.name}</b> na maleta! ${S.pack.length<4?"Leva mais um estilo diferente, confia em mim.":"Agora é ler a pista e não vacilar na virada."}”`;
+  save();render(false);
+}
+function sell(id){
+  const t=trackById(id);S.owned=S.owned.filter(x=>x!==id);S.pack=S.pack.filter(x=>x!==id);S.cash+=Math.round(t.price/2);
+  if(previewId===id)stopPreview();save();render(false);
+}
+function togglePack(id){S.pack=S.pack.includes(id)?S.pack.filter(x=>x!==id):[...S.pack,id].slice(0,10);save();render(false)}
+function renderPack(){
+  const owned=S.owned.map(trackById);
+  const slots=Array.from({length:10},(_,i)=>{const t=S.pack[i]?trackById(S.pack[i]):null;
+    return `<div class="crate-slot ${t?"full":""}">${t?`${GENRES[t.genre].icon}<br><b>${t.name}</b><br>${fmtTime(t.duration)}`:"vazio"}</div>`}).join("");
+  $("#app").innerHTML=`<section class="screen scroll-screen"><div class="row spread"><div><h2>🎒 Coleção & maleta</h2><p class="muted">A maleta leva até 10 discos. No set, um toca enquanto o próximo espera no outro deck — varie estilo e energia para não ficar sem saída.</p></div>
+   <button class="btn alt" onclick="go('map')">🗺️ Mapa</button></div><div class="crate-slots">${slots}</div>
+   ${owned.length?`<div class="grid">${owned.map(t=>trackCard(t,"pack")).join("")}</div>`:`<div class="notice">Sua coleção está vazia. Passe nas <b>Lojas</b> com seus $100 e garimpe os primeiros discos.</div>`}</section>`;
+}
+
+function venueHint(v){
+  const sorted=Object.keys(GENRES).sort((a,b)=>v.prefs[b]-v.prefs[a]);
+  return `Boato da porta: a galera curte ${GENRES[sorted[0]].clue}… ou talvez ${GENRES[sorted[1]].clue}.`;
+}
+function venueLocked(v,ignorePhase=false){
+  if(!ignorePhase&&S.phase!=="night")return "☀️ A festa só começa à noite";
+  if(v.type==="mystery"&&distinctClubWins()<5)return `🔒 Vença em 5 clubes diferentes (${distinctClubWins()}/5)`;
+  if(v.type!=="house"&&WEEK[(S.day-1)%7]!==WEEK[v.weekday])return `📅 Só abre ${WEEK[v.weekday].toLowerCase()}`;
+  if(S.respect<v.respectReq&&!S.invites.includes(v.id))return `🔒 Precisa de ${v.respectReq} de respeito (você tem ${S.respect})`;
+  return "";
+}
+function renderVenues(){
+  const filters=[["house","🏠 Festas em casa"],["club","🪩 Clubes"],["mystery","👑 Mystery Club"]];
+  const list=S.venues.filter(v=>v.type===S.venueFilter);
+  $("#app").innerHTML=`<section class="screen scroll-screen"><div class="row spread"><div><span class="phase-pill ${S.phase==="night"?"night":""}">${S.phase==="day"?"☀️ Ainda é dia":"🌙 A noite caiu"}</span>
+   <h2 style="margin-top:10px">🎉 Festas de ${weekday().toLowerCase()}</h2>
+   <p class="muted">Um set custa <b>6 de energia</b> e usa 6 faixas: um disco toca, o próximo espera no outro deck. ${S.pack.length<3?`<b style="color:var(--pink)">Sua maleta tem só ${S.pack.length} disco(s) — leve pelo menos 3.</b>`:""}</p></div>
+   <div class="row"><button class="btn alt" onclick="go('map')">🗺️ Mapa</button>
+   ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`:""}</div></div>
+   <div class="tabs">${filters.map(([f,label])=>`<button class="btn ${S.venueFilter===f?"active":"alt"}" onclick="S.venueFilter='${f}';save();render(false)">${label}</button>`).join("")}</div>
+   <div class="grid">${list.map(v=>{const lock=venueLocked(v);const known=Object.entries(v.known).sort((a,b)=>b[1]-a[1]);
+     return `<article class="card"><div class="venue-banner ${v.type}"><div class="neonsign">${v.name}</div><div class="bigicon">${v.type==="house"?"🏠":v.type==="club"?"🪩":"👑"}</div><div class="skyline"></div><div class="lit"></div></div>
+     <div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"Festa em casa":v.type==="club"?"Clube • "+WEEK[v.weekday]:"O clube final • Sábado"}</div>
+     ${(()=>{const host=hostFor(v);return `<div class="character" style="margin:10px 0"><div class="avatar" style="--char:${host.color};flex-basis:54px;width:54px;height:54px;font-size:32px">${host.face}</div>
+       <div><b>${host.name}</b><div class="muted small">${host.role}</div><div class="small">“${venueHint(v)}”</div></div></div>`})()}
+     <div><span class="badge">💵 Cachê até ${money(v.pay*1.5)}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
+     ${v.successes?`<span class="badge good">✓ Vencida ${v.successes}x</span>`:""}${S.invites.includes(v.id)?`<span class="badge good">✉️ Você tem convite</span>`:""}</div>
+     ${known.length?`<p class="small muted">📓 Seu caderninho: ${known.map(([g,s])=>`${GENRES[g].name} ${s>=65?"🔥":s>=48?"👍":"🧊"}`).join(" • ")}</p>`:`<p class="small muted">📓 Gosto da pista ainda desconhecido.</p>`}
+     <div class="row" style="margin-top:10px"><button class="btn ${v.type==="house"?"":"pink"}" ${lock||S.pack.length<3||S.energy<6?"disabled":""} onclick="startGig('${v.id}')">▶ Chegar na festa</button>
+     ${lock?`<span class="badge lock">${lock}</span>`:S.energy<6?`<span class="badge lock">🥱 Energia insuficiente — durma</span>`:""}</div></article>`}).join("")}</div></section>`;
+}
+let gigTimer=null;
+function gigVenue(){return S.venues.find(x=>x.id===gig.venueId)}
+function crowdMood(){if(!gig||gig.phase==="silence"||gig.groove<28)return"boo";if(gig.groove<45)return"idle";if(gig.groove<68)return"dance";return"party"}
+function dancersHTML(){
+  const skins=["#f2b183","#c68642","#8d5524","#ffdbac","#a0663a"],hairs=["#16051f","#3a2115","#7a4a24","#b26bff","#27e8ff","#ff2e88"],
+        clothes=["#ff6633","#27e8ff","#ff2e88","#9dff3f","#ffb347","#7a4dff","#19b8d6"];
+  return Array.from({length:16},(_,i)=>`<div class="dancer" style="--skin:${skins[i%skins.length]};--hair:${hairs[(i*2)%hairs.length]};--clothes:${clothes[(i*3)%clothes.length]};animation-delay:${(i%7)*-.09}s">
+    <div class="arm left"></div><div class="arm right"></div><div class="legs"></div><div class="body"></div><div class="head"></div><div class="hair"></div></div>`).join("");
+}
+function startGig(id){
+  stopPreview();const v=S.venues.find(x=>x.id===id);if(!v||venueLocked(v)||S.pack.length<3||S.energy<6)return;
+  S.energy-=6;S.gigs++;v.attempts++;
+  const host=hostFor(v);
+  gig={venueId:id,phase:"arrival",groove:35,party:33,scores:[],played:[],currentId:null,nextId:null,deck:0,
+    currentScore:null,lastGenre:null,lastTrack:null,startedAt:0,endsAt:0,duration:0,pausedRemaining:0,silenceSince:0,boostUsed:false,
+    reaction:"A pista está te encarando…",detail:"Prepare um disco em cada toca-discos: um toca, o outro espera a virada.",
+    hostLine:v.successes?`Você voltou, ${esc(S.djName)}! A galera ainda fala da última noite. Não estraga a reputação, hein?`:
+      v.type==="house"?`Chegou o DJ! A casa é sua — só não deixa minha tia sentar. ${venueHint(v)}`:
+      v.type==="club"?`Boa noite, ${esc(S.djName)}. A pista é exigente e o relógio não perdoa: deixa sempre o próximo disco pronto. ${venueHint(v)}`:
+      `Então você chegou até aqui. Toque como se a cidade inteira estivesse ouvindo — porque está.`};
+  selectedMapId=id;save();render();
+}
+function cancelGig(){
+  if(!gig||!["arrival","ready"].includes(gig.phase))return;
+  const v=gigVenue();S.energy=Math.min(15,S.energy+6);S.gigs=Math.max(0,S.gigs-1);v.attempts=Math.max(0,v.attempts-1);
+  gig=null;S.view="venues";save();render();
+}
+function renderGig(){
+  const v=gigVenue(),host=hostFor(v);
+  const sceneTop=`<div class="gig-title"><div class="genre hardcore">${v.type==="house"?"Festa em casa":v.type==="club"?"Clube":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
+  if(gig.phase==="arrival"){
+    const known=Object.entries(v.known).sort((x,y)=>y[1]-x[1]);
+    $("#app").innerHTML=`<section class="screen arrival-screen">
+     <section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
+       <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.4+(i%6)*.07}s;opacity:.45"></i>`).join("")}</div>
+       <div class="beam a"></div><div class="beam b"></div><div class="dancefloor mood-idle" id="dancefloor">${dancersHTML()}</div></section>
+     <section class="arrival-panel">
+       <div class="character"><div class="avatar big" style="--char:${host.color}">${host.face}</div>
+       <div style="flex:1;min-width:240px"><div class="genre house">${host.role} • 🎯 party meter ${v.difficulty}</div><h3>${host.name} recebe você</h3>
+       <p class="speech"><b>${host.name}:</b> “${gig.hostLine}”</p>
+       <p class="small">${known.length?`📓 Seu caderninho aqui: ${known.map(([g,sc])=>`${GENRES[g].name} ${sc>=65?"🔥":sc>=48?"👍":"🧊"}`).join(" • ")}`:"📓 Você ainda não conhece o gosto desta pista. Teste estilos e observe o groove."}
+       <span class="muted">🎒 ${S.pack.map(id=>{const t=trackById(id);return `${GENRES[t.genre].icon} ${t.name}`}).join(" • ")}</span></p>
+       <div class="row"><button class="btn pink" onclick="prepareDecks()">🎧 Assumir os toca-discos</button>
+       <button class="btn alt" onclick="cancelGig()">Voltar sem tocar</button></div></div></div>
+     </section></section>`;
+    return;
+  }
+  const current=gig.currentId?trackById(gig.currentId):null,next=gig.nextId?trackById(gig.nextId):null;
+  const trackNo=Math.min(6,gig.scores.length+(current?1:0)||1);
+  const deckPanel=side=>{
+    const isCurrent=side===gig.deck,t=isCurrent?current:next;
+    const status=gig.phase==="silence"?"🔇 SILÊNCIO":!t?"VAZIO":isCurrent?(gig.phase==="ready"?"PRONTO":gig.phase==="paused"?"PAUSADO":"▶ TOCANDO"):"⏳ EM ESPERA";
+    const labelColor=t?{house:"#ffb347",trance:"#27e8ff",dnb:"#9dff3f",hardcore:"#ff8fab"}[t.genre]:"#888";
+    const remaining=gig.phase==="ready"&&current?current.duration:gig.phase==="paused"?gig.pausedRemaining/1000:Math.max(0,(gig.endsAt-performance.now())/1000);
+    return `<article class="turntable ${t&&isCurrent&&gig.phase==="playing"?"live":t&&!isCurrent?"queued":""}">
+      <div class="deck-status">${side===0?"DECK A":"DECK B"} • ${status}</div>
+      <div class="platter ${t&&isCurrent&&gig.phase==="playing"?"playing":""}"><div class="label" style="--label:${labelColor}">${t?GENRES[t.genre].icon+"<br>"+GENRES[t.genre].name:"sem disco"}</div></div>
+      <div class="tonearm"></div>
+      <div class="deck-track">${t?`<b>${t.name}</b> <span class="muted small">${GENRES[t.genre].name} • força ${powerLetter(t)} • ${GENRES[t.genre].bpm} BPM</span>`:`<span class="muted small">${isCurrent?"Escolha o primeiro disco":"Clique num disco para deixar esperando"}</span>`}</div>
+      ${isCurrent&&current?`<div class="track-timer" id="trackTimer" title="tempo restante da faixa">${fmtTime(remaining)}</div>
+      <div class="track-progress"><i id="trackProgress" style="width:${gig.phase==="ready"?0:Math.min(100,Math.max(0,(1-remaining/gig.duration)*100))}%"></i></div>`:
+      t?`<div class="track-timer" style="color:var(--cyan)" title="duração quando entrar">${fmtTime(t.duration)}</div>`:`<div class="track-timer" style="color:#665">--:--</div>`}
+    </article>`;
+  };
+  $("#app").innerHTML=`<section class="screen gig-screen">
+   <section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
+     <div class="gig-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
+     <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.32+(i%6)*.06}s;opacity:${.35+gig.groove/160}"></i>`).join("")}</div>
+     <div class="smoke" style="left:2%;bottom:70px"></div><div class="smoke" style="right:2%;bottom:100px;animation-delay:-4s"></div>
+     <div class="beam a"></div><div class="beam b"></div>
+     <div class="host-dock"><div class="avatar" style="--char:${host.color}">${host.face}</div>
+       <div class="speech"><b>${host.name}:</b> “<span id="hostLine">${gig.hostLine}</span>”</div></div>
+     <div class="dancefloor mood-${crowdMood()}" id="dancefloor">${dancersHTML()}</div></section>
+   <div class="meter-stack">
+     <div class="groove"><i id="grooveFill" style="width:${gig.groove}%"></i><span id="grooveText">GROOVE ${Math.round(gig.groove)} / 100</span></div>
+     <div class="party-meter"><i id="partyFill" style="width:${gig.party}%"></i><em style="left:${v.difficulty}%"></em>
+       <span id="partyText">PARTY ${Math.round(gig.party)} / 100 • meta ${v.difficulty} • faixa ${trackNo}/6</span></div>
+   </div>
+   <div class="deck-console">${deckPanel(0)}
+     <article class="mixer"><div class="genre trance">Mixer</div>
+       <div class="crossfader"><i style="left:${gig.deck===0?"4%":"calc(96% - 24px)"}"></i></div>
+       <div class="row spread small muted"><span>A</span><span>B</span></div>
+       ${gig.phase==="ready"?`<button class="btn pink" ${current?"":"disabled"} onclick="startSet()">▶ Soltar o som</button>
+         <p class="small muted" style="margin:0">${next?"Já tem disco em espera.":"Clique em outro disco p/ deixar em espera."}</p>`:""}
+       ${gig.phase==="playing"||gig.phase==="paused"?`
+         <button class="btn pink" ${next&&gig.phase==="playing"?"":"disabled"} onclick="crossfadeNow()">↔️ Virar p/ o próximo</button>
+         <div class="row" style="flex-wrap:nowrap"><button class="btn alt" style="flex:1" onclick="togglePauseGig()">${gig.phase==="paused"?"▶ Continuar":"⏸ Pausar"}</button>
+         <button class="btn alt" onclick="toggleSound()" title="som">${AudioBox.muted?"🔇":"🔊"}</button></div>`:""}
+       ${gig.phase==="silence"?`<p class="small" style="color:var(--pink);margin:0"><b>Vaia no silêncio!</b> Escolha um disco já.</p>`:""}
+       <button class="btn cyan" ${S.boosts>0&&!gig.boostUsed&&gig.phase!=="ready"?"":"disabled"} onclick="useBoost()">⚡ Boost (${S.boosts})</button>
+       ${next&&gig.phase!=="ready"?`<button class="btn alt" onclick="removeNext()">Tirar o próximo</button>`:""}
+     </article>${deckPanel(1)}</div>
+   <div class="crate-row"><h3>🎒 Maleta</h3>
+     <div class="crate-strip">${S.pack.map(trackById).map(t=>{
+       const state=t.id===gig.currentId?"current":t.id===gig.nextId?"next":gig.played.includes(t.id)?"played":"";
+       const tag=t.id===gig.currentId?"▶ tocando":t.id===gig.nextId?"⏳ em espera":gig.played.includes(t.id)?"já tocou":"na maleta";
+       return `<button class="crate-track ${state}" onclick="queueTrack('${t.id}')">
+         <div class="genre ${GENRES[t.genre].color}">${GENRES[t.genre].icon} ${GENRES[t.genre].name} • ${tag}</div>
+         <b>${t.name}</b><div class="muted small">Força ${powerLetter(t)} • energia ${t.energy}/10 • ⏱️ ${fmtTime(t.duration)}</div></button>`}).join("")}</div></div>
+  </section>`;
+}
+function prepareDecks(){gig.phase="ready";render(false)}
+function queueTrack(id){
+  if(!gig)return;
+  if(gig.phase==="ready"){
+    if(id===gig.currentId){gig.currentId=gig.nextId;gig.nextId=null}
+    else if(id===gig.nextId)gig.nextId=null;
+    else if(!gig.currentId)gig.currentId=id;
+    else gig.nextId=id;
+    render(false);return;
+  }
+  if(gig.phase==="silence"){beginTrack(id,{late:true});return}
+  if(gig.phase==="playing"||gig.phase==="paused"){
+    if(id===gig.currentId)return;
+    gig.nextId=gig.nextId===id?null:id;render(false);
+  }
+}
+function removeNext(){gig.nextId=null;render(false)}
+function startSet(){
+  if(!gig||gig.phase!=="ready"||!gig.currentId)return;
+  const first=gig.currentId,queued=gig.nextId;gig.nextId=null;gig.phase="playing";
+  beginTrack(first,{queued});
+}
+function scoreTrack(t){
+  const v=gigVenue(),desired=[5,6,8,9,7,10][Math.min(5,gig.scores.length)];
+  let score=v.prefs[t.genre]*1.18+t.power*3.1-Math.abs(t.energy-desired)*1.25+(Math.random()*8-4);
+  if(gig.lastGenre&&gig.lastGenre!==t.genre)score+=5;
+  if(gig.lastGenre===t.genre)score-=4;
+  if(gig.lastTrack===t.id)score-=13;else if(gig.played.includes(t.id))score-=7;
+  return Math.max(2,Math.min(100,Math.round(score)));
+}
+function crowdWords(score){
+  const scene=$("#clubscene");if(!scene)return;
+  const words=score>=82?["🔥 UHUUL!","🙌 ISSO!","👏👏👏"]:score>=68?["🙌 Aêê!","👏👏","💃 Bora!"]:
+    score>=54?["😄 Boa!","👏","🕺"]:score>=42?["😐 Hmm…","🥤","👀"]:score>=28?["🥶 Troca isso!","👎","😬"]:["🚪 Buuu!","👎👎","😡 Cadê o DJ?"];
+  words.forEach((w,i)=>{const el=document.createElement("span");el.className="crowd-word";el.textContent=w;
+    el.style.left=(12+Math.random()*68)+"%";el.style.bottom=(120+Math.random()*70)+"px";el.style.animationDelay=(i*.28)+"s";
+    scene.appendChild(el);setTimeout(()=>el.remove(),2900)});
+}
+function beginTrack(id,opts={}){
+  const t=trackById(id),v=gigVenue(),host=hostFor(v),score=scoreTrack(t);
+  const previousDeck=gig.deck,silenceFor=gig.silenceSince?(performance.now()-gig.silenceSince)/1000:0;
+  if(opts.crossfade)gig.deck=previousDeck===0?1:0;
+  gig.currentId=id;gig.currentScore=score;gig.phase="playing";gig.duration=t.duration;
+  gig.startedAt=performance.now();gig.endsAt=gig.startedAt+t.duration*1000;gig.silenceSince=0;
+  if(opts.queued)gig.nextId=opts.queued;
+  v.known[t.genre]=Math.max(v.known[t.genre]||0,score);
+  gig.reaction=score>=82?"🔥 A pista EXPLODIU!":score>=68?"🙌 Todo mundo dançando!":score>=54?"😄 O groove está subindo":score>=42?"😐 Reação morna…":score>=28?"🥶 A galera esfriou":"🚪 Vaias na pista!";
+  gig.detail=`“${t.name}” (${GENRES[t.genre].name}) está no deck ${gig.deck===0?"A":"B"} por ${fmtTime(t.duration)}. ${gig.nextId?"O próximo já está em espera — capricha na virada.":"Prepare o próximo disco antes do tempo acabar!"}`;
+  gig.hostLine=score>=68?"É ISSO! Olha essa pista, DJ!":score>=54?"Boa… continua lendo a galera.":score>=42?"Tá morno. Me surpreende na próxima.":"DJ… a galera tá olhando pra porta. Troca o rumo!";
+  if(opts.late){const silent=Math.min(12,silenceFor||4);
+    gig.party=Math.max(0,gig.party-silent);gig.groove=Math.max(0,gig.groove-8);
+    gig.hostLine="Finalmente! Silêncio em festa é crime, DJ."}
+  if(opts.crossfade)AudioBox.crossfadeTo(t,previousDeck,2.6);
+  else AudioBox.play(t,gig.deck,.9);
+  previewId=null;setBeat(t);save();render(false);ensureGigTimer();
+  const level=score>=68?2:score>=54?1:score>=42?0:-1;
+  setTimeout(()=>{if(gig&&gig.currentId===id&&gig.phase==="playing"){AudioBox.crowd(level);crowdWords(score);
+    if(score>=82)spawnConfetti(46)}},850);
+}
+function ensureGigTimer(){if(gigTimer)return;gigTimer=setInterval(tickGig,100)}
+function stopGigTimer(){if(gigTimer)clearInterval(gigTimer);gigTimer=null}
+function tickGig(){
+  if(!gig){stopGigTimer();return}
+  if(gig.phase==="playing"){
+    const remaining=(gig.endsAt-performance.now())/1000;
+    const target=gig.currentScore??35;
+    gig.groove+=(target-gig.groove)*.018;
+    gig.party=Math.max(0,Math.min(100,gig.party+(gig.groove-50)/380));
+    updateGigDom(remaining);
+    if(remaining<=0)endCurrent(true);
+  }else if(gig.phase==="silence"){
+    gig.groove=Math.max(0,gig.groove-.35);gig.party=Math.max(0,gig.party-.12);updateGigDom(0);
+  }
+}
+function updateGigDom(remaining){
+  const timer=$("#trackTimer"),progress=$("#trackProgress"),grooveFill=$("#grooveFill"),grooveText=$("#grooveText"),
+        partyFill=$("#partyFill"),partyText=$("#partyText"),floor=$("#dancefloor"),v=gigVenue();
+  if(timer)timer.textContent=gig.phase==="silence"?"0:00":fmtTime(remaining);
+  if(progress)progress.style.width=Math.min(100,Math.max(0,(1-remaining/gig.duration)*100))+"%";
+  if(grooveFill)grooveFill.style.width=gig.groove+"%";
+  if(grooveText)grooveText.textContent=`GROOVE ${Math.round(gig.groove)} / 100`;
+  if(partyFill)partyFill.style.width=gig.party+"%";
+  if(partyText)partyText.textContent=`PARTY ${Math.round(gig.party)} / 100 • meta ${v.difficulty} • faixa ${Math.min(6,gig.scores.length+(gig.currentId?1:0)||1)}/6`;
+  if(floor)floor.className="dancefloor mood-"+crowdMood();
+}
+function endCurrent(auto){
+  if(!gig||gig.phase!=="playing"||!gig.currentId)return;
+  const finished=gig.currentId,score=gig.currentScore,remaining=Math.max(0,(gig.endsAt-performance.now())/1000);
+  const elapsedFraction=1-remaining/gig.duration;
+  gig.scores.push(score);gig.played.push(finished);
+  gig.lastGenre=trackById(finished).genre;gig.lastTrack=finished;gig.currentId=null;gig.currentScore=null;
+  if(gig.scores.length>=6){finishGig();return}
+  if(gig.nextId){
+    const next=gig.nextId;gig.nextId=null;
+    if(auto){gig.party=Math.min(100,gig.party+2);gig.groove=Math.min(100,gig.groove+2)}
+    else if(remaining<=6){gig.party=Math.min(100,gig.party+3);gig.groove=Math.min(100,gig.groove+3)}
+    else if(elapsedFraction<.4){gig.party=Math.max(0,gig.party-4);gig.groove=Math.max(0,gig.groove-6);
+      setTimeout(()=>AudioBox.crowd(-1),500)}
+    beginTrack(next,{crossfade:true});
+  }else{
+    gig.phase="silence";gig.silenceSince=performance.now();AudioBox.stopChannel(gig.deck,1.2);setBeat(null);
+    gig.reaction="🔇 SILÊNCIO… E VAIA!";
+    gig.detail="O disco acabou e não tinha nenhum em espera. Escolha outro agora — cada segundo custa party meter.";
+    gig.hostLine="DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
+    save();render(false);ensureGigTimer();AudioBox.crowd(-1);crowdWords(10);
+  }
+}
+function crossfadeNow(){if(gig&&gig.phase==="playing"&&gig.nextId)endCurrent(false)}
+function togglePauseGig(){
+  if(!gig)return;
+  if(gig.phase==="playing"){gig.pausedRemaining=Math.max(0,gig.endsAt-performance.now());gig.phase="paused";
+    if(AudioBox.ctx)AudioBox.ctx.suspend();render(false)}
+  else if(gig.phase==="paused"){gig.endsAt=performance.now()+gig.pausedRemaining;gig.phase="playing";
+    if(AudioBox.ctx)AudioBox.ctx.resume();render(false);ensureGigTimer()}
+}
+function useBoost(){
+  if(!gig||S.boosts<=0||gig.boostUsed||gig.phase==="ready")return;
+  S.boosts--;gig.boostUsed=true;gig.groove=Math.min(100,gig.groove+11);gig.party=Math.min(100,gig.party+6);
+  gig.reaction="⚡ BOOST NA PISTA!";gig.hostLine="Aí sim! A galera acordou de novo!";
+  AudioBox.crowd(2);save();render(false);crowdWords(90);spawnConfetti(34);
+}
+function spawnConfetti(n=42){const scene=$("#clubscene");if(!scene)return;const colors=["#ff6633","#27e8ff","#ff2e88","#9dff3f","#ffb347"];
+  for(let i=0;i<n;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*98+"%";c.style.background=colors[i%colors.length];
+  c.style.animationDelay=(Math.random()*.35)+"s";c.style.transform=`rotate(${Math.random()*360}deg)`;scene.appendChild(c);setTimeout(()=>c.remove(),2400)}}
+function finishGig(){
+  const v=gigVenue(),host=hostFor(v);
+  stopGigTimer();AudioBox.stopChannel(gig.deck,1.6);setBeat(null);
+  const avg=gig.scores.reduce((a,b)=>a+b,0)/gig.scores.length;
+  const success=gig.party>=v.difficulty&&avg>=v.difficulty-10;
+  const pay=success?Math.round(v.pay*(.7+avg/110+gig.party/500)):Math.round(v.pay*.18);
+  const respectDelta=success?Math.max(2,Math.round((avg-45)/4)+(v.type==="club"?4:v.type==="mystery"?15:0)):(avg<35?-2:0);
+  S.cash+=pay;S.respect=Math.max(0,S.respect+respectDelta);
+  let extra="";
+  if(success){v.successes++;
+    if(v.type==="house"&&Math.random()<.55){const locked=S.venues.filter(x=>x.type==="club"&&S.respect<x.respectReq&&!S.invites.includes(x.id));
+      if(locked.length){const c=locked[Math.floor(Math.random()*locked.length)];S.invites.push(c.id);extra=`<p>✉️ <b>${host.name}</b> te puxa de canto: <b>“Do jeito que você tocou, seria ótimo no ${c.name}. Toma um convite.”</b> O convite dispensa o respeito mínimo — mas o clube só abre ${WEEK[c.weekday].toLowerCase()}.</p>`}}
+    if(v.type==="club"&&distinctClubWins()===5)extra+=`<p>👑 <b>O convite chegou.</b> Cinco clubes vencidos. Sábado, o Mystery Club abre as portas para você.</p>`;
+    if(v.type==="mystery"){S.won=true;extra+=`<p style="font-size:20px">👑 <b>VOCÊ É UM DJ GOD.</b> A cidade inteira sabe seu nome agora. Continue tocando pelo prazer — sem paywall, para sempre.</p>`}
+  }
+  const title=success?(avg>=78?"Você foi ABSURDO!! 🔥":avg>=65?"Você foi ótimo! 🙌":"Você mandou bem! 😄"):(avg>=40?"Foi melhor que nada… 😐":"A pista não perdoou. 🥶");
+  const scores=gig.scores.join(" • "),party=Math.round(gig.party);
+  AudioBox.crowd(success?(avg>=68?2:1):-1);
+  gig=null;save();
+  showModal(title,`<div class="character"><div class="avatar" style="--char:${host.color}">${host.face}</div>
+    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado."}”</p></div></div>
+    <p><b>${v.name}</b> — party meter final <b>${party}/100</b> (meta ${v.difficulty}).</p>
+    <p>Faixas: <b>${scores}</b> (média ${avg.toFixed(0)}/100)</p>
+    <p>💵 Cachê: <b>${money(pay)}</b> &nbsp; ⭐ Respeito: <b>${respectDelta>=0?"+":""}${respectDelta}</b></p>${extra}
+    <div class="row">${S.energy>=6?`<button class="btn pink" onclick="closeModal()">🌙 Continuar a noite — energia ${S.energy}/15, dá outro set</button>`:`<span class="badge lock">🥱 Energia ${S.energy}/15 — sem fôlego para outro set</span>`}
+    <button class="btn" onclick="closeModal();sleep(true)">🌅 Dormir e acordar no dia ${S.day+1}</button></div>`);
+  render(false);
+}
+function sleep(afterGig=false){
+  stopPreview();
+  if(S.energy<=0&&!afterGig){S.day+=3;S.energy=15;S.phase="day";S.view="map";save();render();
+    return showModal("Você apagou… 😵",`<p>Sem energia, você desmaiou no sofá e perdeu <b>3 dias</b> se recuperando. Energia restaurada — cuide do sono, DJ.</p><button class="btn" onclick="closeModal()">Voltar ao loft</button>`)}
+  S.day++;S.energy=15;S.phase="day";S.view="map";
+  let event="";
+  if(S.day>2&&Math.random()<.16&&S.owned.length>2){const stolen=S.owned[Math.floor(Math.random()*S.owned.length)];const t=trackById(stolen);
+    S.owned=S.owned.filter(x=>x!==stolen);S.pack=S.pack.filter(x=>x!==stolen);const insurance=Math.round(t.price*.6);S.cash+=insurance;
+    event=`<p>🚨 Durante a madrugada, levaram seu disco <b>“${t.name}”</b>. O seguro pagou ${money(insurance)} — o suficiente para garimpar um substituto.</p>`}
+  save();render();
+  if(event)showModal("Notícia ruim…",event+`<button class="btn" onclick="closeModal()">Seguir o dia</button>`);
+}
+function showModal(title,html){$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><h2>${title}</h2>${html}</div></div>`}
+function closeModal(){$("#modal").innerHTML=""}
+render();
+</script>
+</body>
+</html>

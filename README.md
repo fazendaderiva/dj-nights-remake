@@ -14,6 +14,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 - Início igual ao guest do original: $100, respeito 0, energia 15. Discos básicos custam $22–$30, então os $100 iniciais compram 4 básicos de estilos diferentes ($88) ou 3 básicos mais fortes (até $90); níveis superiores custam $38–$50, $58–$74 e $82–$104.
 - Gosto escondido de cada pista (pesos por estilo, como nos dados do arquivo guest), cachê, respeito, clubes em dias específicos da semana e Mystery Club após vencer em 5 clubes diferentes.
 
+**Subversion**: a primeira boate abre na segunda à noite. Fale com Nina na porta. A **Costura** dá bônus por viradas manuais consecutivas na batida; no automático, o som continua sem esse bônus.
+
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.

@@ -430,14 +430,14 @@
   body:has(.laje-scene):before,body[data-screen="shop"]:before{opacity:.07}
   .laje-scene[data-paused="true"] .laje-person{animation-play-state:paused}
   @media(max-width:760px){
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .deck-console{grid-template-columns:repeat(2,minmax(0,1fr))}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer .crossfader,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer #mixTiming,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer .row{grid-column:1/-1}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer .crossfader{margin:3px 3px 0}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) #mixTiming{min-height:0;text-align:center}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer #mixAction{grid-column:1/-1}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .mixer .btn{min-height:30px}
-    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .groove span,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig) .party-meter span{font-size:8px;white-space:nowrap;letter-spacing:0}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .deck-console{grid-template-columns:repeat(2,minmax(0,1fr))}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer .crossfader,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer #mixTiming,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer .row{grid-column:1/-1}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer .crossfader{margin:3px 3px 0}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) #mixTiming{min-height:0;text-align:center}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer #mixAction{grid-column:1/-1}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .mixer .btn{min-height:30px}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .groove span,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig,.beta-gig,.knight-gig,.good-gig,.mystery-gig) .party-meter span{font-size:8px;white-space:nowrap;letter-spacing:0}
     .laje-scene .laje-reaction p{display:none}
     .laje-gig .laje-readout{right:8px;top:54px}
     .laje-scene .laje-reaction{top:78px}
@@ -853,6 +853,62 @@
   }
   @media(prefers-reduced-motion:reduce){.good-person,.good-call .good-card-move{animation:none}.good-glow{transition:none}}
 
+  /* ===== Mystery Club: final de carreira ===== */
+  body:has(.mystery-scene):before{opacity:.055}
+  .mystery-arrival,.mystery-gig{background:radial-gradient(ellipse at 49% 0,#4a5065,#232335 75%);color:#f0e6d2}
+  .mystery-scene{isolation:isolate;background:#3d4c5c;border:1px solid #ab9cb5}
+  .mystery-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .mystery-scene .gig-title{background:#302e45ed;border:1px solid #a99cb6;border-radius:5px}
+  .mystery-scene .gig-title h2{color:#fee4b8}
+  .mystery-light{opacity:.23;transition:opacity .4s}
+  .mystery-scene[data-mood="warming"] .mystery-light{opacity:.48}
+  .mystery-scene[data-mood="hot"] .mystery-light{opacity:.69}
+  .mystery-scene[data-complete="true"] .mystery-light{opacity:1}
+  .mystery-scene[data-mood="silent"] .mystery-light{opacity:.12}
+  .mystery-person{transform-box:fill-box;transform-origin:50% 95%;animation:mystery-sway calc(var(--beat)*2) var(--lag) ease-in-out infinite alternate;animation-play-state:paused}
+  .mystery-scene[data-mood="warming"] .mystery-person:not(.mystery-back),.mystery-scene[data-mood="hot"] .mystery-person{animation-play-state:running}
+  .mystery-scene[data-paused="true"] .mystery-person{animation-play-state:paused}
+  @keyframes mystery-sway{to{transform:translateY(-4px) rotate(var(--rock))}}
+  .mystery-cue{position:absolute;right:10px;top:12px;z-index:8;width:min(350px,49%);padding:6px 8px;background:#312f46f4;border:1px solid #a195af;border-radius:6px;color:#f2e6d8;font-size:11px;line-height:1.28}
+  .mystery-cue b{display:block;color:#f5cc9f;font-size:12px}
+  .mystery-cue p{margin:3px 0 0}
+  .mystery-cue .mystery-seals{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .mystery-seals span{padding:2px 6px;border:1px solid #6f657c;border-radius:4px;color:#d6cadd}
+  .mystery-seals [data-current="true"]{border-color:#c1a2bd}
+  .mystery-seals [data-done="true"]{color:#f9dfaa;border-color:#bb9d72;background:#52453f}
+  .mystery-seals [data-missed="true"]{color:#f2bfbc}
+  .mystery-response{position:absolute;left:10px;bottom:9px;z-index:8;display:flex;align-items:end;gap:6px;width:min(365px,83%);pointer-events:none}
+  .mystery-response .npc-portrait{flex:0 0 47px;width:47px;height:52px}
+  .mystery-response>div:last-child{padding:6px 9px;background:#322f45ef;border:1px solid #a094ad;border-radius:5px;font-size:11px;line-height:1.32;color:#f7e9da}
+  .mystery-response b{color:#f5cc9f}.mystery-response p{margin:2px 0}
+  .mystery-landing{position:absolute;left:50%;bottom:8%;width:min(220px,64%);height:min(57%,290px);transform:translateX(-50%);z-index:8}
+  .mystery-call{position:absolute;right:0;bottom:24px;height:min(100%,191px);aspect-ratio:126/146;border:0;background:transparent;padding:0;cursor:pointer}
+  .mystery-call svg{width:100%;height:100%;filter:drop-shadow(4px 4px #272238ac)}
+  .mystery-call:focus-visible,.mystery-bubble:focus{outline:2px solid #f2d5a3;outline-offset:2px}
+  .mystery-call .mystery-latch{transform-box:fill-box;transform-origin:80% 72%;animation:mystery-latch 4.1s ease-in-out infinite}
+  @keyframes mystery-latch{0%,30%,74%,100%{transform:none}46%,62%{transform:translate(-2px,3px) rotate(-10deg)}}
+  .mystery-counter{position:absolute;right:0;bottom:4px;width:min(149px,72%);height:27px;background:repeating-linear-gradient(90deg,#423b51 0 8px,#504660 9px 11px);border:1px solid #a397ae;border-top:4px solid #bfa994;border-radius:4px;box-shadow:0 5px #30293d;pointer-events:none}
+  .mystery-hint{position:absolute;right:0;bottom:-8px;padding:4px 7px;border:1px solid #a99eb4;border-radius:4px;background:#352f47;color:#ffe5c0;font-size:10px;pointer-events:none}
+  .mystery-bubble{position:absolute;right:84%;bottom:25%;width:min(278px,44vw);padding:8px 10px;background:#343048f5;border:1px solid #a89bb1;border-radius:6px;color:#f7ead8;font-size:12px;box-shadow:4px 4px #31293e}
+  .mystery-bubble b{color:#f8d3a5}.mystery-bubble p,.mystery-entry p{margin:4px 0;line-height:1.34}
+  .mystery-entry{background:linear-gradient(140deg,#44425a,#302d43);border-color:#a396af;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+  .mystery-plaque{padding:12px;border:1px solid #dab78a;border-radius:6px;background:#443747;color:#ffe3b0}
+  .mystery-plaque strong{display:block;font-size:20px;letter-spacing:.08em}
+  @media(max-width:720px){
+    .mystery-entry{display:block}.mystery-entry .row{margin-top:6px}
+    .mystery-bubble{left:50%;right:auto;bottom:min(207px,calc(100% - 4px));width:min(292px,82vw);transform:translateX(-50%)}
+    .mystery-cue{left:8px;right:8px;top:70px;width:auto;padding:4px 7px}
+    .mystery-response{left:8px;bottom:6px}.mystery-response .npc-portrait{flex-basis:30px;width:30px;height:35px}
+  }
+  @media(max-height:690px) and (max-width:720px){
+    .mystery-scene .gig-title{top:5px;left:6px;padding:4px 7px}.mystery-scene .gig-title h2{font-size:16px}
+    .mystery-cue{top:49px;font-size:10px}.mystery-response{display:none}
+    .mystery-cue p{margin-top:2px}.mystery-cue .mystery-seals{margin-top:3px}
+    .mystery-gig .platter{width:68px;height:68px}.mystery-gig .turntable{padding-block:5px}
+    .mystery-gig .platter .label{inset:26%;border-width:1px;font-size:6px;padding:0;line-height:1;overflow:hidden}
+  }
+  @media(prefers-reduced-motion:reduce){.mystery-person,.mystery-call .mystery-latch{animation:none}.mystery-light{transition:none}}
+
   body:has(.atlas-screen):before{opacity:.06}
   .atlas-screen{--atlas-ink:#252334;display:flex;flex-direction:column;gap:7px;padding:46px clamp(10px,2vw,24px) max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 38% 0,#574b5d,#211f30 75%);color:#ffead0}
   .atlas-night{background:radial-gradient(ellipse at 55% 0,#4d3b51,#211e2f 73%)}
@@ -1026,6 +1082,11 @@ function merchantRoutine(motif,skin,shade,coat,busy){
   const crt=`<g stroke="#2b2839" stroke-width="1.6"><path d="M22 111h10l1 8h7v3H14v-3h8Z" fill="#777a76"/><path d="M7 87h35l6 4-4 20H9l-3-5Z" fill="#a7a5a0"/><path d="M10 90h27l3 3-2 14H11Z" fill="#354448"/><path d="M13 94h19m-19 4h17m-17 4h8" stroke="#acd6aa" stroke-width="1.2"/>${busy?'<path class="merchant-cursor" d="M25 102h4" stroke="#dbf6ae" stroke-width="1.8"/>':""}</g>`;
   if(!busy)return motif==="computer"?crt:motif==="magazine"?'<path d="M55 116l37-7 10 5-35 8Z" fill="#ca8992" stroke="#463040" stroke-width="1.8"/>':"";
   const routines={
+    invitation:`${arm("M29 109l14 13 14-9")}${arm("M97 109l-8 12-12-11")}
+      <path d="M43 111h43v15H43z" fill="#645672" stroke="#342d45" stroke-width="2"/>
+      <path d="M48 119h14m6-4h12" stroke="#bdab96" stroke-width="1.5"/>
+      <g class="mystery-latch"><path d="m60 102 15-8 10 11-14 9z" fill="#f0c993" stroke="#745c66" stroke-width="1.6"/>
+      <path d="m68 104 5-4 3 5-5 3z" fill="#9b6b77"/>${hand(79,110,-49)}</g>${hand(48,121,-38)}`,
     dedications:`${arm("M30 109l14 13 14-9")}${arm("M98 109l-9 12-13-10")}
       <path d="M44 115l33-6 12 6-32 8zM43 120l14 6 32-7" fill="#c0b7ab" stroke="#604958" stroke-width="1.5"/>
       ${hand(50,118,-42)}<g class="good-card-move"><path d="m59 109 19-13 11 12-20 12z" fill="#eab79f" stroke="#725367" stroke-width="1.5"/>
@@ -1156,7 +1217,7 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
    ch.gain.gain.setValueAtTime(fade?0:volume,this.ctx.currentTime);
    if(fade)ch.gain.gain.linearRampToValueAtTime(volume,this.ctx.currentTime+fade);
    const spb=60/GENRES[track.genre].bpm/4;
-   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);if(room==="laje")this.lajePhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="porao")this.poraoPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="sub")this.subPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="round")this.roundPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="beta")this.betaPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="knight")this.knightPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="good")this.goodPhrase(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
+   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);if(room==="laje")this.lajePhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="porao")this.poraoPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="sub")this.subPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="round")this.roundPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="beta")this.betaPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="knight")this.knightPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="good")this.goodPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="mystery")this.mysteryPhrase(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
  stopChannel(channel=0,fade=0){const ch=this.channels[channel];if(!ch)return;
    if(fade&&this.ctx){ch.gain.gain.cancelScheduledValues(this.ctx.currentTime);
      ch.gain.gain.setValueAtTime(ch.gain.gain.value,this.ctx.currentTime);
@@ -1182,6 +1243,12 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
        this.noise(t,.055+Math.random()*.05,level===0?.018:.055,1700+Math.random()*900,this.master,"bandpass")}
      if(level===2)for(let i=0;i<10;i++){const t=now+Math.random()*1.5;
        this.tone(t,620+Math.random()*520,.28,"triangle",.035,900+Math.random()*500)}}},
+ mysteryPhrase(step,t,dest,tr){
+   const s=step%16,bar=step>>4,root=[98,116.54,110,87.31][tr.seed%4];
+   if(s===0)this.tone(t,root*2,.47,"triangle",.05,null,dest);
+   if([4,12].includes(s))this.tone(t,root*(bar%2?3:2.667),.27,"sine",.036,null,dest);
+   if(s===14&&bar%2===1)this.tone(t,root*4,.16,"triangle",.023,root*3,dest);
+ },
  goodPhrase(step,t,dest,tr){
    const s=step%16,bar=step>>4,root=[98,110,116.54,130.81][tr.seed%4];
    if([2,9,14].includes(s))this.tone(t,root*(s===9?3:2),.24,"triangle",.046,null,dest);
@@ -1366,6 +1433,7 @@ function mapPanel(loc){
     <div><div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"🎉 Festa em casa":v.type==="club"?"🪩 Clube • "+WEEK[v.weekday]:"👑 O clube final • Sábado"}</div>
     <h3>${v.type==="mystery"&&distinctClubWins()<5?"???":v.name}</h3><p class="muted small">${host.name}, ${host.role}.</p></div></div>
     <p class="speech" style="margin-top:14px"><b>${host.name}:</b> “${v.type==="mystery"&&distinctClubWins()<5?"Você ainda não deveria saber que este lugar existe…":venueHint(v)}”</p>
+    ${loc.id===MYSTERY_ID?`<p class="atlas-selection-note">Sábado à noite. Três atos, três selos e a meta do party meter.</p>`:""}
     ${loc.id===GOOD_ID?`<p class="atlas-selection-note">Sexta à noite. Descubra a favorita e toque outros dois discos antes de trazê-la de volta.</p>`:""}
     ${loc.id===KNIGHT_ID?`<p class="atlas-selection-note">Quinta à noite. Guarde um disco para a 5ª ou 6ª faixa e revele a surpresa no último ato.</p>`:""}
     ${loc.id===BETA_ID?`<p class="atlas-selection-note">Quarta à noite. Ligue três pares diferentes de gêneros no painel da Luna.</p>`:""}
@@ -1524,6 +1592,8 @@ function atlasArt(night,route,origin){
     <path d="M795 344v-15a27 17 0 0 1 54 0v15z" fill="${night?"#775b67":"#9d7b82"}"/>
     <ellipse cx="822" cy="329" rx="19" ry="10" fill="none" stroke="${night?"#f0b99c":"#684d60"}" stroke-width="2"/>
     <path d="M856 315h35v22h-35z" fill="${night?"#765579":"#9b7d9a"}"/><path d="M863 327h19" stroke="${night?"#e7a9bb":"#664b65"}" stroke-width="3"/>
+    ${distinctClubWins()>=5?`<path d="M751 580v-23l12-10h30l11 10v23z" fill="${night?"#69657f":"#9290a0"}"/>
+      <path d="m777 555 9 9-9 9-9-9z" fill="${night?"#e8bd93":"#68566c"}"/>`:""}
     <path d="M793 432v-12q0-8 9-8h37q9 0 9 8v12z" fill="${night?"#657f83":"#91a1a1"}"/><path d="M800 424h40" stroke="${night?"#f0bda1":"#624d60"}" stroke-width="2"/>
     <path d="M752 386v-23l9-12h41l9 12v23z" fill="${night?"#765665":"#a38283"}"/><path d="M758 373h47m-38 2v8m28-8v8" stroke="${night?"#deb595":"#6d5360"}" stroke-width="2"/>
     <path d="M907 344v-21l13-10h27l13 10v21z" fill="${night?"#5b7472":"#869c8c"}"/><path d="M916 329h8l4-6 5 11 5-5h13" fill="none" stroke="${night?"#d3e8ac":"#415c58"}" stroke-width="2"/>
@@ -1907,6 +1977,7 @@ function renderPack(){
 }
 
 function venueHint(v){
+  if(v.id===MYSTERY_ID)return "A Figura Mascarada espera um set em três atos. Mostre o convite para ouvir as regras.";
   if(v.id===GOOD_ID)return "Alice diz que até a pista mais animada precisa sentir saudade antes de pedir bis.";
   if(v.id===KNIGHT_ID)return "Marcos espera uma surpresa no último ato. Você escolhe qual disco guardar.";
   if(v.id===BETA_ID)return "Luna testa ligações que ninguém tentou ainda. Traga discos de pelo menos três gêneros para fechar o circuito.";
@@ -2003,12 +2074,18 @@ function startGig(id){
     gig.fromMapOrigin=fromMapOrigin;gig.returnView=S.view;
     gig.hostLine="Aqui a pista escolhe uma favorita. Depois dela, toca dois discos diferentes e deixa a turma ouvir. Quando eu disser que bateu saudade, traz a favorita de volta. Só vale um bis por set, viu?";
   }
+  if(id===MYSTERY_ID){
+    gig.mysterySeals=[false,false,false];gig.mysteryAudible=null;gig.mysteryFrom=null;
+    gig.mysteryFavorite=null;gig.mysteryGap=[];
+    gig.fromMapOrigin=fromMapOrigin;gig.returnView=S.view;
+    gig.hostLine="Seis faixas, dois discos por ato. Acolha com energia até 5. Depois mude de gênero sem deixar o som parar. No fim, solte um disco novo com energia 7 ou mais, ou traga de volta o disco da abertura. Ganhe os três selos e bata a meta.";
+  }
   selectedMapId=id;save();render();
 }
 function cancelGig(){
   if(!gig||!["arrival","ready"].includes(gig.phase))return;
   const v=gigVenue();S.energy=Math.min(15,S.energy+6);S.gigs=Math.max(0,S.gigs-1);v.attempts=Math.max(0,v.attempts-1);
-  if(v.id===SUBVERSION_ID||v.id===ROUND_ID||v.id===BETA_ID||v.id===KNIGHT_ID||v.id===GOOD_ID){S.view=gig.returnView;mapOriginId=gig.fromMapOrigin;}else S.view="venues";
+  if(v.id===SUBVERSION_ID||v.id===ROUND_ID||v.id===BETA_ID||v.id===KNIGHT_ID||v.id===GOOD_ID||v.id===MYSTERY_ID){S.view=gig.returnView;mapOriginId=gig.fromMapOrigin;}else S.view="venues";
   gig=null;save();render();
 }
 /* ===== Festa da Laje: cena-mestra ===== */
@@ -2752,10 +2829,120 @@ function renderGoodArrival(title,v){
     </section></section>`;
 }
 
+/* ===== Mystery Club: os três atos da última noite ===== */
+const MYSTERY_ID="mystery";
+const MYSTERY_ACTS=[
+  {name:"Acolher",hint:"Deixe a pista ouvir um disco de energia até 5/10."},
+  {name:"Mudar",hint:"Vire para outro gênero sem deixar a música parar."},
+  {name:"Fechar",hint:"Toque um disco inédito de energia 7+ ou faça o bis da abertura."}
+];
+function mysteryAct(index){return Math.min(2,Math.floor(Math.max(0,index)/2))}
+function mysteryGoal(act,t,{from,favorite,gap,played}){
+  if(act===0)return t.energy<=5;
+  if(act===1)return Boolean(from&&from!==t.genre);
+  return (t.energy>=7&&!played.includes(t.id))||(t.id===favorite&&gap.length>=2);
+}
+function mysteryAward(seals,act,met){return met&&!seals[act]}
+function mysteryScore(t,act,lastTrack,played,seal=false){
+  const style={house:71,trance:73,dnb:72,hardcore:70};
+  let score=style[t.genre]+(t.power-4)*3-Math.abs(t.energy-[4,6,8][act])*1.5;
+  if(played.includes(t.id))score-=6;
+  if(lastTrack===t.id)score-=8;
+  if(seal)score+=10;
+  return Math.min(100,Math.max(2,Math.round(score)));
+}
+function mysteryWon(party,average,goal,seals){return party>=goal&&average>=goal-10&&seals.length===3&&seals.every(Boolean)}
+function mysteryCue(){
+  const act=mysteryAct(gig.scores.length),rule=MYSTERY_ACTS[act],seals=gig.mysterySeals;
+  const favorite=gig.mysteryFavorite?trackById(gig.mysteryFavorite):null;
+  const memo=act===2&&favorite&&!seals[act]?` Bis: ${favorite.name} (${Math.min(gig.mysteryGap.length,2)}/2 discos ouvidos).`:"";
+  const nextAct=gig.scores.length%2===1?MYSTERY_ACTS[act+1]?.name:"";
+  const caption=seals[act]?(nextAct?`Selo ganho. Próxima faixa: ${nextAct}.`:"Selo ganho. Deixe a faixa seguir.")+memo:rule.hint+memo;
+  return `<b>${act+1}º ato · ${rule.name} · ${seals.filter(Boolean).length}/3 selos</b><p>${caption}</p><div class="mystery-seals">${MYSTERY_ACTS.map((x,i)=>
+    `<span data-current="${i===act}" data-done="${seals[i]}" data-missed="${i<act&&!seals[i]}">${seals[i]?"✓ ":i<act?"× ":""}${i+1}. ${x.name}</span>`).join("")}</div>`;
+}
+function mysteryCall(){
+  if(gig?.venueId!==MYSTERY_ID||gig.phase!=="arrival")return;
+  gig.askedHost=!gig.askedHost;render(false);
+  requestAnimationFrame(()=>$(gig?.askedHost?"#mysteryGreeting":"#mysteryCall")?.focus({preventScroll:true}));
+}
+function mysteryArt(arrival){
+  if(arrival)return `<svg class="mystery-art" viewBox="0 0 1080 475" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="mysteryFacade" x2="0%" y2="100%"><stop stop-color="#58657a"/><stop offset="1" stop-color="#3e3f56"/></linearGradient>
+    <pattern id="mysteryWall" width="84" height="33" patternUnits="userSpaceOnUse"><path d="M0 0h84m-42 0v33" stroke="#858091" opacity=".3"/></pattern></defs>
+    <path d="M0 0h1080v475H0z" fill="url(#mysteryFacade)"/><path d="M0 96h1080v255H0z" fill="url(#mysteryWall)"/>
+    <path d="M0 350h1080v125H0z" fill="#44455e"/><path d="M0 407h1080M135 350 57 475m293-125-37 125m420-125 42 125m168-125 80 125" fill="none" stroke="#666583" stroke-width="3"/>
+    <path d="M342 347V191l74-82h250l73 82v156z" fill="#3e3c53" stroke="#ad9bb5" stroke-width="8"/>
+    <path d="M366 347V198l62-68h225l63 68v149z" fill="#58627c" stroke="#b7a4a2" stroke-width="3"/>
+    <path d="M393 343V209l48-51h199l49 51v134z" fill="#49495f" stroke="#abb0b5" stroke-width="3"/>
+    <path d="M412 221h257v120H412zM540 222v119" fill="#34364d" stroke="#645e77" stroke-width="3"/>
+    <path d="M480 266h18m84 0h18" stroke="#ceb697" stroke-width="4"/>
+    <path d="m540 155 29 28-29 29-29-29z" fill="#6c627d" stroke="#e1c59d" stroke-width="2"/>
+    <path d="m529 181 6 5 5-9 6 9 5-5-3 12h-16z" fill="#e6c79c"/>
+    <path d="M268 247h28v39h-28zm519 0h27v39h-27z" fill="#baadba" stroke="#746d87" stroke-width="3"/>
+    <path d="m268 286-36 58h96l-32-58zm519 0-34 58h97l-36-58z" fill="#e3c6ae" opacity=".16"/>
+    <path d="M430 352h220l43 63H385z" fill="#565275" stroke="#9b8aa8" stroke-width="2"/>
+    <path d="M402 400h278m-290 16h301" stroke="#96899f" stroke-width="3"/>
+  </svg>`;
+  const people=Array.from({length:18},(_,i)=>{
+    const front=i>=9,j=i%9,x=(front?85:131)+j*(front?114:103),y=(front?344:272)+(i*19)%28,k=(front?.95:.72)+i%5*.035;
+    const coat=["#807599","#4b7778","#ad7e83","#807b95","#7b6b79","#8a8368"][i%6],skin=["#cb977f","#845b55","#e2af95","#ad766a","#d4a38a"][i%5];
+    const l=i%4===0?-28:18,r=i%3===0?-35:16;
+    return `<g transform="translate(${x} ${y}) scale(${k})"><g class="mystery-person ${front?"":"mystery-back"}" style="--lag:-${i*.12}s;--rock:${i%2?5:-5}deg">
+      <ellipse cy="48" rx="29" ry="6" fill="#29283f" opacity=".53"/>
+      <path d="M-17 17l-4 28h12l5-24m8 0 5 24h12l-4-28" fill="#34364d" stroke="#2a2c40" stroke-width="2.2"/>
+      <path d="M-16-16Q-28-11-33 ${l}M17-16Q29-11 33 ${r}" stroke="${coat}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="-33" cy="${l}" r="5" fill="${skin}"/><circle cx="33" cy="${r}" r="5" fill="${skin}"/>
+      <path d="M-21-12q1-15 15-17H7Q23-27 24-11l-6 33h-36z" fill="${coat}" stroke="#3a3d51" stroke-width="2"/>
+      <circle cy="-42" r="15" fill="${skin}" stroke="#403749" stroke-width="2"/>
+      <path d="M-15-44q-3-16 13-16 18-1 18 16l-5 4-5-9q-9 7-21 5" fill="${["#332e46","#473647","#3e354a","#363045"][i%4]}"/>
+      <path d="M-12-46Q0-49 12-46L8-37 0-33l-8-4z" fill="${["#d4ab8d","#b0b69b","#a497b9"][i%3]}"/><path d="m-8-42 5 1m6 0 5-1" stroke="#44394e" stroke-width="1.8"/>
+      <path d="m-13-16 13 5 13-5" stroke="#d3b49d" stroke-width="2" opacity=".7" fill="none"/>
+    </g></g>`;
+  }).join("");
+  return `<svg class="mystery-art" viewBox="0 0 1080 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="mysteryGlass" x2="0%" y2="100%"><stop stop-color="#465575"/><stop offset="1" stop-color="#657c82"/></linearGradient>
+    <linearGradient id="mysteryFloor" x2="0%" y2="100%"><stop stop-color="#71677f"/><stop offset="1" stop-color="#43485f"/></linearGradient></defs>
+    <path d="M0 0h1080v275H0z" fill="#4d506a"/>
+    <path d="M100 247V159L273 87h534l173 72v88Z" fill="url(#mysteryGlass)" stroke="#b1a0b4" stroke-width="4"/>
+    <path d="M100 216q215-25 440 0t440 0v31H100z" fill="#506c78"/>
+    <path d="M177 228h130m20 8h119m37-16h118m42 15h136m28-11h99" stroke="#99aaa6" stroke-width="2" opacity=".62"/>
+    <path d="M263 93v153m175-157v157m205-157v157m175-150v150" stroke="#727a93" stroke-width="5"/>
+    <path d="M0 273 354 219h372l354 54v157H0z" fill="url(#mysteryFloor)"/>
+    <path d="M0 326h1080M0 386h1080M119 430l295-203m-80 203 147-203m58 203V227m206 203-147-203m363 203-295-203" stroke="#9d8fa5" stroke-width="2" opacity=".68" fill="none"/>
+    <path d="M432 244h216l21 14v30H411v-30z" fill="#44445c" stroke="#bb9fb2" stroke-width="3"/>
+    <path d="M432 266h216m-202 9h188" stroke="#c7a996" stroke-width="2"/>
+    <g class="mystery-light"><circle cx="540" cy="154" r="48" fill="#e6c9a9"/><circle cx="540" cy="154" r="63" fill="none" stroke="#d5b8a7" stroke-width="3"/>
+    <path d="M506 188 355 384h159l26-193zm34 3 26 193h159L574 188z" fill="#e8c39d" opacity=".31"/>
+    <ellipse cx="540" cy="364" rx="268" ry="60" fill="#d3ad96" opacity=".36"/></g>
+    <path d="m540 122 30 31-30 31-30-31z" fill="#51465f" stroke="#c2a29e" stroke-width="2"/>
+    <path d="m528 151 6 5 6-10 6 10 6-5-3 14h-18z" fill="#f0c992"/>
+    <g>${people}</g>
+  </svg>`;
+}
+function mysteryStage(title,arrival){
+  return `<section class="clubscene mystery-scene" id="clubscene" data-mood="${lajeMood(gig.phase,gig.groove)}" data-paused="${gig.phase==="paused"}" data-complete="${gig.mysterySeals.every(Boolean)}">
+    ${mysteryArt(arrival)}${title}
+    ${arrival?`<div class="mystery-landing">
+      <button class="mystery-call" id="mysteryCall" aria-label="Chamar a Figura Mascarada" aria-expanded="${Boolean(gig.askedHost)}" onclick="mysteryCall()">${npcArt("mystery","calm",{motif:"invitation",busy:!gig.askedHost})}</button>
+      <div class="mystery-counter" aria-hidden="true"></div>
+      ${gig.askedHost?`<div class="mystery-bubble" id="mysteryGreeting" tabindex="-1"><b>A Figura Mascarada</b><p>${gig.hostLine}</p></div>`:'<span class="mystery-hint">Mostrar o convite</span>'}</div>`:
+      `<div class="mystery-cue" id="mysteryCue" aria-live="polite">${mysteryCue()}</div>
+      <div class="mystery-response">${npcAvatar(hostFor(gigVenue()))}<div><b id="gigReaction">${gig.reaction}</b><p id="hostLine">${gig.hostLine}</p></div></div>`}
+  </section>`;
+}
+function renderMysteryArrival(title,v){
+  $("#app").innerHTML=`<section class="screen arrival-screen mystery-arrival">${mysteryStage(title,true)}
+    <section class="arrival-panel mystery-entry">
+      <div><div class="genre trance">Sábado à noite · Party ${v.difficulty} · Média ${v.difficulty-10} · 3 selos</div><p>${gig.askedHost?"Se não tiver um disco forte, faça o bis da abertura depois de dois outros discos diferentes.":"Mostre o convite à Figura Mascarada para ouvir as regras da última noite."}</p></div>
+      <div class="row"><button class="btn pink" onclick="prepareDecks()">Assumir os toca-discos</button><button class="btn alt" onclick="cancelGig()">Voltar sem tocar</button></div>
+    </section></section>`;
+}
+
 function renderGig(){
   const v=gigVenue(),host=gig.practice?{name:"Retorno",color:"#27e8ff"}:hostFor(v);
-  const featured=v.id==="house1",basement=v.id===PORAO_ID,sub=v.id===SUBVERSION_ID,round=v.id===ROUND_ID,beta=v.id===BETA_ID,knight=v.id===KNIGHT_ID,good=v.id===GOOD_ID;
-  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":sub?"Sessão 03 · Clube":round?"Sessão 04 · Na roda":beta?"Sessão 05 · Em teste":knight?"Sessão 06 · Último ato":good?"Sessão 07 · No ar":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
+  const featured=v.id==="house1",basement=v.id===PORAO_ID,sub=v.id===SUBVERSION_ID,round=v.id===ROUND_ID,beta=v.id===BETA_ID,knight=v.id===KNIGHT_ID,good=v.id===GOOD_ID,mystery=v.id===MYSTERY_ID;
+  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":sub?"Sessão 03 · Clube":round?"Sessão 04 · Na roda":beta?"Sessão 05 · Em teste":knight?"Sessão 06 · Último ato":good?"Sessão 07 · No ar":mystery?"Final · Os três selos":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
   if(gig.phase==="arrival"){
     if(basement)return renderPoraoArrival(sceneTop,v);
     if(sub)return renderSubArrival(sceneTop,v);
@@ -2763,6 +2950,7 @@ function renderGig(){
     if(beta)return renderBetaArrival(sceneTop,v);
     if(knight)return renderKnightArrival(sceneTop,v);
     if(good)return renderGoodArrival(sceneTop,v);
+    if(mystery)return renderMysteryArrival(sceneTop,v);
     const known=Object.entries(v.known).sort((x,y)=>y[1]-x[1]);
     $("#app").innerHTML=`<section class="screen arrival-screen ${featured?"laje-arrival":""}">
      ${featured?lajeStage(sceneTop,true):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
@@ -2797,8 +2985,8 @@ function renderGig(){
       t?`<div class="track-timer" style="color:var(--cyan)" title="duração quando entrar">${fmtTime(t.duration)}</div>`:`<div class="track-timer" style="color:#665">--:--</div>`}
     </article>`;
   };
-  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":""}">
-   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):sub?subStage(sceneTop,false):round?roundStage(sceneTop,false):beta?betaStage(sceneTop,false):knight?knightStage(sceneTop,false):good?goodStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
+  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":mystery?"mystery-gig":""}">
+   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):sub?subStage(sceneTop,false):round?roundStage(sceneTop,false):beta?betaStage(sceneTop,false):knight?knightStage(sceneTop,false):good?goodStage(sceneTop,false):mystery?mysteryStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
      <div class="gig-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
      <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.32+(i%6)*.06}s;opacity:${.35+gig.groove/160}"></i>`).join("")}</div>
      <div class="smoke" style="left:2%;bottom:70px"></div><div class="smoke" style="right:2%;bottom:100px;animation-delay:-4s"></div>
@@ -2861,6 +3049,7 @@ function startSet(){
   beginTrack(first,{queued});
 }
 function scoreTrack(t){
+  if(gig.venueId===MYSTERY_ID)return mysteryScore(t,mysteryAct(gig.scores.length),gig.lastTrack,gig.played);
   if(gig.venueId===GOOD_ID)return goodScore(t,false,gig.lastTrack,gig.played);
   if(gig.venueId===KNIGHT_ID)return knightScore(t,false,gig.lastTrack,gig.played);
   if(gig.venueId===BETA_ID)return betaScore(t,gig.betaIncoming,gig.lastTrack,gig.played);
@@ -2907,6 +3096,10 @@ function beginTrack(id,opts={}){
     gig.betaAudibleGenre=null;
   }
   if(gig.venueId===KNIGHT_ID)gig.knightState=knightPlayState(gig.knightState,gig.knightReserve,id,gig.scores.length);
+  if(gig.venueId===MYSTERY_ID){
+    gig.mysteryFrom=opts.crossfade?gig.mysteryAudible:null;
+    gig.mysteryAudible=null;
+  }
   const score=gig.practice?50:scoreTrack(t);
   const previousDeck=gig.deck,silenceFor=gig.silenceSince?(performance.now()-gig.silenceSince)/1000:0;
   if(opts.crossfade)gig.deck=previousDeck===0?1:0;
@@ -2918,6 +3111,7 @@ function beginTrack(id,opts={}){
   gig.detail=`“${t.name}” (${GENRES[t.genre].name}) está no deck ${gig.deck===0?"A":"B"} por ${fmtTime(t.duration)}. ${gig.nextId?"O próximo já está em espera — capricha na virada.":"Prepare o próximo disco antes do tempo acabar!"}`;
   gig.hostLine="Dá um tempo para a pista sentir o disco."
   if(gig.practice){gig.reaction="Ensaio • "+(gig.transitions.at(-1)||"primeiro disco");gig.hostLine="Ouça o encaixe. A troca automática mantém o som, mas não conta como virada na batida."}
+  if(gig.venueId===MYSTERY_ID)gig.hostLine=MYSTERY_ACTS[mysteryAct(gig.scores.length)].hint;
   if(gig.venueId===GOOD_ID)gig.hostLine="Deixa o salão ouvir antes de decidir se é hora do bis.";
   if(gig.venueId===KNIGHT_ID)gig.hostLine=gig.knightState==="testing"?"Agora deixa a surpresa tocar.":gig.scores.length>=KNIGHT_WINDOW-1?"O último ato chegou.":"Guarda a surpresa até o último ato.";
   if(gig.venueId===BETA_ID)gig.hostLine="Deixa os medidores ouvirem o disco antes de trocar.";
@@ -2926,7 +3120,7 @@ function beginTrack(id,opts={}){
   if(opts.late&&!gig.practice){const silent=Math.min(12,silenceFor||4);
     gig.party=Math.max(0,gig.party-silent);gig.groove=Math.max(0,gig.groove-8);
     gig.hostLine="Finalmente! Silêncio em festa é crime, DJ."}
-  const room=gig.venueId==="house1"?"laje":gig.venueId===PORAO_ID?"porao":gig.venueId===SUBVERSION_ID?"sub":gig.venueId===ROUND_ID?"round":gig.venueId===BETA_ID?"beta":gig.venueId===KNIGHT_ID?"knight":gig.venueId===GOOD_ID?"good":"";
+  const room=gig.venueId==="house1"?"laje":gig.venueId===PORAO_ID?"porao":gig.venueId===SUBVERSION_ID?"sub":gig.venueId===ROUND_ID?"round":gig.venueId===BETA_ID?"beta":gig.venueId===KNIGHT_ID?"knight":gig.venueId===GOOD_ID?"good":gig.venueId===MYSTERY_ID?"mystery":"";
   if(opts.crossfade)AudioBox.crossfadeTo(t,previousDeck,2.6,room);
   else AudioBox.play(t,gig.deck,.9,0,room);
   previewId=null;setBeat(t);if(!gig.practice)save();render(false);ensureGigTimer();
@@ -2946,6 +3140,19 @@ function tickGig(){
       gig.party=Math.max(0,Math.min(100,gig.party+(gig.groove-50)/380));
       if(played>=sampleAt&&!gig.sampleLogged){
         const v=gigVenue();
+        let seal=false;
+        if(v.id===MYSTERY_ID){
+          const act=mysteryAct(gig.scores.length);
+          seal=mysteryAward(gig.mysterySeals,act,mysteryGoal(act,t,{from:gig.mysteryFrom,favorite:gig.mysteryFavorite,gap:gig.mysteryGap,played:gig.played}));
+          if(seal){
+            gig.mysterySeals[act]=true;gig.party=Math.min(100,gig.party+7);
+            target=gig.currentScore=mysteryScore(t,act,gig.lastTrack,gig.played,true);
+            if(act===0)gig.mysteryFavorite=t.id;
+          }
+          if(t.id===gig.mysteryFavorite)gig.mysteryGap=[];
+          else if(gig.mysteryFavorite&&!gig.mysteryGap.includes(t.id))gig.mysteryGap.push(t.id);
+          gig.mysteryAudible=t.genre;
+        }
         if(v.id===GOOD_ID&&gig.goodBis.favorite===t.id&&goodReady(gig.goodBis))target=gig.currentScore=goodScore(t,true,gig.lastTrack,gig.played);
         if(v.id===KNIGHT_ID&&gig.knightState==="testing")target=gig.currentScore=knightScore(t,true,gig.lastTrack,gig.played);
         v.known[t.genre]=Math.max(v.known[t.genre]||0,target);
@@ -2962,6 +3169,15 @@ function tickGig(){
           if(label)label.textContent=gig.reaction;
           if(line)line.textContent=gig.hostLine;
           const npc=$("#poraoLiveNpc");if(npc)npc.innerHTML=npcArt("ze",target>=62?"up":target<48?"down":"calm");
+        }else if(v.id===MYSTERY_ID){
+          const act=mysteryAct(gig.scores.length),full=gig.mysterySeals.every(Boolean);
+          gig.reaction=seal?(full?"O salão se abriu.":"Selo conquistado: "+MYSTERY_ACTS[act].name):"O salão está escutando.";
+          gig.hostLine=seal?(full?"Três selos. Deixe o set terminar com a pista dançando.":"A luz guardou o que você fez aqui."):(gig.mysterySeals[act]?"Deixe a faixa seguir.":MYSTERY_ACTS[act].hint);
+          const cue=$("#mysteryCue"),stage=$("#clubscene");
+          if(cue)cue.innerHTML=mysteryCue();
+          if(stage)stage.dataset.complete=full;
+          if(label)label.textContent=gig.reaction;
+          if(line)line.textContent=gig.hostLine;
         }else if(v.id===GOOD_ID){
           const before=gig.goodBis,bis=gig.goodBis=goodListen(before,t.id,target);
           const hit=bis.used&&!before.used,newFavorite=bis.favorite&&!before.favorite;
@@ -3023,7 +3239,7 @@ function tickGig(){
           if(line)line.textContent=gig.hostLine;
           const npc=$("#liveNpc");if(npc)npc.innerHTML=npcArt("rafa",lajeHostMood());
         }
-        if(target>=82&&v.id!==PORAO_ID&&v.id!==SUBVERSION_ID&&v.id!==ROUND_ID&&v.id!==BETA_ID&&v.id!==KNIGHT_ID&&v.id!==GOOD_ID)spawnConfetti(46);
+        if(target>=82&&v.id!==PORAO_ID&&v.id!==SUBVERSION_ID&&v.id!==ROUND_ID&&v.id!==BETA_ID&&v.id!==KNIGHT_ID&&v.id!==GOOD_ID&&v.id!==MYSTERY_ID)spawnConfetti(46);
       }
     }
     updateGigDom(remaining);
@@ -3052,7 +3268,7 @@ function updateGigDom(remaining){
     if(stage&&stage.dataset.mood!==mood)stage.dataset.mood=mood;
     if(readout&&readout.textContent!==PORAO_READOUT[mood])readout.textContent=PORAO_READOUT[mood];
   }
-  if(v.id===SUBVERSION_ID||v.id===ROUND_ID||v.id===BETA_ID||v.id===KNIGHT_ID||v.id===GOOD_ID){
+  if(v.id===SUBVERSION_ID||v.id===ROUND_ID||v.id===BETA_ID||v.id===KNIGHT_ID||v.id===GOOD_ID||v.id===MYSTERY_ID){
     const scene=$("#clubscene"),mood=lajeMood(gig.phase,gig.groove);
     if(scene&&scene.dataset.mood!==mood)scene.dataset.mood=mood;
   }
@@ -3092,8 +3308,8 @@ function endCurrent(auto){
     gig.phase="silence";gig.silenceSince=performance.now();AudioBox.stopChannel(gig.deck,1.2);setBeat(null);
     gig.reaction=gig.practice?"O disco acabou":gig.venueId===PORAO_ID?"A caixa calou.":"🔇 SILÊNCIO… E VAIA!";
     gig.detail=gig.practice?"Escolha outro disco para seguir ensaiando.":"O disco acabou e não tinha nenhum em espera. Cada segundo custa party meter.";
-    gig.hostLine=gig.venueId===GOOD_ID?"Ficou mudo. Volta com outro disco; eu ainda lembro da favorita.":gig.venueId===KNIGHT_ID?"A pista ficou sem som. Prepara outro disco pra retomar.":gig.venueId===BETA_ID?"O silêncio cortou o sinal. O que já foi validado continua no painel.":gig.venueId===ROUND_ID?"A roda parou. Põe outro disco; o último pedido continua valendo.":gig.venueId===SUBVERSION_ID?"A costura quebrou. Põe outro disco sem deixar a sala esperando.":gig.venueId===PORAO_ID?"A roda abriu. Bota outro disco e traz o compasso de volta.":"DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
-    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);if(gig.venueId!=="house1"&&gig.venueId!==PORAO_ID&&gig.venueId!==ROUND_ID&&gig.venueId!==BETA_ID&&gig.venueId!==KNIGHT_ID&&gig.venueId!==GOOD_ID)crowdWords(10);}
+    gig.hostLine=gig.venueId===MYSTERY_ID?"A sala ouviu o silêncio. Volte com outro disco; os selos ganhos ficam.":gig.venueId===GOOD_ID?"Ficou mudo. Volta com outro disco; eu ainda lembro da favorita.":gig.venueId===KNIGHT_ID?"A pista ficou sem som. Prepara outro disco pra retomar.":gig.venueId===BETA_ID?"O silêncio cortou o sinal. O que já foi validado continua no painel.":gig.venueId===ROUND_ID?"A roda parou. Põe outro disco; o último pedido continua valendo.":gig.venueId===SUBVERSION_ID?"A costura quebrou. Põe outro disco sem deixar a sala esperando.":gig.venueId===PORAO_ID?"A roda abriu. Bota outro disco e traz o compasso de volta.":"DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
+    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);if(gig.venueId!=="house1"&&gig.venueId!==PORAO_ID&&gig.venueId!==ROUND_ID&&gig.venueId!==BETA_ID&&gig.venueId!==KNIGHT_ID&&gig.venueId!==GOOD_ID&&gig.venueId!==MYSTERY_ID)crowdWords(10);}
   }
 }
 function crossfadeNow(){if(gig&&gig.phase==="playing"&&gig.nextId)endCurrent(false)}
@@ -3122,7 +3338,7 @@ function finishGig(){
   const v=gigVenue(),host=hostFor(v);
   stopGigTimer();AudioBox.stopChannel(gig.deck,1.6);setBeat(null);
   const avg=gig.scores.reduce((a,b)=>a+b,0)/gig.scores.length;
-  const success=gig.party>=v.difficulty&&avg>=v.difficulty-10;
+  const success=v.id===MYSTERY_ID?mysteryWon(gig.party,avg,v.difficulty,gig.mysterySeals):gig.party>=v.difficulty&&avg>=v.difficulty-10;
   const pay=success?Math.round(v.pay*(.7+avg/110+gig.party/500)):Math.round(v.pay*.18);
   const respectDelta=success?Math.max(2,Math.round((avg-45)/4)+(v.type==="club"?4:v.type==="mystery"?15:0)):(avg<35?-2:0);
   S.cash+=pay;S.respect=Math.max(0,S.respect+respectDelta);
@@ -3133,18 +3349,24 @@ function finishGig(){
       if(locked.length){const c=locked[Math.floor(Math.random()*locked.length)];S.invites.push(c.id);extra=`<p>✉️ <b>${host.name}</b> te puxa de canto: <b>“Do jeito que você tocou, seria ótimo no ${c.name}. Toma um convite.”</b> O convite dispensa o respeito mínimo — mas o clube só abre ${WEEK[c.weekday].toLowerCase()}.</p>`}}
     if(v.id===SUBVERSION_ID&&v.successes===1)extra+=`<p>Nina anotou sua primeira vitória no Subversion. Ela conta para os cinco clubes da rota do Mystery Club.</p>`;
     if(v.type==="club"&&winsBefore<5&&distinctClubWins()>=5)extra+=`<p>👑 <b>O convite chegou.</b> Cinco clubes vencidos. Sábado, o Mystery Club abre as portas para você.</p>`;
-    if(v.type==="mystery"){S.won=true;extra+=`<p style="font-size:20px">👑 <b>VOCÊ É UM DJ GOD.</b> A cidade inteira sabe seu nome agora. Continue tocando pelo prazer — sem paywall, para sempre.</p>`}
+    if(v.id===MYSTERY_ID){
+      const first=!S.won;S.won=true;
+      extra+=`<section class="mystery-plaque"><strong>${first?"DJ GOD":"Mais uma noite no Mystery"}</strong>
+       ${first?`<p>${esc(S.djName)} entrou para a história da cidade. ${distinctClubWins()} clubes vencidos no caminho até aqui.</p>`:""}
+       <p>A carreira está completa. A cidade continua aberta pra você tocar.</p></section>`;
+    }
   }
   const title=success?(avg>=78?"Você foi ABSURDO!! 🔥":avg>=65?"Você foi ótimo! 🙌":"Você mandou bem! 😄"):(avg>=40?"Foi melhor que nada… 😐":"A pista não perdoou. 🥶");
   const scores=gig.scores.join(" • "),party=Math.round(gig.party),mixes=gig.transitions.join(" · ");
   AudioBox.crowd(success?(avg>=68?2:1):-1);
-  const subBest=gig.subBest,roundHit=gig.roundHit,roundOffered=gig.roundOffered,betaLinks=gig.betaLinks,knightState=gig.knightState,goodBis=gig.goodBis;
+  const subBest=gig.subBest,roundHit=gig.roundHit,roundOffered=gig.roundOffered,betaLinks=gig.betaLinks,knightState=gig.knightState,goodBis=gig.goodBis,mysterySeals=gig.mysterySeals;
   gig=null;save();
   showModal(title,`<div class="character">${npcAvatar(host,"",success?"up":"down")}
-    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${v.id===GOOD_ID?(success?"Sexta fechada. Amanhã vão cantar um pedaço desse set no caminho de casa.":"Não foi a nossa noite, DJ. Volta na sexta e deixa a pista te mostrar qual disco guardou."):v.id===KNIGHT_ID?(success?"A casa segurou até o último ato. O cachê é seu.":"O salão não ficou até o fim. Tenta montar o último ato de outro jeito."):v.id===BETA_ID?(success?"O teste passou. Fica com o cachê, e volta com outro disco na maleta.":"O painel ligou, mas a pista ainda não comprou a ideia. Tenta outro caminho na quarta que vem."):v.id===ROUND_ID?(success?"Você não tocou de costas pra roda. A pista sentiu isso.":"Na próxima, deixa a roda guiar o disco que você prepara."):v.id===SUBVERSION_ID?(success?"A última fileira saiu no mesmo passo da primeira. O cachê é seu, DJ.":"O compasso se perdeu no meio da sala. Da próxima, prepara o disco seguinte antes da virada."):v.id===PORAO_ID?(success?"Começou no sapatinho e acabou com o chão inteiro marcando. Toma o cachê.":"Abriram a roda cedo. Da próxima vez, segura o peso até o pessoal se juntar."):v.id==="house1"?(success?"A vizinhança pediu mais uma quando você desligou. Toma o cachê. A cabine fica aberta pra você.":"A laje foi esvaziando perto do fim. Volta outro dia com o disco que fez a roda mexer."):(success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado.")}”</p></div></div>
+    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${v.id===MYSTERY_ID?(success?"Seu nome fica com a cidade. A música fica com quem estava aqui.":"A noite não acabou pra você. Veja o que faltou e volte no próximo sábado."):v.id===GOOD_ID?(success?"Sexta fechada. Amanhã vão cantar um pedaço desse set no caminho de casa.":"Não foi a nossa noite, DJ. Volta na sexta e deixa a pista te mostrar qual disco guardou."):v.id===KNIGHT_ID?(success?"A casa segurou até o último ato. O cachê é seu.":"O salão não ficou até o fim. Tenta montar o último ato de outro jeito."):v.id===BETA_ID?(success?"O teste passou. Fica com o cachê, e volta com outro disco na maleta.":"O painel ligou, mas a pista ainda não comprou a ideia. Tenta outro caminho na quarta que vem."):v.id===ROUND_ID?(success?"Você não tocou de costas pra roda. A pista sentiu isso.":"Na próxima, deixa a roda guiar o disco que você prepara."):v.id===SUBVERSION_ID?(success?"A última fileira saiu no mesmo passo da primeira. O cachê é seu, DJ.":"O compasso se perdeu no meio da sala. Da próxima, prepara o disco seguinte antes da virada."):v.id===PORAO_ID?(success?"Começou no sapatinho e acabou com o chão inteiro marcando. Toma o cachê.":"Abriram a roda cedo. Da próxima vez, segura o peso até o pessoal se juntar."):v.id==="house1"?(success?"A vizinhança pediu mais uma quando você desligou. Toma o cachê. A cabine fica aberta pra você.":"A laje foi esvaziando perto do fim. Volta outro dia com o disco que fez a roda mexer."):(success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado.")}”</p></div></div>
     <p><b>${v.name}</b> — party meter final <b>${party}/100</b> (meta ${v.difficulty}).</p>
     <p>Faixas: <b>${scores}</b> (média ${avg.toFixed(0)}/100)</p>
     ${mixes?`<p>Viradas: <b>${mixes}</b></p>`:""}
+    ${v.id===MYSTERY_ID?`<p>Selos: <b>${mysterySeals.filter(Boolean).length}/3</b> · ${MYSTERY_ACTS.map((a,i)=>(mysterySeals[i]?"✓ ":"× ")+a.name).join(" · ")}. Média necessária: ${v.difficulty-10}/100.</p>`:""}
     ${v.id===GOOD_ID?`<p>Bis da pista: <b>${goodBis.used?trackById(goodBis.favorite).name:goodBis.favorite?"Favorita não voltou na hora certa":"Sem favorita nesta noite"}</b></p>`:""}
     ${v.id===KNIGHT_ID?`<p>Disco-surpresa: <b>${{hit:"Revelado no último ato",early:"Usado cedo",cut:"Cortado antes da reação",held:"Ficou na maleta",none:"Sem reserva"}[knightState]}</b></p>`:""}
     ${v.id===BETA_ID?`<p>${betaLinks.length>=BETA_TARGET?"Circuito completo":"Circuito incompleto"}: <b>${betaLinks.length} ${betaLinks.length===1?"ligação nova":"ligações novas"}</b> (meta extra ${BETA_TARGET}).</p>`:""}

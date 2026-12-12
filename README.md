@@ -24,6 +24,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 **Good Night** abre na sexta à noite. O primeiro disco que conquista a pista vira o favorito. Faça a pista ouvir outros dois discos diferentes, depois traga a favorita de volta para ganhar o bis. Cinco clubes diferentes vencidos valem o convite do Mystery Club no sábado, sem exigir mais respeito.
 
+**Mystery Club** é o final da carreira. Ganhe um selo em cada ato: acolha com energia até 5, mude de gênero sem silêncio e feche com um disco inédito de energia 7+ ou com o bis da abertura depois de dois outros discos diferentes. Os três selos, a meta do party meter e a média de faixas completam a carreira; depois a cidade continua aberta.
+
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.

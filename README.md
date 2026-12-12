@@ -29,7 +29,7 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.
-- Caderninho: o jogo registra o que cada pista amou/odiou.
+- No loft, o **Caderninho da carreira** mostra a agenda semanal, os requisitos de entrada e os clubes vencidos. O Roteiro do mapa sugere o próximo destino, sem uma ordem obrigatória. São cinco vitórias em clubes diferentes para o convite secreto; repetir um clube não dá outro carimbo. O jogo também registra o que cada pista amou ou odiou.
 - Oferta do dia, venda de discos, seguro contra disco roubado, pausa durante o set e save automático no navegador (saves antigos são migrados).
 - Interface em português e responsiva.
 

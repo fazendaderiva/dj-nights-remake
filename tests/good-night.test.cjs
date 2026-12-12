@@ -27,7 +27,7 @@ test('a favorita no bis não sofre a penalidade comum de repetição',()=>{
 });
 test('o convite de cinco clubes vale para saves antigos sem vencer a trava de sábado',()=>{
  const raw=src.slice(src.indexOf('function venueHasInvite('),src.indexOf('function renderVenues('));
- const api=vm.runInNewContext(`const WEEK=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],S={phase:"night",day:6,respect:40,invites:[]};let n=4;function distinctClubWins(){return n;}`+raw+'\n({S,venueHasInvite,venueLocked,wins:i=>n=i})');
+ const api=vm.runInNewContext(`const CLUBS_FOR_INVITE=5,WEEK=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],S={phase:"night",day:6,respect:40,invites:[]};let n=4;function distinctClubWins(){return n;}`+raw+'\n({S,venueHasInvite,venueLocked,wins:i=>n=i})');
  const venue={id:'mystery',type:'mystery',weekday:5,respectReq:70};
  assert.match(api.venueLocked(venue),/4\/5/);
  api.wins(5);assert.equal(api.venueHasInvite(venue),true);assert.equal(api.venueLocked(venue),'');

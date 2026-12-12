@@ -20,6 +20,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 **Beta Version** abre na quarta à noite. O painel da Luna acende quando dois gêneros se encontram numa virada e a pista ouve os dois discos. O mesmo par só vale uma vez, mesmo ao contrário. Três pares fecham o circuito, uma meta extra que não substitui o party meter.
 
+**First Knight** abre na quinta à noite. Antes de soltar o som, você pode reservar um disco na maleta para a quinta ou sexta faixa. Se a pista ouvir a surpresa no último ato, o refletor se abre e o party meter sobe. Tocar o disco cedo não encerra o set, mas gasta a surpresa.
+
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.

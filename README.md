@@ -16,6 +16,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 **Subversion**: a primeira boate abre na segunda à noite. Fale com Nina na porta. A **Costura** dá bônus por viradas manuais consecutivas na batida; no automático, o som continua sem esse bônus.
 
+**Round House** abre na terça à noite. A roda pede mudanças de gênero ou energia para o próximo disco, sempre com uma opção que já está na maleta. Atender ao pedido rende bônus, mesmo usando a troca automática.
+
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.

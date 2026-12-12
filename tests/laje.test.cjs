@@ -14,9 +14,9 @@ test('a Laje distingue espera, frio, aquecimento, animação e silêncio',()=>{
   assert.equal(lajeMood('silence',80),'silent');
 });
 test('o elenco tem retratos distintos e Rafa reage com expressão',()=>{
-  assert.equal(Object.keys(CAST).length,25);
+  assert.ok(Object.keys(CAST).length>=25);
   const cast=Object.keys(CAST).map(key=>npcArt(key));
-  assert.equal(new Set(cast).size,25);
+  assert.equal(new Set(cast).size,cast.length);
   assert.ok(cast.every(svg=>svg.startsWith('<svg')));
   assert.notEqual(npcArt('rafa','up'),npcArt('rafa','down'));
   assert.doesNotMatch(html,/\$\{(?:seller|host)\.face\}/);

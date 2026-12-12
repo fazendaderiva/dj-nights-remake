@@ -430,14 +430,14 @@
   body:has(.laje-scene):before,body[data-screen="shop"]:before{opacity:.07}
   .laje-scene[data-paused="true"] .laje-person{animation-play-state:paused}
   @media(max-width:760px){
-    :is(.laje-gig,.porao-gig,.sub-gig) .deck-console{grid-template-columns:repeat(2,minmax(0,1fr))}
-    :is(.laje-gig,.porao-gig,.sub-gig) .mixer{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
-    :is(.laje-gig,.porao-gig,.sub-gig) .mixer .crossfader,:is(.laje-gig,.porao-gig,.sub-gig) .mixer #mixTiming,:is(.laje-gig,.porao-gig,.sub-gig) .mixer .row{grid-column:1/-1}
-    :is(.laje-gig,.porao-gig,.sub-gig) .mixer .crossfader{margin:3px 3px 0}
-    :is(.laje-gig,.porao-gig,.sub-gig) #mixTiming{min-height:0;text-align:center}
-    :is(.laje-gig,.porao-gig,.sub-gig) .mixer #mixAction{grid-column:1/-1}
-    :is(.laje-gig,.porao-gig,.sub-gig) .mixer .btn{min-height:30px}
-    :is(.laje-gig,.porao-gig,.sub-gig) .groove span,:is(.laje-gig,.porao-gig,.sub-gig) .party-meter span{font-size:8px;white-space:nowrap;letter-spacing:0}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .deck-console{grid-template-columns:repeat(2,minmax(0,1fr))}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer .crossfader,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer #mixTiming,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer .row{grid-column:1/-1}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer .crossfader{margin:3px 3px 0}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) #mixTiming{min-height:0;text-align:center}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer #mixAction{grid-column:1/-1}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .mixer .btn{min-height:30px}
+    :is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .groove span,:is(.laje-gig,.porao-gig,.sub-gig,.round-gig) .party-meter span{font-size:8px;white-space:nowrap;letter-spacing:0}
     .laje-scene .laje-reaction p{display:none}
     .laje-gig .laje-readout{right:8px;top:54px}
     .laje-scene .laje-reaction{top:78px}
@@ -644,6 +644,60 @@
   @media(max-height:620px){.sub-reaction p{display:none}.sub-host .npc-portrait{display:none}}
   @media(prefers-reduced-motion:reduce){.sub-person,.sub-call .sub-pen{animation:none}.sub-light{transition:none}}
 
+  /* ===== Round House: a roda faz pedidos ===== */
+  body:has(.round-scene):before{opacity:.07}
+  .round-arrival,.round-gig{background:radial-gradient(ellipse at 52% 0,#4c3a42,#202333 74%);color:#ffeddb}
+  .round-scene{isolation:isolate;background:#333442;border:1px solid #bb928b}
+  .round-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .round-scene .gig-title{background:#352c3edc;border:1px solid #b29087;border-radius:5px}
+  .round-scene .gig-title h2{color:#ffe4c7}
+  .round-light{opacity:.44;transition:opacity .35s}
+  .round-scene[data-mood="warming"] .round-light{opacity:.69}
+  .round-scene[data-mood="hot"] .round-light{opacity:1}
+  .round-scene[data-mood="silent"] .round-light{opacity:.18}
+  .round-person{transform-box:fill-box;transform-origin:50% 92%;animation:round-rock calc(var(--beat)*2) var(--lag) ease-in-out infinite alternate;animation-play-state:paused}
+  .round-scene[data-mood="warming"] .round-person:not(.round-back),.round-scene[data-mood="hot"] .round-person{animation-play-state:running}
+  .round-scene[data-paused="true"] .round-person{animation-play-state:paused}
+  @keyframes round-rock{to{transform:translateY(-4px) rotate(var(--rock))}}
+  .round-cue{position:absolute;right:11px;top:12px;z-index:8;width:min(330px,44%);background:#372e3ff5;border:1px solid #b9897d;border-radius:6px;color:#ffe6d2;padding:6px 8px;display:flex;align-items:center;gap:7px;font-size:11px}
+  .round-cue .npc-portrait{flex:0 0 41px;width:41px;height:45px}
+  .round-cue > div:last-child{min-width:0;line-height:1.28}
+  .round-cue b{display:block;font-size:12px;color:#f9c596}
+  .round-cue em{display:block;font-style:normal;margin-top:3px;color:#d9c5db}
+  .round-cue em[data-fit="true"]{color:#bbefd3}
+  .round-cue em[data-fit="false"]{color:#ffd4b9}
+  .round-reaction{position:absolute;left:10px;bottom:9px;z-index:8;display:flex;align-items:end;gap:6px;width:min(340px,73%);pointer-events:none}
+  .round-reaction .npc-portrait{flex:0 0 48px;width:48px;height:52px}
+  .round-reaction > div:last-child{padding:6px 8px;background:#302838ee;border:1px solid #a67b81;border-radius:5px;color:#ffead9;font-size:11px;line-height:1.3}
+  .round-reaction b{color:#f2caa3}
+  .round-reaction p{margin:2px 0}
+  .round-door{position:absolute;left:50%;bottom:8%;width:min(227px,64%);height:min(59%,310px);transform:translateX(-50%);z-index:8}
+  .round-call{position:absolute;right:0;bottom:25px;height:min(100%,195px);aspect-ratio:126/146;border:0;background:transparent;padding:0;cursor:pointer}
+  .round-call .npc-art{width:100%;height:100%;filter:drop-shadow(4px 4px #1c1c2bb5)}
+  .round-call:focus-visible,.round-bubble:focus{outline:2px solid #f4d7af;outline-offset:2px}
+  .round-call .round-stamp{transform-box:fill-box;transform-origin:70% 80%;animation:round-stamp 3.6s ease-in-out infinite}
+  @keyframes round-stamp{0%,30%,65%,100%{transform:none}45%,53%{transform:translateY(5px) rotate(-5deg)}}
+  .round-desk{position:absolute;right:0;bottom:4px;width:min(150px,70%);height:28px;background:repeating-linear-gradient(90deg,#583f45 0 7px,#654951 8px 10px);border:1px solid #b38882;border-top:4px solid #b49588;border-radius:4px;box-shadow:0 5px #2d2636;pointer-events:none}
+  .round-call-hint{position:absolute;right:0;bottom:-10px;font-size:10px;padding:4px 7px;border:1px solid #c3a099;border-radius:4px;background:#352a3e;color:#ffe0c0;pointer-events:none}
+  .round-bubble{position:absolute;bottom:26%;right:82%;width:min(275px,43vw);background:#34293ff2;border:1px solid #ab8786;border-radius:6px;padding:8px 10px;font-size:12px;color:#ffe8d4;box-shadow:4px 4px #282137}
+  .round-bubble b{color:#f5c597}.round-bubble p,.round-entry p{margin:4px 0;line-height:1.35}
+  .round-entry{background:linear-gradient(145deg,#433744,#2f2b3c);border-color:#b08b86;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+  @media(max-width:720px){
+    .round-entry{display:block}.round-entry .row{margin-top:6px}
+    .round-bubble{left:50%;right:auto;bottom:min(216px,calc(100% - 4px));width:min(290px,82vw);transform:translateX(-50%)}
+    .round-cue{left:8px;right:8px;top:70px;width:auto;padding:4px 6px}
+    .round-cue .npc-portrait{flex-basis:30px;width:30px;height:33px}
+    .round-reaction{width:min(92%,350px);bottom:6px;left:8px}
+    .round-reaction .npc-portrait{flex-basis:30px;width:30px;height:34px}
+  }
+  @media(max-height:690px) and (max-width:720px){
+    .round-scene .gig-title{top:5px;left:6px;padding:4px 7px}.round-scene .gig-title h2{font-size:16px}
+    .round-cue{top:49px}.round-reaction{display:none}
+    .round-gig .platter{width:68px;height:68px}
+    .round-gig .turntable{padding-block:5px}
+  }
+  @media(prefers-reduced-motion:reduce){.round-person,.round-call .round-stamp{animation:none}.round-light{transition:none}}
+
   body:has(.atlas-screen):before{opacity:.06}
   .atlas-screen{--atlas-ink:#252334;display:flex;flex-direction:column;gap:7px;padding:46px clamp(10px,2vw,24px) max(10px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 38% 0,#574b5d,#211f30 75%);color:#ffead0}
   .atlas-night{background:radial-gradient(ellipse at 55% 0,#4d3b51,#211e2f 73%)}
@@ -788,6 +842,8 @@ const CAST={
   sonia:["#efbaa0","#ab7772","#d1c2ba","#765478","#f49fbd","bun","round"],
   theo:["#79483c","#52312f","#1d1b2d","#40396b","#bb9cfd","curls","chain"],
   nina:["#b77253","#824536","#4c2946","#8b3a60","#ffb275","sweep","studs"],
+  joana:["#af6a55","#824a45","#342537","#8f526d","#e6a579","curls","studs"],
+  gui:["#c28b70","#996154","#312c42","#46695f","#91ccb7","sweep","chain"],
   otavio:["#e0af99","#a87873","#382b3b","#434766","#a7d2d8","short","square"],
   luna:["#d49a89","#a5646c","#48316c","#4f3762","#ce89df","bob","studs"],
   marcos:["#985e49","#683c34","#292332","#624356","#fa975f","short","beard"],
@@ -815,6 +871,10 @@ function merchantRoutine(motif,skin,shade,coat,busy){
   const crt=`<g stroke="#2b2839" stroke-width="1.6"><path d="M22 111h10l1 8h7v3H14v-3h8Z" fill="#777a76"/><path d="M7 87h35l6 4-4 20H9l-3-5Z" fill="#a7a5a0"/><path d="M10 90h27l3 3-2 14H11Z" fill="#354448"/><path d="M13 94h19m-19 4h17m-17 4h8" stroke="#acd6aa" stroke-width="1.2"/>${busy?'<path class="merchant-cursor" d="M25 102h4" stroke="#dbf6ae" stroke-width="1.8"/>':""}</g>`;
   if(!busy)return motif==="computer"?crt:motif==="magazine"?'<path d="M55 116l37-7 10 5-35 8Z" fill="#ca8992" stroke="#463040" stroke-width="1.8"/>':"";
   const routines={
+    stamp:`${arm("M29 110l15 13 12-8")}${arm("M96 108l-10 11-10-13")}
+      <path d="M42 116l34-7 16 11-37 9Z" fill="#ead2ae" stroke="#5d4051" stroke-width="2"/>
+      <path d="m53 119 15-4m-10 8 11-3" stroke="#ae6c70" stroke-width="1.6"/>
+      ${hand(50,117,-48)}<g class="round-stamp">${hand(78,105,-49)}<path d="M74 105h8v8h5v4H70v-4h4z" fill="#7c514c" stroke="#3d2940" stroke-width="2"/></g>`,
     clipboard:`${arm("M30 108l15 14 10-8")}${arm("M99 109l-12 14-11-13")}
       <g transform="rotate(-9 64 112)"><rect x="48" y="97" width="31" height="38" rx="3" fill="#6d617c" stroke="#292438" stroke-width="2"/><path d="M52 101h23v28H52z" fill="#dad3e5"/><path d="M58 97h12v7H58z" fill="#aac7d1" stroke="#494457"/><path d="M56 110h15m-15 6h13m-13 6h9" stroke="#756b90" stroke-width="1.4"/></g>
       ${hand(48,121,-25)}<g class="sub-pen"><path d="M68 116l16-13" stroke="#a4dbe1" stroke-width="2.6"/>${hand(82,108,-46)}</g>`,
@@ -929,7 +989,7 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
    ch.gain.gain.setValueAtTime(fade?0:volume,this.ctx.currentTime);
    if(fade)ch.gain.gain.linearRampToValueAtTime(volume,this.ctx.currentTime+fade);
    const spb=60/GENRES[track.genre].bpm/4;
-   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);if(room==="laje")this.lajePhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="porao")this.poraoPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="sub")this.subPhrase(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
+   ch.timer=setInterval(()=>{while(ch.nextTime<this.ctx.currentTime+.14){this.schedule(ch.step,ch.nextTime,ch.gain,track);if(room==="laje")this.lajePhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="porao")this.poraoPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="sub")this.subPhrase(ch.step,ch.nextTime,ch.gain,track);else if(room==="round")this.roundPhrase(ch.step,ch.nextTime,ch.gain,track);ch.nextTime+=spb;ch.step=(ch.step+1)%64}},27)},
  stopChannel(channel=0,fade=0){const ch=this.channels[channel];if(!ch)return;
    if(fade&&this.ctx){ch.gain.gain.cancelScheduledValues(this.ctx.currentTime);
      ch.gain.gain.setValueAtTime(ch.gain.gain.value,this.ctx.currentTime);
@@ -955,6 +1015,11 @@ const AudioBox={ctx:null,master:null,channels:[],muted:false,
        this.noise(t,.055+Math.random()*.05,level===0?.018:.055,1700+Math.random()*900,this.master,"bandpass")}
      if(level===2)for(let i=0;i<10;i++){const t=now+Math.random()*1.5;
        this.tone(t,620+Math.random()*520,.28,"triangle",.035,900+Math.random()*500)}}},
+ roundPhrase(step,t,dest,tr){
+   const s=step%16,bar=step>>4,root=[110,98,123.47,103.83][tr.seed%4];
+   if([3,7,14].includes(s))this.tone(t,root*(s===7?1.5:2),.12,"sine",.061,root,dest);
+   if(bar%2&&s===10)this.noise(t,.10,.022,1600,dest,"bandpass");
+ },
  subPhrase(step,t,dest,tr){
    const s=step%16,bar=step>>4,root=[82.41,73.42,77.78,92.5][tr.seed%4];
    if([2,6,10,14].includes(s))this.noise(t,.06,.021,5300,dest);
@@ -1116,6 +1181,7 @@ function mapPanel(loc){
     <div><div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"🎉 Festa em casa":v.type==="club"?"🪩 Clube • "+WEEK[v.weekday]:"👑 O clube final • Sábado"}</div>
     <h3>${v.type==="mystery"&&distinctClubWins()<5?"???":v.name}</h3><p class="muted small">${host.name}, ${host.role}.</p></div></div>
     <p class="speech" style="margin-top:14px"><b>${host.name}:</b> “${v.type==="mystery"&&distinctClubWins()<5?"Você ainda não deveria saber que este lugar existe…":venueHint(v)}”</p>
+    ${loc.id===ROUND_ID?`<p class="atlas-selection-note">Terça à noite. A roda pede o próximo disco enquanto você toca.</p>`:""}
     ${loc.id===SUBVERSION_ID?`<p class="atlas-selection-note">Segunda à noite. Emende viradas na batida para manter a pista no compasso.</p>`:""}
     ${ATLAS_FEATURES[loc.id]?`<p class="atlas-selection-note">${ATLAS_FEATURES[loc.id]}</p>`:""}
     <p><span class="badge">💵 Cachê até ${money(v.pay*1.5)}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
@@ -1267,8 +1333,9 @@ function atlasArt(night,route,origin){
     <path d="M199 317h38m-38 25h38m-31-18h4m8 1h4m8-1h4" stroke="#f4c296" stroke-width="2" fill="none"/>
     <path d="M367 495h61v40h-61z" fill="${night?"#72627b":"#a28c9a"}"/><path d="M375 501h22v16h-22z" fill="#423647"/><path d="M378 504h16m-16 4h16m-16 4h16" stroke="#d6a17e" stroke-width="1.5"/>
     <path d="M689 311h46v36h-46z" fill="${night?"#585977":"#8b8da7"}"/><path d="M695 319h34v22h-34z" fill="#48465f"/><path d="m700 323 12 12 12-12" fill="none" stroke="#c4e3e7" stroke-width="2"/>
-    <path d="M801 311h39l12 7v24h-51zm55 4h35v22h-35z" fill="${night?"#765579":"#9b7d9a"}"/>
-    <path d="M806 325h33m24 2h19" stroke="${night?"#e7a9bb":"#664b65"}" stroke-width="3"/>
+    <path d="M795 344v-15a27 17 0 0 1 54 0v15z" fill="${night?"#775b67":"#9d7b82"}"/>
+    <ellipse cx="822" cy="329" rx="19" ry="10" fill="none" stroke="${night?"#f0b99c":"#684d60"}" stroke-width="2"/>
+    <path d="M856 315h35v22h-35z" fill="${night?"#765579":"#9b7d9a"}"/><path d="M863 327h19" stroke="${night?"#e7a9bb":"#664b65"}" stroke-width="3"/>
    </g>
    ${trees}${lamps}
    <circle cx="371" cy="382" r="23" fill="${night?"#6d616b":"#b7a590"}" stroke="#c3a291" stroke-width="2"/>
@@ -1649,6 +1716,7 @@ function renderPack(){
 }
 
 function venueHint(v){
+  if(v.id===ROUND_ID)return "Otávio diz que a roda fala. Ouça o primeiro disco e repare no que ela pede pro próximo.";
   if(v.id===SUBVERSION_ID)return "Nina diz que um bumbo firme segura a pista. A virada vale tanto quanto o disco.";
   if(v.id===PORAO_ID)return "Aqui o grave entra aos poucos. Vale falar com o Tio Zé antes de abrir o set.";
   const prefs=venuePreferences(v,S.seed),sorted=Object.keys(GENRES).sort((a,b)=>prefs[b]-prefs[a]);
@@ -1718,12 +1786,17 @@ function startGig(id){
     gig.subStreak=0;gig.subBest=0;gig.fromMapOrigin=fromMapOrigin;gig.returnView=S.view;
     gig.hostLine="E aí, DJ. House e Trance costumam segurar a roda. Prepara outro disco e vira quando o mixer marcar AGORA. Viradas seguidas acendem a Costura. No automático, o som segue, mas a sequência zera.";
   }
+  if(id===ROUND_ID){
+    gig.roundPending=null;gig.roundInbound=null;gig.roundOffered=0;gig.roundHit=0;
+    gig.fromMapOrigin=fromMapOrigin;gig.returnView=S.view;
+    gig.hostLine="A Joana e o Gui vão pedir outro estilo, mais energia ou um respiro. Olha o pedido quando a faixa engrenar. Dá tempo de trocar o disco em espera. Não precisa acertar a virada para atender a roda.";
+  }
   selectedMapId=id;save();render();
 }
 function cancelGig(){
   if(!gig||!["arrival","ready"].includes(gig.phase))return;
   const v=gigVenue();S.energy=Math.min(15,S.energy+6);S.gigs=Math.max(0,S.gigs-1);v.attempts=Math.max(0,v.attempts-1);
-  if(v.id===SUBVERSION_ID){S.view=gig.returnView;mapOriginId=gig.fromMapOrigin;}else S.view="venues";
+  if(v.id===SUBVERSION_ID||v.id===ROUND_ID){S.view=gig.returnView;mapOriginId=gig.fromMapOrigin;}else S.view="venues";
   gig=null;save();render();
 }
 /* ===== Festa da Laje: cena-mestra ===== */
@@ -2005,13 +2078,140 @@ function renderSubArrival(title,v){
   </section>`;
 }
 
+/* ===== Round House: escute o pedido, não só o medidor ===== */
+const ROUND_ID="club2";
+const ROUND_PATTERNS=[
+  ["lift","turn","keep","cool"],["turn","keep","cool","lift"],
+  ["cool","turn","keep","lift"],["keep","lift","turn","cool"],
+  ["lift","cool","turn","keep"]
+];
+const ROUND_VOICES={
+  lift:{name:"Joana",key:"joana",color:"#dc9b83",words:"Dá pra subir a energia?"},
+  turn:{name:"Gui",key:"gui",color:"#82c6b0",words:"Muda o estilo pra gente!"},
+  cool:{name:"Gui",key:"gui",color:"#82c6b0",words:"Dá um respiro na roda."},
+  keep:{name:"Joana",key:"joana",color:"#dc9b83",words:"Mais desse estilo, com outro disco!"}
+};
+function roundFits(ask,t){
+  if(!ask||!t||t.id===ask.from)return false;
+  if(ask.kind==="lift")return t.energy>=ask.energy+2;
+  if(ask.kind==="cool")return t.energy<=ask.energy-2;
+  if(ask.kind==="turn")return t.genre!==ask.genre;
+  return ask.kind==="keep"&&t.genre===ask.genre;
+}
+function roundAskFor(from,index,tracks){
+  const pattern=ROUND_PATTERNS[index];
+  if(!pattern||!from)return null;
+  const ask={from:from.id,energy:from.energy,genre:from.genre};
+  for(const kind of pattern){
+    const option={...ask,kind};
+    if(tracks.some(t=>roundFits(option,t)))return option;
+  }
+  return null;
+}
+function roundScore(t,ask,lastGenre,lastTrack,played){
+  const taste={house:70,trance:67,dnb:64,hardcore:57};
+  let score=taste[t.genre]+(t.power-4)*3-Math.abs(t.energy-6);
+  if(lastGenre===t.genre)score-=2;
+  if(lastTrack===t.id)score-=14;else if(played.includes(t.id))score-=7;
+  if(roundFits(ask,t))score+=10;
+  return Math.max(2,Math.min(100,Math.round(score)));
+}
+function roundCue(){
+  const ask=gig.roundPending;
+  if(!ask){
+    const title=gig.scores.length>=5?"Última faixa":gig.sampleLogged?"Sem pedido agora":"A roda está ouvindo";
+    const subtitle=gig.scores.length>=5?"Feche o set com o disco que está tocando.":gig.sampleLogged?"Escolha o próximo disco livremente.":"O pedido aparece depois que a pista ouve o disco.";
+    return `<div><b>${title}</b>${subtitle}</div>`;
+  }
+  const actor=ROUND_VOICES[ask.kind],next=gig.nextId?trackById(gig.nextId):null;
+  const criterion=ask.kind==="lift"?`Energia ${ask.energy+2}/10 ou mais`:ask.kind==="cool"?`Energia ${ask.energy-2}/10 ou menos`:ask.kind==="turn"?`Outro gênero (não ${GENRES[ask.genre].name})`:`${GENRES[ask.genre].name}, mas outro disco`;
+  const fit=roundFits(ask,next);
+  return `${npcAvatar(actor)}<div><b>${actor.name}: “${actor.words}”</b>${criterion}
+    <em ${next?`data-fit="${fit}"`:""}>${next?(fit?"✓ O disco em espera atende":"O disco em espera não atende"):"Escolha um disco para o outro deck."}</em></div>`;
+}
+function roundCall(){
+  if(gig?.venueId!==ROUND_ID||gig.phase!=="arrival")return;
+  gig.askedHost=!gig.askedHost;render(false);
+  requestAnimationFrame(()=>$(gig?.askedHost?"#roundGreeting":"#roundCall")?.focus({preventScroll:true}));
+}
+function roundArt(arrival){
+  if(arrival)return `<svg class="round-art" viewBox="0 0 1020 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="roundTile" width="32" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h32v28" fill="none" stroke="#745764" stroke-width="1"/></pattern>
+    <radialGradient id="roundEntry"><stop stop-color="#998682"/><stop offset="1" stop-color="#403847"/></radialGradient></defs>
+    <rect width="1020" height="480" fill="url(#roundEntry)"/>
+    <path d="M0 0h1020v337H0z" fill="url(#roundTile)" opacity=".7"/>
+    <path d="M0 341h1020v139H0z" fill="#403c4e"/><path d="M0 407h1020M212 341l-57 139m220-139-19 139m280-139 26 139m144-139 62 139" stroke="#695665" stroke-width="3" fill="none"/>
+    <path d="M314 343V210a196 160 0 0 1 392 0v133Z" fill="#3b3d51" stroke="#a28b90" stroke-width="10"/>
+    <path d="M336 343V211a174 136 0 0 1 348 0v132Z" fill="#353f4b" stroke="#ab7983" stroke-width="5"/>
+    <path d="M361 343V224a149 113 0 0 1 298 0v119Z" fill="#433444" stroke="#607d79" stroke-width="6"/>
+    <path d="M508 140v204m-145-118h295m-295 55h295" stroke="#625266" stroke-width="4"/>
+    <path d="M480 260v29m59-29v29" stroke="#c29d98" stroke-width="4"/>
+    <circle cx="510" cy="154" r="56" fill="#4c3d50" stroke="#efb8a1" stroke-width="4"/>
+    <circle cx="510" cy="154" r="48" fill="none" stroke="#c7a7a5" stroke-width="1"/>
+    <text x="510" y="150" fill="#ffd6b0" text-anchor="middle" font-size="15" font-family="Verdana" font-weight="700" letter-spacing="2">ROUND</text>
+    <text x="510" y="168" fill="#ffd6b0" text-anchor="middle" font-size="15" font-family="Verdana" font-weight="700" letter-spacing="2">HOUSE</text>
+    <path d="M242 248h21v48h-21zm515 0h21v48h-21z" fill="#dbaa81" stroke="#84636c" stroke-width="3"/>
+    <path d="m242 296-26 35h72l-25-35zm515 0-26 35h74l-27-35z" fill="#f7c692" opacity=".24"/>
+  </svg>`;
+  const people=Array.from({length:18},(_,i)=>{
+    const front=i>=9,j=i%9,x=(front?86:138)+j*(front?106:93),y=(front?354:287)+(i*13)%30,k=(front?.92:.73)+(i%4)*.055;
+    const coat=["#ad676f","#497769","#857799","#a67a69","#526e85","#998276"][i%6],skin=["#d99a78","#85564d","#dda98f","#9b664e","#e1aa8c"][i%5];
+    return `<g transform="translate(${x} ${y}) scale(${k})"><g class="round-person ${front?"":"round-back"}" style="--lag:-${i*.14}s;--rock:${i%2?6:-6}deg">
+      <ellipse cy="48" rx="28" ry="6" fill="#211b2e" opacity=".48"/>
+      <path d="M-18 17-20 45h12l4-25m5 0 5 25h13l-1-28" fill="#323044" stroke="#282636" stroke-width="2.5"/>
+      <path d="M-17-17Q-31-10-33 ${i%4===0?-28:17}M17-17Q30-10 33 ${i%3===0?-32:15}" stroke="${coat}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="-33" cy="${i%4===0?-28:17}" r="5" fill="${skin}"/><circle cx="33" cy="${i%3===0?-32:15}" r="5" fill="${skin}"/>
+      <path d="M-21-13q1-13 14-16H9Q23-25 24-11l-6 32h-36z" fill="${coat}" stroke="#3c3243" stroke-width="2"/>
+      <circle cy="-41" r="15" fill="${skin}" stroke="#382e41" stroke-width="2"/>
+      <path d="M-15-43q-2-15 12-16 18-1 20 15l-5 6-4-9q-10 5-23 4" fill="${["#3b2939","#303346","#573747","#2f2b3f"][i%4]}"/>
+      <path d="M-6-40h.8m9 0h.8m-9 6q4 ${i%3===0?5:2} 9 0" fill="none" stroke="#453441" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="m-10-19 10 8 10-8" stroke="#dfbaa6" stroke-width="2" fill="none" opacity=".65"/>
+    </g></g>`;
+  }).join("");
+  return `<svg class="round-art" viewBox="0 0 1020 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="roundWall" x2="0%" y2="100%"><stop stop-color="#6a4c56"/><stop offset="1" stop-color="#4e6a67"/></linearGradient>
+    <radialGradient id="roundFloor"><stop stop-color="#92736f"/><stop offset="1" stop-color="#483941"/></radialGradient></defs>
+    <path d="M0 0h1020v300H0z" fill="url(#roundWall)"/>
+    <path d="M0 259Q510 176 1020 259v181H0z" fill="url(#roundFloor)"/>
+    <g fill="none" stroke="#807472" stroke-width="4">
+      <path d="M68 259V181a72 78 0 0 1 144 0v65m32-6V166a72 78 0 0 1 144 0v63m244 0v-63a72 78 0 0 1 144 0v74m32 6v-65a72 78 0 0 1 144 0v78"/>
+      <path d="M0 263q510-85 1020 0m-1020 10q510-85 1020 0" stroke="#c09b8d"/>
+    </g>
+    <ellipse class="round-light" cx="510" cy="332" rx="362" ry="98" fill="#d49a76" stroke="#f4c397" stroke-width="6"/>
+    <g fill="none" stroke="#b9a6a0" opacity=".6"><ellipse cx="510" cy="332" rx="319" ry="83"/><ellipse cx="510" cy="332" rx="246" ry="64"/><ellipse cx="510" cy="332" rx="174" ry="43"/><path d="M192 293l636 78m0-78-636 78m318-136v192"/></g>
+    <g fill="#51414c" stroke="#d8a08b" stroke-width="3"><ellipse cx="510" cy="238" rx="109" ry="32"/><path d="M401 240v21a109 26 0 0 0 218 0v-21a109 30 0 0 1-218 0"/><ellipse cx="510" cy="225" rx="83" ry="19"/></g>
+    <path d="M458 226q50 19 104 0m-94 10q42 13 84 0" fill="none" stroke="#b9d7c4" stroke-width="2"/>
+    <g class="round-light" fill="#f3bd91"><path d="M127 158h9v20h-9zm178-15h9v20h-9zm400 0h9v20h-9zm179 15h9v20h-9z"/><ellipse cx="510" cy="194" rx="92" ry="6" fill="#c7d3a7" opacity=".72"/></g>
+    <g>${people}</g>
+  </svg>`;
+}
+function roundStage(title,arrival){
+  return `<section class="clubscene round-scene" id="clubscene" data-mood="${lajeMood(gig.phase,gig.groove)}" data-paused="${gig.phase==="paused"}">
+   ${roundArt(arrival)}${title}
+   ${arrival?`<div class="round-door"><button class="round-call" id="roundCall" aria-label="Chamar Otávio" aria-expanded="${Boolean(gig.askedHost)}" onclick="roundCall()">${npcArt("otavio",gig.askedHost?"up":"calm",{motif:"stamp",busy:!gig.askedHost})}</button><div class="round-desk" aria-hidden="true"></div>
+    ${gig.askedHost?`<div class="round-bubble" id="roundGreeting" tabindex="-1"><b>Otávio</b><p>${gig.hostLine}</p></div>`:'<span class="round-call-hint">Chamar Otávio</span>'}
+    </div>`:`<div class="round-cue" id="roundCue" aria-live="polite">${roundCue()}</div>
+    <div class="round-reaction">${npcAvatar(hostFor(gigVenue()),"",gig.phase==="silence"?"down":"calm","roundLiveNpc")}<div><b id="gigReaction">${gig.reaction}</b><p id="hostLine">${gig.hostLine}</p></div></div>`}
+  </section>`;
+}
+function renderRoundArrival(title,v){
+  $("#app").innerHTML=`<section class="screen arrival-screen round-arrival">
+    ${roundStage(title,true)}
+    <section class="arrival-panel round-entry">
+      <div><div class="genre house">Terça à noite · Meta ${v.difficulty}</div><p>${gig.askedHost?"Compare a energia e o gênero dos discos na maleta com o pedido da roda.":"Otávio está carimbando as entradas. Chame-o para conhecer a pista."}</p></div>
+      <div class="row"><button class="btn pink" onclick="prepareDecks()">Assumir os toca-discos</button><button class="btn alt" onclick="cancelGig()">Voltar sem tocar</button></div>
+    </section>
+  </section>`;
+}
+
 function renderGig(){
   const v=gigVenue(),host=gig.practice?{name:"Retorno",color:"#27e8ff"}:hostFor(v);
-  const featured=v.id==="house1",basement=v.id===PORAO_ID,sub=v.id===SUBVERSION_ID;
-  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":sub?"Sessão 03 · Clube":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
+  const featured=v.id==="house1",basement=v.id===PORAO_ID,sub=v.id===SUBVERSION_ID,round=v.id===ROUND_ID;
+  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":sub?"Sessão 03 · Clube":round?"Sessão 04 · Na roda":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
   if(gig.phase==="arrival"){
     if(basement)return renderPoraoArrival(sceneTop,v);
     if(sub)return renderSubArrival(sceneTop,v);
+    if(round)return renderRoundArrival(sceneTop,v);
     const known=Object.entries(v.known).sort((x,y)=>y[1]-x[1]);
     $("#app").innerHTML=`<section class="screen arrival-screen ${featured?"laje-arrival":""}">
      ${featured?lajeStage(sceneTop,true):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
@@ -2046,8 +2246,8 @@ function renderGig(){
       t?`<div class="track-timer" style="color:var(--cyan)" title="duração quando entrar">${fmtTime(t.duration)}</div>`:`<div class="track-timer" style="color:#665">--:--</div>`}
     </article>`;
   };
-  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":""}">
-   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):sub?subStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
+  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":""}">
+   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):sub?subStage(sceneTop,false):round?roundStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
      <div class="gig-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
      <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.32+(i%6)*.06}s;opacity:${.35+gig.groove/160}"></i>`).join("")}</div>
      <div class="smoke" style="left:2%;bottom:70px"></div><div class="smoke" style="right:2%;bottom:100px;animation-delay:-4s"></div>
@@ -2108,6 +2308,7 @@ function startSet(){
   beginTrack(first,{queued});
 }
 function scoreTrack(t){
+  if(gig.venueId===ROUND_ID)return roundScore(t,gig.roundInbound,gig.lastGenre,gig.lastTrack,gig.played);
   if(gig.venueId===SUBVERSION_ID)return subversionTrackScore(t,gig.scores.length,gig.lastGenre,gig.lastTrack,gig.played);
   if(gig.venueId===PORAO_ID)return poraoTrackScore(t,gig.scores.length,gig.lastGenre,gig.lastTrack,gig.played);
   const v=gigVenue(),desired=[5,6,8,9,7,10][Math.min(5,gig.scores.length)];
@@ -2143,6 +2344,7 @@ function mixTimingLabel(){
   return grade.party>0?"AGORA • na batida":"Janela aberta • escute a batida";
 }
 function beginTrack(id,opts={}){
+  if(gig.venueId===ROUND_ID){gig.roundInbound=gig.roundPending;gig.roundPending=null;}
   const t=trackById(id),score=gig.practice?50:scoreTrack(t);
   const previousDeck=gig.deck,silenceFor=gig.silenceSince?(performance.now()-gig.silenceSince)/1000:0;
   if(opts.crossfade)gig.deck=previousDeck===0?1:0;
@@ -2154,11 +2356,12 @@ function beginTrack(id,opts={}){
   gig.detail=`“${t.name}” (${GENRES[t.genre].name}) está no deck ${gig.deck===0?"A":"B"} por ${fmtTime(t.duration)}. ${gig.nextId?"O próximo já está em espera — capricha na virada.":"Prepare o próximo disco antes do tempo acabar!"}`;
   gig.hostLine="Dá um tempo para a pista sentir o disco."
   if(gig.practice){gig.reaction="Ensaio • "+(gig.transitions.at(-1)||"primeiro disco");gig.hostLine="Ouça o encaixe. A troca automática mantém o som, mas não conta como virada na batida."}
+  if(gig.venueId===ROUND_ID){gig.reaction="A roda está ouvindo";gig.hostLine="Deixa tocar um pouco antes de escolher pelo pedido.";}
   if(gig.venueId===SUBVERSION_ID)gig.hostLine="Deixa o salão ouvir o disco. O compasso aparece antes da reação.";
   if(opts.late&&!gig.practice){const silent=Math.min(12,silenceFor||4);
     gig.party=Math.max(0,gig.party-silent);gig.groove=Math.max(0,gig.groove-8);
     gig.hostLine="Finalmente! Silêncio em festa é crime, DJ."}
-  const room=gig.venueId==="house1"?"laje":gig.venueId===PORAO_ID?"porao":gig.venueId===SUBVERSION_ID?"sub":"";
+  const room=gig.venueId==="house1"?"laje":gig.venueId===PORAO_ID?"porao":gig.venueId===SUBVERSION_ID?"sub":gig.venueId===ROUND_ID?"round":"";
   if(opts.crossfade)AudioBox.crossfadeTo(t,previousDeck,2.6,room);
   else AudioBox.play(t,gig.deck,.9,0,room);
   previewId=null;setBeat(t);if(!gig.practice)save();render(false);ensureGigTimer();
@@ -2192,6 +2395,19 @@ function tickGig(){
           if(label)label.textContent=gig.reaction;
           if(line)line.textContent=gig.hostLine;
           const npc=$("#poraoLiveNpc");if(npc)npc.innerHTML=npcArt("ze",target>=62?"up":target<48?"down":"calm");
+        }else if(v.id===ROUND_ID){
+          const hit=roundFits(gig.roundInbound,t),hadAsk=Boolean(gig.roundInbound);
+          if(hit){gig.roundHit++;gig.party=Math.min(100,gig.party+4);}
+          gig.reaction=hit?"A roda respondeu!":hadAsk?"O pedido ficou pra próxima.":target>=66?"A roda entrou no ritmo.":"A roda ainda está se formando.";
+          gig.hostLine=hit?"Boa leitura, DJ. Eles sentiram que você ouviu.":hadAsk?"Essa não era a ideia deles, mas ouve o que vem agora.":"Olha a roda antes de fechar o próximo disco.";
+          gig.roundInbound=null;
+          gig.roundPending=roundAskFor(t,gig.scores.length,S.pack.map(trackById).filter(Boolean));
+          if(gig.roundPending)gig.roundOffered++;
+          const cue=$("#roundCue"),npc=$("#roundLiveNpc");
+          if(cue)cue.innerHTML=roundCue();
+          if(npc)npc.innerHTML=npcArt("otavio",hit?"up":hadAsk?"down":"calm");
+          if(label)label.textContent=gig.reaction;
+          if(line)line.textContent=gig.hostLine;
         }else if(v.id===SUBVERSION_ID){
           [gig.reaction,gig.hostLine]=subversionReact(target);
           if(label)label.textContent=gig.reaction;
@@ -2203,7 +2419,7 @@ function tickGig(){
           if(line)line.textContent=gig.hostLine;
           const npc=$("#liveNpc");if(npc)npc.innerHTML=npcArt("rafa",lajeHostMood());
         }
-        if(target>=82&&v.id!==PORAO_ID&&v.id!==SUBVERSION_ID)spawnConfetti(46);
+        if(target>=82&&v.id!==PORAO_ID&&v.id!==SUBVERSION_ID&&v.id!==ROUND_ID)spawnConfetti(46);
       }
     }
     updateGigDom(remaining);
@@ -2232,7 +2448,7 @@ function updateGigDom(remaining){
     if(stage&&stage.dataset.mood!==mood)stage.dataset.mood=mood;
     if(readout&&readout.textContent!==PORAO_READOUT[mood])readout.textContent=PORAO_READOUT[mood];
   }
-  if(v.id===SUBVERSION_ID){
+  if(v.id===SUBVERSION_ID||v.id===ROUND_ID){
     const scene=$("#clubscene"),mood=lajeMood(gig.phase,gig.groove);
     if(scene&&scene.dataset.mood!==mood)scene.dataset.mood=mood;
   }
@@ -2271,8 +2487,8 @@ function endCurrent(auto){
     gig.phase="silence";gig.silenceSince=performance.now();AudioBox.stopChannel(gig.deck,1.2);setBeat(null);
     gig.reaction=gig.practice?"O disco acabou":gig.venueId===PORAO_ID?"A caixa calou.":"🔇 SILÊNCIO… E VAIA!";
     gig.detail=gig.practice?"Escolha outro disco para seguir ensaiando.":"O disco acabou e não tinha nenhum em espera. Cada segundo custa party meter.";
-    gig.hostLine=gig.venueId===SUBVERSION_ID?"A costura quebrou. Põe outro disco sem deixar a sala esperando.":gig.venueId===PORAO_ID?"A roda abriu. Bota outro disco e traz o compasso de volta.":"DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
-    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);if(gig.venueId!=="house1"&&gig.venueId!==PORAO_ID)crowdWords(10);}
+    gig.hostLine=gig.venueId===ROUND_ID?"A roda parou. Põe outro disco; o último pedido continua valendo.":gig.venueId===SUBVERSION_ID?"A costura quebrou. Põe outro disco sem deixar a sala esperando.":gig.venueId===PORAO_ID?"A roda abriu. Bota outro disco e traz o compasso de volta.":"DJ?! O som parou! Coloca outro disco, pelo amor da festa!";
+    if(!gig.practice)save();render(false);ensureGigTimer();if(!gig.practice){AudioBox.crowd(-1);if(gig.venueId!=="house1"&&gig.venueId!==PORAO_ID&&gig.venueId!==ROUND_ID)crowdWords(10);}
   }
 }
 function crossfadeNow(){if(gig&&gig.phase==="playing"&&gig.nextId)endCurrent(false)}
@@ -2316,13 +2532,14 @@ function finishGig(){
   const title=success?(avg>=78?"Você foi ABSURDO!! 🔥":avg>=65?"Você foi ótimo! 🙌":"Você mandou bem! 😄"):(avg>=40?"Foi melhor que nada… 😐":"A pista não perdoou. 🥶");
   const scores=gig.scores.join(" • "),party=Math.round(gig.party),mixes=gig.transitions.join(" · ");
   AudioBox.crowd(success?(avg>=68?2:1):-1);
-  const subBest=gig.subBest;
+  const subBest=gig.subBest,roundHit=gig.roundHit,roundOffered=gig.roundOffered;
   gig=null;save();
   showModal(title,`<div class="character">${npcAvatar(host,"",success?"up":"down")}
-    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${v.id===SUBVERSION_ID?(success?"A última fileira saiu no mesmo passo da primeira. O cachê é seu, DJ.":"O compasso se perdeu no meio da sala. Da próxima, prepara o disco seguinte antes da virada."):v.id===PORAO_ID?(success?"Começou no sapatinho e acabou com o chão inteiro marcando. Toma o cachê.":"Abriram a roda cedo. Da próxima vez, segura o peso até o pessoal se juntar."):v.id==="house1"?(success?"A vizinhança pediu mais uma quando você desligou. Toma o cachê. A cabine fica aberta pra você.":"A laje foi esvaziando perto do fim. Volta outro dia com o disco que fez a roda mexer."):(success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado.")}”</p></div></div>
+    <div style="flex:1"><p class="speech"><b>${host.name}:</b> “${v.id===ROUND_ID?(success?"Você não tocou de costas pra roda. A pista sentiu isso.":"Na próxima, deixa a roda guiar o disco que você prepara."):v.id===SUBVERSION_ID?(success?"A última fileira saiu no mesmo passo da primeira. O cachê é seu, DJ.":"O compasso se perdeu no meio da sala. Da próxima, prepara o disco seguinte antes da virada."):v.id===PORAO_ID?(success?"Começou no sapatinho e acabou com o chão inteiro marcando. Toma o cachê.":"Abriram a roda cedo. Da próxima vez, segura o peso até o pessoal se juntar."):v.id==="house1"?(success?"A vizinhança pediu mais uma quando você desligou. Toma o cachê. A cabine fica aberta pra você.":"A laje foi esvaziando perto do fim. Volta outro dia com o disco que fez a roda mexer."):(success?"Você leu a pista como quem lê carta de amor. Volta quando quiser!":"Hoje a pista venceu, DJ. Mas o caderninho guardou o segredo dela — volta preparado.")}”</p></div></div>
     <p><b>${v.name}</b> — party meter final <b>${party}/100</b> (meta ${v.difficulty}).</p>
     <p>Faixas: <b>${scores}</b> (média ${avg.toFixed(0)}/100)</p>
     ${mixes?`<p>Viradas: <b>${mixes}</b></p>`:""}
+    ${v.id===ROUND_ID?`<p>Pedidos da roda atendidos: <b>${roundHit}/${roundOffered}</b></p>`:""}
     ${v.id===SUBVERSION_ID?`<p>Melhor costura: <b>${subBest}/3</b></p>`:""}
     <p>💵 Cachê: <b>${money(pay)}</b> &nbsp; ⭐ Respeito: <b>${respectDelta>=0?"+":""}${respectDelta}</b></p>${extra}
     <div class="row">${S.energy>=6?`<button class="btn pink" onclick="closeModal()">🌙 Continuar a noite — energia ${S.energy}/15, dá outro set</button>`:`<span class="badge lock">🥱 Energia ${S.energy}/15 — sem fôlego para outro set</span>`}

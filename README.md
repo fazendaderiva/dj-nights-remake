@@ -3,9 +3,9 @@
 Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 ## Estrutura inspirada no original
-- **Imersão em tela cheia**: cada lugar é uma tela única e focada, sem página rolando por trás — no mapa só o mapa (com painel do lugar sobreposto), no loft só o loft, na festa só a festa. HUD mínima em pílulas no topo e navegação em dock inferior; durante o set, nem a dock aparece. Loja, maleta e lista de festas rolam apenas dentro da própria tela.
+- **Imersão em tela cheia**: cada lugar é uma tela única e focada, sem página rolando por trás — no mapa só o mapa (com a ficha do lugar ao lado ou abaixo da cidade), no loft só o loft, na festa só a festa. HUD mínima em pílulas no topo e navegação em dock inferior; a dock não aparece no mapa nem durante o set. Loja, maleta e lista de festas rolam apenas dentro da própria tela.
 - **Festa numa tela só**: plateia animada, host, groove/party meter, os dois toca-discos com mixer e a maleta cabem juntos na viewport, sem rolagem — a cena da pista absorve o espaço que sobra e os decks encolhem em janelas baixas.
-- **Mapa da cidade** clicável: loft, 4 lojas, 10 festas em casa, 10 clubes e o Mystery Club escondido.
+- **Mapa da cidade** clicável: loft, 4 lojas, 10 festas em casa, 10 clubes e o Mystery Club escondido. O trajeto pontilhado usa as ruas e as duas pontes; entre no loft para acessar a maleta e descansar.
 - **Dia/noite**: de manhã as lojas abrem; à noite, festas e clubes. Dormir avança o dia e restaura a energia.
 - **Vendedores** com nome, rosto e falas próprias em cada loja (House, Trance, Drum 'n' Bass e Hardcore): comentam previews e compras, dão dicas e vendem boost de pista.
 - **Hosts** em cada festa/clube: recebem o DJ na porta com o boato do gosto da pista, reagem durante o set, dão o veredito no fim e podem entregar convites de clube.

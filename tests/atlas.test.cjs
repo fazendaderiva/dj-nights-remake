@@ -1,22 +1,45 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const src=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
 const a=src.indexOf('const ATLAS_FILTERS='),b=src.indexOf('function atlasChange(',a);
-const {atlasStops:stops,atlasRoute:route,atlasStatus:status}=vm.runInNewContext(src.slice(a,b)+'\n({atlasStops,atlasRoute,atlasStatus})');
+const {atlasStops:stops,atlasRoute:route,atlasStatus:status,ATLAS_STREETS:streets,ATLAS_DOORS:doors,ATLAS_BRIDGES:bridges}=vm.runInNewContext(src.slice(a,b)+'\n({atlasStops,atlasRoute,atlasStatus,ATLAS_STREETS,ATLAS_DOORS,ATLAS_BRIDGES})');
+const place=(id,type)=>({id,type,x:doors[id][0],y:doors[id][1]});
 const places=[
- {id:'loft',type:'loft',x:12,y:36},{id:'shop-house',type:'shop',x:27,y:27},
- {id:'house1',type:'house',x:22,y:56},{id:'house7',type:'house',x:40,y:82},
- {id:'house2',type:'house',x:15,y:72},{id:'club1',type:'club',x:70,y:53},{id:'mystery',type:'mystery',x:63,y:92}
+ place('loft','loft'),place('shop-house','shop'),place('house1','house'),place('house7','house'),
+ place('house2','house'),place('club1','club'),place('mystery','mystery')
 ];
-test('Roteiro mantém os destaques e Mystery Club só aparece depois do desbloqueio',()=>{
+const points=path=>Array.from(path.matchAll(/[ML](\d+) (\d+)/g),m=>[Number(m[1]),Number(m[2])]);
+test('Roteiro mantém os destaques, loft aparece em todos os filtros e Mystery exige desbloqueio',()=>{
  assert.equal(stops(places,'route',false).map(p=>p.id).join(','),'loft,shop-house,house1,house7');
- assert.equal(stops(places,'house',false).length,3);
+ assert.equal(stops(places,'house',false).length,4);
+ for(const key of ['shop','house','club','all'])assert.equal(stops(places,key,false)[0].id,'loft');
  assert.equal(stops(places,'all',false).length,6);
  assert.equal(stops(places,'club',true).at(-1).id,'mystery');
 });
-test('linha cruza o canal pela ponte e não desenha um trajeto para o próprio local',()=>{
- assert.equal(route(places[0],places[0]),'');
- assert.match(route(places[0],places[5]),/V230H700V318/);
- assert.doesNotMatch(route(places[0],places[2]),/V230|V405/);
+test('todas as portas estão conectadas e cada trecho segue o eixo de uma rua desenhada',()=>{
+ const stops=Object.keys(doors).map(id=>place(id,''));
+ for(const from of stops)for(const to of stops){
+  const path=route(from,to);
+  if(from===to){assert.equal(path,'');continue}
+  const line=points(path),label=`${from.id} → ${to.id}: ${path}`;
+  assert.deepEqual(line[0],[from.x,from.y],label);
+  assert.deepEqual(line.at(-1),[to.x,to.y],label);
+  for(let i=1;i<line.length;i++){
+   const [[x,y],[u,v]]=line.slice(i-1,i+1);
+   assert.ok(streets.some(([a,b,c,d])=>(x===u&&x===a&&a===c&&Math.min(y,v)>=b&&Math.max(y,v)<=d)
+    ||(y===v&&y===b&&b===d&&Math.min(x,u)>=a&&Math.max(x,u)<=c)),label);
+  }
+ }
+});
+test('travessias usam o vão da ponte certa; a Laje não exige cruzar o canal',()=>{
+ const crossings=(from,to)=>points(route(place(from,''),place(to,''))).flatMap(([x,y],i,line)=>{
+  if(!i)return [];
+  const [u,v]=line[i-1];
+  return Math.min(x,u)<610&&Math.max(x,u)>610&&y===v?[y]:[];
+ });
+ assert.deepEqual(crossings('loft','shop-dnb'),[bridges[0][1]]);
+ assert.deepEqual(crossings('house7','club9'),[bridges[1][1]]);
+ assert.deepEqual(crossings('loft','house1'),[]);
+ assert.equal(route(places[0],{id:'fora',x:17,y:17}),'');
 });
 test('a legenda distingue vitrine, manhã, maleta, energia e trava do clube',()=>{
  assert.equal(status(places[1],'night','',4,15).label,'Só vitrine');

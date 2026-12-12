@@ -18,6 +18,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 **Round House** abre na terça à noite. A roda pede mudanças de gênero ou energia para o próximo disco, sempre com uma opção que já está na maleta. Atender ao pedido rende bônus, mesmo usando a troca automática.
 
+**Beta Version** abre na quarta à noite. O painel da Luna acende quando dois gêneros se encontram numa virada e a pista ouve os dois discos. O mesmo par só vale uma vez, mesmo ao contrário. Três pares fecham o circuito, uma meta extra que não substitui o party meter.
+
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.

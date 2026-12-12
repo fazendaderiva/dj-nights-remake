@@ -22,6 +22,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 **First Knight** abre na quinta à noite. Antes de soltar o som, você pode reservar um disco na maleta para a quinta ou sexta faixa. Se a pista ouvir a surpresa no último ato, o refletor se abre e o party meter sobe. Tocar o disco cedo não encerra o set, mas gasta a surpresa.
 
+**Good Night** abre na sexta à noite. O primeiro disco que conquista a pista vira o favorito. Faça a pista ouvir outros dois discos diferentes, depois traga a favorita de volta para ganhar o bis. Cinco clubes diferentes vencidos valem o convite do Mystery Club no sábado, sem exigir mais respeito.
+
 ## O que é novo / sem paywall
 - Tudo liberado pela progressão do jogo — nada atrás de pagamento.
 - Arte, personagens, textos e loops recriados do zero: nenhum arquivo do jogo original é usado. Loops e sons da multidão são sintetizados em WebAudio, com crossfade real entre os dois decks.

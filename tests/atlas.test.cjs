@@ -58,3 +58,8 @@ test('clubes de saves sem pesos têm preferências estáveis, sem alterar as das
  assert.notEqual(JSON.stringify(a),JSON.stringify(prefs({id:'club3',type:'club'},91)));
  const original={house:42};assert.equal(prefs({id:'house1',type:'house',prefs:original},91),original);
 });
+test('Roteiro inclui o destino sugerido sem revelar o clube secreto antes do convite',()=>{
+ assert.ok(stops(places,'route',false,'club1').some(p=>p.id==='club1'));
+ assert.ok(!stops(places,'route',false,'mystery').some(p=>p.id==='mystery'));
+ assert.ok(stops(places,'route',true,'mystery').some(p=>p.id==='mystery'));
+});

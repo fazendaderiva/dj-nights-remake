@@ -971,6 +971,34 @@
     .atlas-district{display:none}
   }
   @media(max-height:460px) and (min-width:721px){.atlas-screen{overflow:auto}.atlas-layout{min-height:275px}}
+  /* Caderninho de carreira: papel quadriculado e carimbos da noite */
+  .career-book{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 24px);color:#392838;
+    border:3px solid #a87465;border-radius:12px;padding:0;box-shadow:7px 8px 0 #0c0716,0 20px 65px #000c;
+    background:repeating-linear-gradient(0deg,#f0dbc0 0 23px,#c6a88e 23px 24px);overscroll-behavior:contain}
+  .career-book::backdrop{background:#100a1dda}
+  .career-header{position:sticky;top:0;z-index:1;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#39283f;color:#fff2d5;border-bottom:3px solid #977275}
+  .career-header h2{font-size:clamp(20px,4.7vw,30px);margin:3px 0 0}
+  .career-header .groove-kicker{color:#eecb99}
+  .career-content{padding:14px clamp(10px,3vw,20px) 16px}
+  .career-next{background:#fff0d8;border:1px solid #a87465;border-left:4px solid #97506c;border-radius:6px;padding:10px 12px}
+  .career-next h3,.career-content h3{font-size:17px}
+  .career-content p{font-size:13px;margin:5px 0}
+  .career-next button{margin-top:6px}
+  .career-progress{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+  .career-progress h3{margin:0}
+  .career-stamps{display:flex;gap:4px}
+  .career-stamps i{display:grid;place-items:center;width:18px;height:18px;border:1px dashed #826577;border-radius:50%;color:#fff6da;font:700 12px Verdana}
+  .career-stamps i.is-earned{background:#326052;border:1px solid #214c44}
+  .career-week{list-style:none;padding:0;margin:12px 0 6px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .career-week li{background:#fff0db;border:1px solid #ac8588;border-radius:5px;padding:7px 9px;font-size:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .career-week li[aria-current="date"]{border:2px solid #97506c;padding:6px 8px}
+  .career-week small{font-weight:bold;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#743e52}
+  .career-week span{font-size:11px;color:#604957}
+  .career-next .btn{max-width:100%;white-space:normal}
+  @media(max-width:480px){.career-content p{font-size:12px}.career-week{gap:4px}}
+  .atlas-guide strong{color:#ffe0a9}
+  .atlas-pin.is-suggested:not([aria-pressed="true"]) .atlas-marker{outline:2px solid #ffe0a9;outline-offset:2px}
+  @media(max-width:720px){.atlas-pin.is-suggested .atlas-pin-label{display:block;font-size:8px}}
 </style>
 </head>
 <body>
@@ -984,6 +1012,7 @@
   <div class="footer">Homenagem jogável inspirada no clássico Flash de 2000. Arte, textos e loops foram recriados do zero para esta versão — nenhum arquivo do jogo original é usado.<br>Progresso salvo automaticamente neste navegador.</div>
 </div>
 <div id="modal"></div>
+<dialog id="career-book" class="career-book" aria-labelledby="career-title"></dialog>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -1203,6 +1232,36 @@ function weekday(){return WEEK[(S.day-1)%7]}
 function money(n){return "$"+Math.round(n)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function distinctClubWins(){return S.venues.filter(v=>v.type==="club"&&v.successes>0).length}
+const CLUBS_FOR_INVITE=5;
+function careerPlan(state){
+  const clubs=state.venues.filter(v=>v.type==="club"),wins=clubs.filter(v=>v.successes>0).length;
+  const mystery=state.venues.find(v=>v.type==="mystery"),invited=wins>=CLUBS_FOR_INVITE,day=(state.day-1)%WEEK.length;
+  const eligible=v=>state.respect>=v.respectReq||state.invites.includes(v.id);
+  const newClubs=clubs.filter(v=>!v.successes);
+  const today=newClubs.find(v=>v.weekday===day&&eligible(v));
+  const lockedToday=newClubs.find(v=>v.weekday===day&&!eligible(v));
+  const until=v=>(v.weekday-day+WEEK.length)%WEEK.length;
+  const next=newClubs.filter(v=>until(v)>0&&eligible(v)).sort((a,b)=>until(a)-until(b))[0];
+  const atNight=v=>state.phase==="day"?v.name+" abre hoje à noite.":v.name+" está com as portas abertas.";
+  const date=v=>until(v)===1?"amanhã ("+WEEK[v.weekday].toLowerCase()+")":WEEK[v.weekday].toLowerCase()+" (dia "+(state.day+until(v))+")";
+  const pick=(kind,target,line)=>({kind,target,line,wins,invited,day});
+  if(state.won)return pick("title",null,"DJ GOD conquistado. Volte às suas pistas favoritas ou estreie nos clubes que ainda faltam.");
+  if(state.pack.length<3){
+    if(state.owned.length>=3)return pick("pack","loft","Ponha pelo menos 3 discos na maleta antes de sair pra tocar.");
+    return state.phase==="day"?pick("shop","shop-house","Garimpe discos nas lojas e leve pelo menos 3 na maleta.")
+      :pick("rest","loft","As lojas fecharam. Durma no loft e garimpe discos amanhã.");
+  }
+  if(state.energy<6)return pick("rest","loft","Um set custa 6 de energia. Durma no loft para recuperar o fôlego.");
+  if(invited&&mystery)return pick("final",mystery.id,until(mystery)?mystery.name+" abre "+date(mystery)+" à noite.":atNight(mystery));
+  if(today)return pick("club",today.id,atNight(today)+" Vale uma vitória nova.");
+  const house=state.venues.find(v=>v.id==="house1");
+  if(lockedToday&&house)return pick("respect",house.id,lockedToday.name+" pede "+lockedToday.respectReq+" de respeito. Toque na Laje para ganhar respeito ou um convite.");
+  if(next)return pick("calendar",next.id,"Próximo clube ao seu alcance: "+next.name+", "+date(next)+" à noite. As festas em casa abrem toda noite.");
+  return pick("house",house?.id||null,"Toque numa festa em casa para ganhar respeito e abrir mais portas.");
+}
+function venuePayout(base,success,average,party){
+  return Math.round(base*(success ? .7+average/110+party/500 : .18));
+}
 function priceOf(t){const featured=TRACKS[(S.day*5)%TRACKS.length];return t.id===featured.id?Math.round(t.price*.8):t.price}
 
 /* ===== Loops sintetizados (WebAudio) ===== */
@@ -1380,13 +1439,13 @@ function renderStart(){
   $("#app").innerHTML=`<section class="stage">${cityScene("start")}
    <div class="stage-inner"><div class="hero-copy"><h2>Respeito, grana e<br>som que levanta a pista.</h2>
    <p>De dia, garimpe discos de <b>House</b>, <b>Trance</b>, <b>Drum 'n' Bass</b> e <b>Hardcore</b>. Monte sua maleta. À noite, leia a pista: cada festa tem um gosto escondido — e a multidão é a única juíza.</p>
-   <p>Suba das festinhas de casa para os clubes. Vença em <b>5 clubes diferentes</b> e receba o convite para o lendário <b>Mystery Club</b>.</p>
+   <p>Suba das festinhas de casa para os clubes. Vença em <b>5 clubes diferentes</b> e receba um convite secreto.</p>
    <div class="row"><input id="djname" type="text" maxlength="24" placeholder="Seu nome de DJ" value="DJ Convidado">
    <button class="btn" onclick="startGame()">▶ Começar a carreira</button></div>
    <p class="small muted">Você começa como no original: $100, respeito 0 e energia 15. Mas aqui ninguém pede cartão pra liberar o resto do jogo. 😄</p>
    </div></div></section>`;
 }
-function startGame(){mapOriginId="loft";mapFilter="route";selectedMapId=null;S=newState($("#djname").value.trim());save();render();showModal("Dia 1 — o loft",`<p>Bem-vindo, <b>${esc(S.djName)}</b>. A cidade ainda não sabe seu nome.</p><p>1. Abra o <b>Mapa</b>, visite as lojas e monte sua primeira maleta: com $100 dá para levar <b>4 discos básicos de estilos diferentes por $88</b> — ou 3 básicos mais fortes por até $90.<br>2. Confira os discos na <b>Maleta</b>.<br>3. Quando cair a noite, escolha uma festa no mapa, converse com o host e descubra o gosto da pista faixa a faixa — sempre com o próximo disco esperando no outro toca-discos.</p><p class="muted">Dica de veterano: não gaste tudo num estilo só. A pista muda — sua maleta precisa mudar junto.</p>`)}
+function startGame(){mapOriginId="loft";mapFilter="route";selectedMapId=null;S=newState($("#djname").value.trim());save();render();showModal("Dia 1 — o loft",`<p>Bem-vindo, <b>${esc(S.djName)}</b>. A cidade ainda não sabe seu nome.</p><p>1. Abra o <b>Mapa</b>, visite as lojas e monte sua primeira maleta: com $100 dá para levar <b>4 discos básicos de estilos diferentes por $88</b> — ou 3 básicos mais fortes por até $90.<br>2. Confira os discos na <b>Maleta</b>.<br>3. Quando cair a noite, escolha uma festa no mapa, converse com o host e descubra o gosto da pista faixa a faixa — sempre com o próximo disco esperando no outro toca-discos.</p><p class="muted">Dica de veterano: no loft, o <b>Caderninho da carreira</b> mostra quando os clubes abrem e conta suas vitórias.</p><button class="btn" onclick="closeModal()">Explorar o mapa</button>`)}
 function confirmReset(){showModal("Começar do zero?",`<p>Isso apaga a carreira atual salva neste navegador.</p><div class="row"><button class="btn pink" onclick="resetGame()">Apagar e recomeçar</button><button class="btn alt" onclick="closeModal()">Cancelar</button></div>`)}
 function resetGame(){stopGigTimer();AudioBox.stop();previewId=null;gig=null;S=null;localStorage.removeItem("dj-nights-remake-save");closeModal();render()}
 function mapLocations(){
@@ -1394,14 +1453,14 @@ function mapLocations(){
   return [
     place("loft","loft","Seu loft"),
     ...Object.keys(GENRES).map(g=>place("shop-"+g,"shop",SELLERS[g].shop,{genre:g})),
-    ...S.venues.map(v=>place(v.id,v.type,v.type==="mystery"&&distinctClubWins()<5?"???":v.name,{venue:v}))
+    ...S.venues.map(v=>place(v.id,v.type,v.type==="mystery"&&distinctClubWins()<CLUBS_FOR_INVITE?"???":v.name,{venue:v}))
   ].flatMap(loc=>{
     const door=ATLAS_DOORS[loc.id];
     return door?[{...loc,x:door[0],y:door[1]}]:[];
   });
 }
 function selectMap(id){
-  if(S?.view!=="map"||!atlasStops(mapLocations(),mapFilter,distinctClubWins()>=5).some(loc=>loc.id===id))return;
+  if(S?.view!=="map"||!atlasStops(mapLocations(),mapFilter,distinctClubWins()>=CLUBS_FOR_INVITE,careerPlan(S).target).some(loc=>loc.id===id))return;
   mapReturnFocus=document.activeElement?.matches("[data-atlas-stop]")?"stop":"pin";
   selectedMapId=id;render(false);
   requestAnimationFrame(()=>{
@@ -1431,8 +1490,8 @@ function mapPanel(loc){
   return `<article class="card map-panel"><button class="panel-close" onclick="closeMapPanel()" aria-label="Fechar ficha" title="Fechar ficha">✕</button>
     <div class="character">${npcAvatar(host)}
     <div><div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"🎉 Festa em casa":v.type==="club"?"🪩 Clube • "+WEEK[v.weekday]:"👑 O clube final • Sábado"}</div>
-    <h3>${v.type==="mystery"&&distinctClubWins()<5?"???":v.name}</h3><p class="muted small">${host.name}, ${host.role}.</p></div></div>
-    <p class="speech" style="margin-top:14px"><b>${host.name}:</b> “${v.type==="mystery"&&distinctClubWins()<5?"Você ainda não deveria saber que este lugar existe…":venueHint(v)}”</p>
+    <h3>${v.type==="mystery"&&distinctClubWins()<CLUBS_FOR_INVITE?"???":v.name}</h3><p class="muted small">${host.name}, ${host.role}.</p></div></div>
+    <p class="speech" style="margin-top:14px"><b>${host.name}:</b> “${v.type==="mystery"&&distinctClubWins()<CLUBS_FOR_INVITE?"Você ainda não deveria saber que este lugar existe…":venueHint(v)}”</p>
     ${loc.id===MYSTERY_ID?`<p class="atlas-selection-note">Sábado à noite. Três atos, três selos e a meta do party meter.</p>`:""}
     ${loc.id===GOOD_ID?`<p class="atlas-selection-note">Sexta à noite. Descubra a favorita e toque outros dois discos antes de trazê-la de volta.</p>`:""}
     ${loc.id===KNIGHT_ID?`<p class="atlas-selection-note">Quinta à noite. Guarde um disco para a 5ª ou 6ª faixa e revele a surpresa no último ato.</p>`:""}
@@ -1440,7 +1499,7 @@ function mapPanel(loc){
     ${loc.id===ROUND_ID?`<p class="atlas-selection-note">Terça à noite. A roda pede o próximo disco enquanto você toca.</p>`:""}
     ${loc.id===SUBVERSION_ID?`<p class="atlas-selection-note">Segunda à noite. Emende viradas na batida para manter a pista no compasso.</p>`:""}
     ${ATLAS_FEATURES[loc.id]?`<p class="atlas-selection-note">${ATLAS_FEATURES[loc.id]}</p>`:""}
-    <p><span class="badge">💵 Cachê até ${money(v.pay*1.5)}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
+    <p><span class="badge">💵 Cachê até ${money(venuePayout(v.pay,true,100,100))}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
     ${v.successes?`<span class="badge good">✓ Vencida ${v.successes}x</span>`:""}${venueHasInvite(v)?`<span class="badge good">✉️ Convite</span>`:""}</p>
     ${access.off?`<p><span class="badge lock">${access.label}</span></p>`:""}
     <div class="row"><button class="btn pink" ${access.off?"disabled":""} onclick="startGig('${v.id}')">▶ Ir tocar</button></div></article>`;
@@ -1469,9 +1528,9 @@ const ATLAS_DOORS={
   mystery:[743,545]
 };
 let mapFilter="route",mapOriginId="loft",mapReturnFocus="pin";
-function atlasStops(locs,filter,discovered){
+function atlasStops(locs,filter,discovered,suggestedId=null){
   const visible=locs.filter(loc=>loc.type!=="mystery"||discovered);
-  if(filter==="route")return visible.filter(loc=>loc.type==="loft"||loc.type==="shop"||Object.hasOwn(ATLAS_FEATURES,loc.id));
+  if(filter==="route")return visible.filter(loc=>loc.type==="loft"||loc.type==="shop"||Object.hasOwn(ATLAS_FEATURES,loc.id)||loc.id===suggestedId);
   if(filter==="all")return visible;
   return visible.filter(loc=>loc.type==="loft"||loc.type===filter||filter==="club"&&loc.type==="mystery");
 }
@@ -1531,7 +1590,7 @@ function atlasWait(){
 function atlasChange(filter){
   if(S?.view!=="map"||!Object.hasOwn(ATLAS_FILTERS,filter))return;
   mapFilter=filter;
-  if(!atlasStops(mapLocations(),mapFilter,distinctClubWins()>=5).some(loc=>loc.id===selectedMapId))selectedMapId=null;
+  if(!atlasStops(mapLocations(),mapFilter,distinctClubWins()>=CLUBS_FOR_INVITE,careerPlan(S).target).some(loc=>loc.id===selectedMapId))selectedMapId=null;
   render(false);
   requestAnimationFrame(()=>document.querySelector(`button[data-atlas-filter="${filter}"]`)?.focus({preventScroll:true}));
 }
@@ -1592,7 +1651,7 @@ function atlasArt(night,route,origin){
     <path d="M795 344v-15a27 17 0 0 1 54 0v15z" fill="${night?"#775b67":"#9d7b82"}"/>
     <ellipse cx="822" cy="329" rx="19" ry="10" fill="none" stroke="${night?"#f0b99c":"#684d60"}" stroke-width="2"/>
     <path d="M856 315h35v22h-35z" fill="${night?"#765579":"#9b7d9a"}"/><path d="M863 327h19" stroke="${night?"#e7a9bb":"#664b65"}" stroke-width="3"/>
-    ${distinctClubWins()>=5?`<path d="M751 580v-23l12-10h30l11 10v23z" fill="${night?"#69657f":"#9290a0"}"/>
+    ${distinctClubWins()>=CLUBS_FOR_INVITE?`<path d="M751 580v-23l12-10h30l11 10v23z" fill="${night?"#69657f":"#9290a0"}"/>
       <path d="m777 555 9 9-9 9-9-9z" fill="${night?"#e8bd93":"#68566c"}"/>`:""}
     <path d="M793 432v-12q0-8 9-8h37q9 0 9 8v12z" fill="${night?"#657f83":"#91a1a1"}"/><path d="M800 424h40" stroke="${night?"#f0bda1":"#624d60"}" stroke-width="2"/>
     <path d="M752 386v-23l9-12h41l9 12v23z" fill="${night?"#765665":"#a38283"}"/><path d="M758 373h47m-38 2v8m28-8v8" stroke="${night?"#deb595":"#6d5360"}" stroke-width="2"/>
@@ -1610,7 +1669,7 @@ function atlasArt(night,route,origin){
   </svg>`;
 }
 function renderMap(){
-  const locs=mapLocations(),night=S.phase==="night",stops=atlasStops(locs,mapFilter,distinctClubWins()>=5);
+  const plan=careerPlan(S),locs=mapLocations(),night=S.phase==="night",stops=atlasStops(locs,mapFilter,plan.invited,plan.target);
   const selected=stops.find(loc=>loc.id===selectedMapId)||null,origin=locs.find(loc=>loc.id===mapOriginId);
   const route=atlasRoute(origin,selected);
   const stopInfo=loc=>atlasStatus(loc,S.phase,loc.venue?venueLocked(loc.venue,true):"",S.pack.length,S.energy);
@@ -1619,11 +1678,11 @@ function renderMap(){
     <div class="atlas-time"><span>${night?"Noite":"Dia"}</span>${night?"":`<button class="btn alt" onclick="atlasWait()">Esperar a noite</button>`}</div>
    </header>
    <nav class="atlas-filters" aria-label="Filtrar o mapa">${Object.entries(ATLAS_FILTERS).map(([key,label])=>`<button class="btn alt" data-atlas-filter="${key}" aria-pressed="${mapFilter===key}" onclick="atlasChange('${key}')">${label}</button>`).join("")}</nav>
-   <p class="atlas-guide">${night?"Na Laje, leia a pista. No Porão, suba a energia aos poucos.":"Monte a maleta nas lojas. À noite, experimente a Laje ou o Porão."}</p>
+   <p class="atlas-guide"><strong>${plan.kind==="title"?"DJ GOD":mapFilter==="route"?"Roteiro sugerido":"Na cidade"}:</strong> ${plan.line}</p>
    <div class="atlas-layout ${selected?"has-selection":""}"><div class="atlas-city">
    <div class="atlas-board ${stops.length>10?"atlas-dense":""}">
      ${atlasArt(night,route,origin)}
-     ${stops.map(loc=>{const status=stopInfo(loc);return `<button class="atlas-pin type-${loc.type} ${status.off?"is-off":""} ${ATLAS_FEATURES[loc.id]?"is-feature":""}" data-atlas-pin="${loc.id}" style="--px:${loc.x/10}%;--py:${loc.y/6}%"
+     ${stops.map(loc=>{const status=stopInfo(loc);return `<button class="atlas-pin type-${loc.type} ${status.off?"is-off":""} ${ATLAS_FEATURES[loc.id]?"is-feature":""} ${loc.id===plan.target&&mapFilter==="route"?"is-suggested":""}" data-atlas-pin="${loc.id}" style="--px:${loc.x/10}%;--py:${loc.y/6}%"
          aria-label="${loc.name}: ${status.label}" aria-pressed="${selected?.id===loc.id}" onclick="selectMap('${loc.id}')"><span class="atlas-marker">${atlasPinGlyph(loc.type)}</span><span class="atlas-pin-label">${loc.name}</span></button>`}).join("")}
    </div>
    <div class="atlas-stop-strip" aria-label="Locais deste roteiro">${stops.map(loc=>`<button class="atlas-stop" data-atlas-stop="${loc.id}" aria-pressed="${selected?.id===loc.id}" onclick="selectMap('${loc.id}')">${loc.name}</button>`).join("")}</div></div>
@@ -1632,6 +1691,35 @@ function renderMap(){
   </section>`;
 }
 
+function openCareerBook(){
+  if(gig||S?.view!=="home")return;
+  const plan=careerPlan(S),book=$("#career-book"),target=mapLocations().find(l=>l.id===plan.target);
+  const clubs=S.venues.filter(v=>v.type==="club"||v.type==="mystery"&&plan.invited);
+  const note=v=>v.type==="mystery"?(S.won?"Título conquistado":"Convite garantido")
+    :[v.successes?v.successes+" "+(v.successes===1?"vitória":"vitórias"):"",
+      S.invites.includes(v.id)?"Convite (sem mínimo de respeito)":S.respect<v.respectReq?"Pede "+v.respectReq+" de respeito":"Entrada liberada"].filter(Boolean).join(" · ");
+  book.innerHTML=`<header class="career-header"><div><div class="groove-kicker">Loft · ${weekday()}, dia ${S.day}</div>
+    <h2 id="career-title">Caderninho da carreira</h2></div>
+    <form method="dialog"><button class="btn alt" autofocus>Fechar</button></form></header>
+   <div class="career-content">
+    <section class="career-next"><h3>${S.won?"DJ GOD":"Próxima parada sugerida"}</h3><p>${plan.line}</p>
+    ${plan.kind==="pack"?`<button class="btn alt" onclick="this.closest('dialog').close();go('pack')">Abrir a maleta</button>`
+      :plan.kind==="rest"?`<button class="btn alt" onclick="this.closest('dialog').close();sleep()">Dormir no sofá</button>`
+      :target?`<button class="btn alt" onclick="careerMap('${target.id}')">Ver ${target.name} no mapa</button>`:""}</section>
+    <div class="career-progress"><h3>Clubes vencidos: ${plan.wins}/${clubs.filter(v=>v.type==="club").length}</h3>
+     <div class="career-stamps" aria-label="${Math.min(plan.wins,CLUBS_FOR_INVITE)} de ${CLUBS_FOR_INVITE} carimbos do convite">${Array.from({length:CLUBS_FOR_INVITE},(_,i)=>`<i aria-hidden="true" ${i<plan.wins?'class="is-earned"':""}>${i<plan.wins?"✓":""}</i>`).join("")}</div></div>
+    <p>${plan.invited?"Convite do Mystery Club garantido.":"Vença cinco clubes diferentes em qualquer ordem para receber um convite secreto. Repetir um clube não dá outro carimbo."}</p>
+    <ol class="career-week" aria-label="Agenda dos clubes por dia">${WEEK.flatMap((day,i)=>clubs.filter(v=>v.weekday===i).map(v=>`<li ${i===plan.day?'aria-current="date"':""}>
+      <small>${day}${i===plan.day?" · Hoje":""}</small><b>${v.name}</b><span>${note(v)}</span></li>`)).join("")}</ol>
+    <p>Todos os clubes abrem à noite. Festas em casa não contam para o convite, mas rendem respeito e podem render convites de outros clubes.</p>
+   </div>`;
+  book.showModal();
+}
+function careerMap(id){
+  const book=$("#career-book");
+  if(!book.open||S?.view!=="home"||careerPlan(S).target!==id)return;
+  book.close();go("map");mapFilter="route";selectMap(id);
+}
 function renderHome(){
   const featured=TRACKS[(S.day*5)%TRACKS.length];
   $("#app").innerHTML=`<section class="screen loft-screen"><section class="stage">${cityScene("home")}
@@ -1641,12 +1729,13 @@ function renderHome(){
    ${S.phase==="day"?`<button class="hotspot" style="left:16px;bottom:76px" onclick="setPhase('night')">🌇 Janela — esperar a noite</button>`:`<button class="hotspot" style="left:16px;bottom:76px" onclick="go('venues')">🎉 Porta da noite — festas</button>`}
    <div class="stage-inner"><div class="hero-copy"><div class="genre house">${weekday()} • Dia ${S.day} • ${S.phase==="day"?"☀️ Manhã no loft":"🌙 Noite no loft"}</div>
    <h2>${esc(S.djName)}</h2>
-   <p>${S.won?"Você já é uma lenda da cidade — mas a noite continua chamando.":distinctClubWins()>=5?"O convite chegou: o <b>Mystery Club</b> abre no sábado. Prepare o set da sua vida.":`Faltam <b>${5-distinctClubWins()}</b> clube(s) vencido(s) para o convite do Mystery Club.`}</p>
+   <p>${S.won?"DJ GOD. A cidade continua aberta pra você tocar.":distinctClubWins()>=CLUBS_FOR_INVITE?"O convite chegou: o <b>Mystery Club</b> abre no sábado.":`Carimbos do convite: <b>${distinctClubWins()}/${CLUBS_FOR_INVITE}</b>. Cada clube só conta uma vez.`}</p>
    <p class="muted">Coleção: ${S.owned.length} disco(s) • Maleta: ${S.pack.length}/10 • Boosts: ${S.boosts} • Sets: ${S.gigs}</p>
    <div class="row"><button class="btn cyan" ${S.pack.length<2?"disabled":""} onclick="startPractice()">🎛️ Ensaiar no loft</button>
    <span class="small muted">${S.pack.length<2?"Coloque dois discos na maleta para ensaiar.":"Teste viradas sem gastar energia."}</span></div>
    <p class="small">💿 Oferta do dia: “${featured.name}” por ${money(priceOf(featured))} na ${SELLERS[featured.genre].shop}.</p>
    <div class="row"><button class="btn" onclick="go('map')">🗺️ Mapa</button><button class="btn cyan" onclick="go('pack')">🎒 Maleta</button>
+   <button class="btn alt" onclick="openCareerBook()">Caderninho da carreira</button>
    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Cair na noite</button>`:`<button class="btn pink" onclick="go('venues')">🎉 Escolher a festa</button>`}</div>
    </div></div></section></section>`;
 }
@@ -1988,30 +2077,32 @@ function venueHint(v){
   return `Boato da porta: a galera curte ${GENRES[sorted[0]].clue}… ou talvez ${GENRES[sorted[1]].clue}.`;
 }
 function venueHasInvite(v){
-  return v.type==="mystery"?distinctClubWins()>=5:S.invites.includes(v.id);
+  return v.type==="mystery"?distinctClubWins()>=CLUBS_FOR_INVITE:S.invites.includes(v.id);
 }
 function venueLocked(v,ignorePhase=false){
   if(!ignorePhase&&S.phase!=="night")return "☀️ A festa só começa à noite";
-  if(v.type==="mystery"&&distinctClubWins()<5)return `🔒 Vença em 5 clubes diferentes (${distinctClubWins()}/5)`;
+  if(v.type==="mystery"&&distinctClubWins()<CLUBS_FOR_INVITE)return `🔒 Vença em 5 clubes diferentes (${distinctClubWins()}/5)`;
   if(v.type!=="house"&&WEEK[(S.day-1)%7]!==WEEK[v.weekday])return `📅 Só abre ${WEEK[v.weekday].toLowerCase()}`;
   if(S.respect<v.respectReq&&!venueHasInvite(v))return `🔒 Precisa de ${v.respectReq} de respeito (você tem ${S.respect})`;
   return "";
 }
 function renderVenues(){
-  const filters=[["house","🏠 Festas em casa"],["club","🪩 Clubes"],["mystery","👑 Mystery Club"]];
-  const list=S.venues.filter(v=>v.type===S.venueFilter);
+  const showMystery=distinctClubWins()>=CLUBS_FOR_INVITE;
+  const filters=[["house","🏠 Festas em casa"],["club","🪩 Clubes"],...(showMystery?[["mystery","👑 Mystery Club"]]:[])];
+  const filter=!showMystery&&S.venueFilter==="mystery"?"house":S.venueFilter;
+  const list=S.venues.filter(v=>v.type===filter);
   $("#app").innerHTML=`<section class="screen scroll-screen"><div class="row spread"><div><span class="phase-pill ${S.phase==="night"?"night":""}">${S.phase==="day"?"☀️ Ainda é dia":"🌙 A noite caiu"}</span>
    <h2 style="margin-top:10px">🎉 Festas de ${weekday().toLowerCase()}</h2>
    <p class="muted">Um set custa <b>6 de energia</b> e usa 6 faixas: um disco toca, o próximo espera no outro deck. ${S.pack.length<3?`<b style="color:var(--pink)">Sua maleta tem só ${S.pack.length} disco(s) — leve pelo menos 3.</b>`:""}</p></div>
    <div class="row"><button class="btn alt" onclick="go('map')">🗺️ Mapa</button>
    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Esperar a noite</button>`:""}</div></div>
-   <div class="tabs">${filters.map(([f,label])=>`<button class="btn ${S.venueFilter===f?"active":"alt"}" onclick="S.venueFilter='${f}';save();render(false)">${label}</button>`).join("")}</div>
+   <div class="tabs">${filters.map(([f,label])=>`<button class="btn ${filter===f?"active":"alt"}" onclick="S.venueFilter='${f}';save();render(false)">${label}</button>`).join("")}</div>
    <div class="grid">${list.map(v=>{const lock=venueLocked(v);const known=Object.entries(v.known).sort((a,b)=>b[1]-a[1]);
      return `<article class="card"><div class="venue-banner ${v.type}"><div class="neonsign">${v.name}</div><div class="bigicon">${v.type==="house"?"🏠":v.type==="club"?"🪩":"👑"}</div><div class="skyline"></div><div class="lit"></div></div>
      <div class="genre ${v.type==="mystery"?"hardcore":v.type==="club"?"trance":"house"}">${v.type==="house"?"Festa em casa":v.type==="club"?"Clube • "+WEEK[v.weekday]:"O clube final • Sábado"}</div>
      ${(()=>{const host=hostFor(v);return `<div class="character" style="margin:10px 0">${npcAvatar(host,"compact")}
        <div><b>${host.name}</b><div class="muted small">${host.role}</div><div class="small">“${venueHint(v)}”</div></div></div>`})()}
-     <div><span class="badge">💵 Cachê até ${money(v.pay*1.5)}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
+     <div><span class="badge">💵 Cachê até ${money(venuePayout(v.pay,true,100,100))}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
      ${v.successes?`<span class="badge good">✓ Vencida ${v.successes}x</span>`:""}${venueHasInvite(v)?`<span class="badge good">✉️ Você tem convite</span>`:""}</div>
      ${known.length?`<p class="small muted">📓 Seu caderninho: ${known.map(([g,s])=>`${GENRES[g].name} ${s>=65?"🔥":s>=48?"👍":"🧊"}`).join(" • ")}</p>`:`<p class="small muted">📓 Gosto da pista ainda desconhecido.</p>`}
      <div class="row" style="margin-top:10px"><button class="btn ${v.type==="house"?"":"pink"}" ${lock||S.pack.length<3||S.energy<6?"disabled":""} onclick="startGig('${v.id}')">▶ Chegar na festa</button>
@@ -3339,7 +3430,7 @@ function finishGig(){
   stopGigTimer();AudioBox.stopChannel(gig.deck,1.6);setBeat(null);
   const avg=gig.scores.reduce((a,b)=>a+b,0)/gig.scores.length;
   const success=v.id===MYSTERY_ID?mysteryWon(gig.party,avg,v.difficulty,gig.mysterySeals):gig.party>=v.difficulty&&avg>=v.difficulty-10;
-  const pay=success?Math.round(v.pay*(.7+avg/110+gig.party/500)):Math.round(v.pay*.18);
+  const pay=venuePayout(v.pay,success,avg,gig.party);
   const respectDelta=success?Math.max(2,Math.round((avg-45)/4)+(v.type==="club"?4:v.type==="mystery"?15:0)):(avg<35?-2:0);
   S.cash+=pay;S.respect=Math.max(0,S.respect+respectDelta);
   let extra="";
@@ -3347,8 +3438,8 @@ function finishGig(){
   if(success){v.successes++;
     if(v.type==="house"&&Math.random()<.55){const locked=S.venues.filter(x=>x.type==="club"&&S.respect<x.respectReq&&!S.invites.includes(x.id));
       if(locked.length){const c=locked[Math.floor(Math.random()*locked.length)];S.invites.push(c.id);extra=`<p>✉️ <b>${host.name}</b> te puxa de canto: <b>“Do jeito que você tocou, seria ótimo no ${c.name}. Toma um convite.”</b> O convite dispensa o respeito mínimo — mas o clube só abre ${WEEK[c.weekday].toLowerCase()}.</p>`}}
-    if(v.id===SUBVERSION_ID&&v.successes===1)extra+=`<p>Nina anotou sua primeira vitória no Subversion. Ela conta para os cinco clubes da rota do Mystery Club.</p>`;
-    if(v.type==="club"&&winsBefore<5&&distinctClubWins()>=5)extra+=`<p>👑 <b>O convite chegou.</b> Cinco clubes vencidos. Sábado, o Mystery Club abre as portas para você.</p>`;
+    if(v.type==="club"&&v.successes===1&&winsBefore<CLUBS_FOR_INVITE)extra+=`<p><b>${distinctClubWins()}/${CLUBS_FOR_INVITE} carimbos.</b> Sua primeira vitória no ${v.name} conta para o convite. Confira a agenda no caderninho do loft.</p>`;
+    if(v.type==="club"&&winsBefore<CLUBS_FOR_INVITE&&distinctClubWins()>=CLUBS_FOR_INVITE)extra+=`<p>👑 <b>O convite chegou.</b> Cinco clubes vencidos. Sábado, o Mystery Club abre as portas para você.</p>`;
     if(v.id===MYSTERY_ID){
       const first=!S.won;S.won=true;
       extra+=`<section class="mystery-plaque"><strong>${first?"DJ GOD":"Mais uma noite no Mystery"}</strong>

@@ -971,6 +971,16 @@
     .atlas-district{display:none}
   }
   @media(max-height:460px) and (min-width:721px){.atlas-screen{overflow:auto}.atlas-layout{min-height:275px}}
+  .save-notice{display:block;font-size:12px;color:#f8d094}
+  .save-notice:empty{display:none}
+  .career-backup .career-header h2{font-size:clamp(19px,4.7vw,28px)}
+  .backup-field{display:block;margin:14px 0 4px;font-weight:bold;font-size:13px}
+  .career-backup input[type=file]{display:block;width:100%;min-width:0;font:inherit;font-size:12px}
+  .career-backup input[type=file]::file-selector-button{font:700 12px Verdana;padding:9px 8px;margin-right:8px;border:1px solid #8e6676;border-radius:4px;background:#fff1db;color:#552d49;cursor:pointer}
+  .backup-status{color:#6c2947;font-weight:bold}
+  .backup-preview{background:#fff0d8;border:1px solid #a87465;border-left:4px solid #97506c;border-radius:6px;margin-top:12px;padding:10px}
+  .backup-preview .row{margin-top:10px}
+  .career-backup button:focus-visible,.career-backup input:focus-visible{outline:2px solid #97506c;outline-offset:3px}
   /* Caderninho de carreira: papel quadriculado e carimbos da noite */
   .loft-screen .stage-inner{padding-bottom:122px}
   .loft-screen .hero-copy{max-height:calc(100dvh - 206px)}
@@ -1015,6 +1025,7 @@
 </div>
 <div id="modal"></div>
 <dialog id="career-book" class="career-book" aria-labelledby="career-title"></dialog>
+<dialog id="backup-dialog" class="career-book career-backup" aria-labelledby="backup-title"></dialog>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -1210,26 +1221,99 @@ function venuePreferences(venue,seed){
   for(const char of venue.id)hash=Math.imul(hash^char.charCodeAt(0),16777619);
   return makePrefs(rng(hash),venue.type==="mystery"?2.7:2.2);
 }
-function newState(djName){
-  const seed=Math.floor(Math.random()*1e9),rand=rng(seed),venues=[];
+function newState(djName,seed=Math.floor(Math.random()*1e9)){
+  const rand=rng(seed),venues=[];
   HOUSE_NAMES.forEach((name,i)=>venues.push({id:"house"+(i+1),type:"house",name,prefs:makePrefs(rand,1.5),difficulty:48+Math.floor(i/3),pay:38+i*5,attempts:0,successes:0,known:{}}));
   CLUB_NAMES.forEach((name,i)=>venues.push({id:"club"+(i+1),type:"club",name,weekday:i%7,respectReq:i*9,difficulty:55+Math.floor(i/2),pay:85+i*18,attempts:0,successes:0,known:{}}));
   venues.push({id:"mystery",type:"mystery",name:"Mystery Club",weekday:5,respectReq:70,difficulty:74,pay:650,attempts:0,successes:0,known:{}});
   return {version:1,djName:djName||"DJ Convidado",seed,day:1,cash:100,respect:0,energy:15,owned:[],pack:[],venues,invites:[],won:false,gigs:0,view:"map",shopGenre:"house",venueFilter:"house",priceRebalance:true,phase:"day",boosts:0};
 }
-let S=null;
-try{S=JSON.parse(localStorage.getItem("dj-nights-remake-save")||"null")}catch(e){S=null}
-let gig=null, previewId=null, selectedMapId=null;
-function save(){if(S)localStorage.setItem("dj-nights-remake-save",JSON.stringify(S))}
-// Save antigo: devolve a diferença dos discos já comprados pelos preços antigos,
-// para ninguém ficar preso sem conseguir montar a maleta mínima de 3 discos.
-if(S&&!S.priceRebalance){
-  const refund=(S.owned||[]).reduce((total,id)=>{const t=trackById(id);if(!t)return total;
-    const variant=(parseInt(id.replace(/\D/g,""),10)-1)%3;
-    return total+Math.max(0,(18+t.tier*16+variant*7)-t.price)},0);
-  S.cash=(S.cash||0)+refund;S.priceRebalance=true;save();
+/* A carreira nunca importa HTML, regras de jogo ou identificadores fora do catálogo. */
+const SAVE_KEY="dj-nights-remake-save",BACKUP_FORMAT="dj-nights-remake-career",BACKUP_LIMIT=64*1024;
+const SAVE_VIEWS=["map","home","shop","pack","venues"];
+function normalizeCareer(data){
+  const record=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+  const integer=(v,min,max=1e12)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+  const ensure=(ok,message="O arquivo tem dados da carreira inválidos ou incompletos.")=>{if(!ok)throw new Error(message)};
+  const ids=(list,max,valid)=>Array.isArray(list)&&list.length<=max&&new Set(list).size===list.length&&list.every(valid);
+  ensure(record(data));
+  ensure(data.version===1,"Esta versão do jogo não reconhece os dados dessa carreira.");
+  ensure(typeof data.djName==="string"&&data.djName.trim().length>0&&data.djName.length<=24);
+  ensure(integer(data.seed,0,0xffffffff)&&integer(data.day,1)&&integer(data.cash,0)&&integer(data.respect,0));
+  ensure(integer(data.energy,0,15)&&integer(data.gigs,0)&&typeof data.won==="boolean");
+  ensure(data.phase===undefined||["day","night"].includes(data.phase));
+  ensure(data.boosts===undefined||integer(data.boosts,0,3));
+  ensure(data.priceRebalance===undefined||typeof data.priceRebalance==="boolean");
+  ensure(ids(data.owned,TRACKS.length,id=>Boolean(trackById(id))));
+  ensure(ids(data.pack,10,id=>data.owned.includes(id)));
+  const state=newState(data.djName,data.seed),genres=Object.keys(GENRES);
+  const clubIds=state.venues.filter(v=>v.type==="club").map(v=>v.id);
+  ensure(ids(data.invites,clubIds.length,id=>clubIds.includes(id)));
+  ensure(Array.isArray(data.venues)&&data.venues.length===state.venues.length);
+  const entries=new Map(data.venues.map(v=>[record(v)?v.id:null,v]));
+  ensure(entries.size===state.venues.length);
+  for(const venue of state.venues){
+    const entry=entries.get(venue.id);
+    ensure(record(entry)&&integer(entry.attempts,0)&&integer(entry.successes,0,entry.attempts)&&record(entry.known));
+    venue.attempts=entry.attempts;venue.successes=entry.successes;
+    for(const genre of genres){
+      if(!Object.hasOwn(entry.known,genre))continue;
+      ensure(integer(entry.known[genre],0,100));
+      venue.known[genre]=entry.known[genre];
+    }
+    if(entry.prefs!==undefined){
+      ensure(record(entry.prefs)&&genres.every(g=>integer(entry.prefs[g],0,100)));
+      ensure(genres.reduce((sum,g)=>sum+entry.prefs[g],0)===100);
+      venue.prefs=Object.fromEntries(genres.map(g=>[g,entry.prefs[g]]));
+    }
+  }
+  for(const field of ["day","cash","respect","energy","gigs","won"])state[field]=data[field];
+  for(const field of ["owned","pack","invites"])state[field]=[...data[field]];
+  state.phase=data.phase??"day";state.boosts=data.boosts??0;
+  state.view=SAVE_VIEWS.includes(data.view)?data.view:"map";
+  ensure(data.shopGenre===undefined||typeof data.shopGenre==="string");
+  if(typeof data.shopGenre==="string"&&Object.hasOwn(GENRES,data.shopGenre))state.shopGenre=data.shopGenre;
+  if(["house","club","mystery"].includes(data.venueFilter))state.venueFilter=data.venueFilter;
+  // Saves anteriores à revisão de preços recebem a diferença uma única vez.
+  if(!data.priceRebalance)for(const id of state.owned){
+    const t=trackById(id),variant=(Number(id.replace(/\D/g,""))-1)%3;
+    state.cash+=Math.max(0,18+t.tier*16+variant*7-t.price);
+  }
+  return state;
 }
-if(S){S.phase=S.phase||"day";S.boosts=S.boosts||0;const _m=S.venues&&S.venues.find(v=>v.type==="mystery");if(_m&&!S.won)_m.difficulty=74;if(!["map","home","shop","pack","venues"].includes(S.view))S.view="map"}
+function decodeCareerBackup(source){
+  let data;
+  try{data=JSON.parse(source.replace(/^\uFEFF/,""))}catch{throw new Error("Esse arquivo não é um JSON de carreira válido.")}
+  if(data?.format===BACKUP_FORMAT){
+    if(data.backupVersion!==1)throw new Error("Este backup é de uma versão mais nova ou incompatível.");
+    return normalizeCareer(data.career);
+  }
+  // Também aceita a estrutura bruta das versões anteriores.
+  if(data?.version===undefined)throw new Error("Este arquivo não é um backup do DJ Nights Remake.");
+  return normalizeCareer(data);
+}
+function encodeCareerBackup(state){
+  return JSON.stringify({format:BACKUP_FORMAT,backupVersion:1,career:state},null,2);
+}
+function writeCareer(storage,state){
+  try{storage().setItem(SAVE_KEY,JSON.stringify(state));return true}catch{return false}
+}
+let S=null,storageProblem="",saveReadFailed=false;
+function save(state=S){
+  const ok=writeCareer(()=>localStorage,state);
+  storageProblem=ok?"":"O navegador não conseguiu salvar. Exporte um backup no loft antes de fechar.";
+  if(ok)saveReadFailed=false;
+  refreshSaveNotice();
+  return ok;
+}
+try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(raw!==null){
+    try{const data=JSON.parse(raw);S=normalizeCareer(data);if(!data.priceRebalance)save()}
+    catch{storageProblem="A carreira neste navegador não pôde ser lida. Restaure um backup ou comece uma nova.";saveReadFailed=true;}
+  }
+}catch{storageProblem="O navegador bloqueou o acesso ao save local. Exporte backups para guardar seu progresso.";}
+let gig=null, previewId=null, selectedMapId=null;
 function weekday(){return WEEK[(S.day-1)%7]}
 function money(n){return "$"+Math.round(n)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -1379,6 +1463,78 @@ function preview(id){const t=trackById(id);
   render(false)}
 function stopPreview(){if(!gig)AudioBox.stop();previewId=null;if(!gig)setBeat(null)}
 
+/* ===== Backup local da carreira ===== */
+let backupPending=null,backupRead=0;
+function refreshSaveNotice(){
+  document.querySelectorAll("[data-save-notice]").forEach(el=>el.textContent=storageProblem);
+}
+function backupSummary(state){
+  const wins=state.venues.filter(v=>v.type==="club"&&v.successes>0).length;
+  return `${esc(state.djName)} · Dia ${state.day} · ${state.phase==="day"?"Dia":"Noite"} · ${state.owned.length} discos · ${wins} clubes vencidos${state.won?" · DJ GOD":""}`;
+}
+function openCareerBackup(){
+  const dialog=$("#backup-dialog");
+  if(gig||dialog.open||S&&S.view!=="home")return;
+  backupPending=null;backupRead++;
+  dialog.innerHTML=`<header class="career-header"><div><div class="groove-kicker">DJ Nights · Progresso</div>
+    <h2 id="backup-title">Backup da carreira</h2></div>
+    <form method="dialog"><button class="btn alt" autofocus>Fechar</button></form></header>
+    <div class="career-content">
+     <p>Leve seu progresso para outra versão, pasta ou computador. O arquivo fica com você: não precisa de conta nem internet.</p>
+     ${S?`<p><b>Carreira atual:</b> ${backupSummary(S)}</p><button class="btn alt" onclick="downloadCareerBackup()">Baixar backup da carreira</button>`:""}
+     <label class="backup-field" for="backup-file">Restaurar de um arquivo JSON</label>
+     <input id="backup-file" type="file" accept=".json,application/json" onchange="previewCareerBackup(this.files[0])">
+     <p id="backup-status" class="backup-status" role="status"></p>
+     <section id="backup-preview" class="backup-preview" aria-label="Prévia da carreira" hidden></section>
+    </div>`;
+  if(storageProblem)$("#backup-status").textContent=storageProblem;
+  dialog.showModal();
+}
+function downloadCareerBackup(){
+  if(!S||!$("#backup-dialog").open)return;
+  const url=URL.createObjectURL(new Blob([encodeCareerBackup(S)],{type:"application/json"}));
+  const a=document.createElement("a");
+  a.href=url;a.download=`dj-nights-carreira-dia-${S.day}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $("#backup-status").textContent="Guarde o arquivo na pasta que preferir.";
+}
+async function previewCareerBackup(file){
+  const token=++backupRead;
+  backupPending=null;
+  const status=$("#backup-status"),preview=$("#backup-preview");
+  preview.hidden=true;preview.innerHTML="";status.textContent="";
+  if(!file)return;
+  const active=()=>token===backupRead&&$("#backup-dialog").open;
+  try{
+    if(file.size>BACKUP_LIMIT)throw new Error("O arquivo é maior que 64 KB e não parece um backup do jogo.");
+    const bytes=await file.text();
+    if(!active())return;
+    backupPending=decodeCareerBackup(bytes);
+    preview.innerHTML=`<p><b>Carreira do arquivo:</b> ${backupSummary(backupPending)}</p>
+     <p>${S?"Restaurar substitui a carreira atual. Baixe uma cópia dela acima se quiser guardá-la.":saveReadFailed?"Restaurar substitui o save que não pôde ser lido.":"Confira a prévia antes de carregar a carreira."}</p>
+     <div class="row"><button class="btn pink" onclick="restoreCareerBackup()">${S||saveReadFailed?"Substituir carreira atual":"Carregar esta carreira"}</button></div>`;
+    preview.hidden=false;status.textContent="Backup válido, pronto para restaurar.";
+  }catch(error){
+    if(active())status.textContent=(error instanceof Error?error.message:"Não consegui ler o arquivo.")+" Nada foi alterado.";
+  }
+}
+function restoreCareerBackup(){
+  const dialog=$("#backup-dialog");
+  if(!dialog.open||!backupPending||gig)return;
+  const candidate={...backupPending,view:"home"};
+  // Só troca o estado depois de gravar. Um bloqueio ou quota não apaga a carreira aberta.
+  if(!save(candidate)){
+    $("#backup-status").textContent="O navegador não conseguiu gravar o backup. A carreira atual não foi alterada.";
+    return;
+  }
+  stopPreview();resetCounter();S=candidate;backupPending=null;
+  mapOriginId="loft";mapFilter="route";selectedMapId=null;
+  dialog.close();render();
+  $("#loft-backup").focus();
+  $("#backup-restored").textContent="Carreira restaurada.";
+}
+
 /* ===== Interface ===== */
 function render(scroll=true){
   document.body.dataset.screen=!S?"start":gig?"gig":S.view;
@@ -1394,9 +1550,10 @@ function render(scroll=true){
     <button class="btn ${S.view==="venues"?"active":"pink"}" onclick="go('venues')">🌙 Noite</button>
     <button class="btn alt" onclick="toggleSound()">${AudioBox.muted?"🔇 Som":"🔊 Som"}</button>
     <button class="btn alt" onclick="confirmReset()">↺ Novo jogo</button>`:"";
-  if(!S)return renderStart();
+  if(!S){renderStart();refreshSaveNotice();return}
   if(gig)return renderGig();
   ({map:renderMap,home:renderHome,shop:renderShop,pack:renderPack,venues:renderVenues}[S.view]||renderMap)();
+  refreshSaveNotice();
 
 }
 function go(view){if(gig||view==="shop")return;if(view==="home"){mapOriginId="loft";selectedMapId=null;}if(S.view==="shop"){resetCounter();stopPreview();if(view==="map")selectedMapId=null;}else if(view!=="pack")stopPreview();S.view=view;save();render()}
@@ -1443,13 +1600,17 @@ function renderStart(){
    <p>De dia, garimpe discos de <b>House</b>, <b>Trance</b>, <b>Drum 'n' Bass</b> e <b>Hardcore</b>. Monte sua maleta. À noite, leia a pista: cada festa tem um gosto escondido — e a multidão é a única juíza.</p>
    <p>Suba das festinhas de casa para os clubes. Vença em <b>5 clubes diferentes</b> e receba um convite secreto.</p>
    <div class="row"><input id="djname" type="text" maxlength="24" placeholder="Seu nome de DJ" value="DJ Convidado">
-   <button class="btn" onclick="startGame()">▶ Começar a carreira</button></div>
+   <button class="btn" onclick="startGame()">▶ Começar a carreira</button><button class="btn alt" onclick="openCareerBackup()">Restaurar carreira</button></div>
+   <span class="save-notice" data-save-notice role="status"></span>
    <p class="small muted">Você começa como no original: $100, respeito 0 e energia 15. Mas aqui ninguém pede cartão pra liberar o resto do jogo. 😄</p>
    </div></div></section>`;
 }
 function startGame(){mapOriginId="loft";mapFilter="route";selectedMapId=null;S=newState($("#djname").value.trim());save();render();showModal("Dia 1 — o loft",`<p>Bem-vindo, <b>${esc(S.djName)}</b>. A cidade ainda não sabe seu nome.</p><p>1. Abra o <b>Mapa</b>, visite as lojas e monte sua primeira maleta: com $100 dá para levar <b>4 discos básicos de estilos diferentes por $88</b> — ou 3 básicos mais fortes por até $90.<br>2. Confira os discos na <b>Maleta</b>.<br>3. Quando cair a noite, escolha uma festa no mapa, converse com o host e descubra o gosto da pista faixa a faixa — sempre com o próximo disco esperando no outro toca-discos.</p><p class="muted">Dica de veterano: no loft, o <b>Caderninho da carreira</b> mostra quando os clubes abrem e conta suas vitórias.</p><button class="btn" onclick="closeModal()">Explorar o mapa</button>`)}
 function confirmReset(){showModal("Começar do zero?",`<p>Isso apaga a carreira atual salva neste navegador.</p><div class="row"><button class="btn pink" onclick="resetGame()">Apagar e recomeçar</button><button class="btn alt" onclick="closeModal()">Cancelar</button></div>`)}
-function resetGame(){stopGigTimer();AudioBox.stop();previewId=null;gig=null;S=null;localStorage.removeItem("dj-nights-remake-save");closeModal();render()}
+function resetGame(){
+  try{localStorage.removeItem(SAVE_KEY)}catch{storageProblem="O navegador não deixou apagar o save local.";refreshSaveNotice();closeModal();return}
+  stopGigTimer();AudioBox.stop();previewId=null;gig=null;S=null;storageProblem="";saveReadFailed=false;closeModal();render()
+}
 function mapLocations(){
   const place=(id,type,name,extra={})=>({id,type,name,...extra});
   return [
@@ -1681,6 +1842,7 @@ function renderMap(){
    </header>
    <nav class="atlas-filters" aria-label="Filtrar o mapa">${Object.entries(ATLAS_FILTERS).map(([key,label])=>`<button class="btn alt" data-atlas-filter="${key}" aria-pressed="${mapFilter===key}" onclick="atlasChange('${key}')">${label}</button>`).join("")}</nav>
    <p class="atlas-guide"><strong>${plan.kind==="title"?"DJ GOD":mapFilter==="route"?"Roteiro sugerido":"Na cidade"}:</strong> ${plan.line}</p>
+   <span class="save-notice" data-save-notice role="status"></span>
    <div class="atlas-layout ${selected?"has-selection":""}"><div class="atlas-city">
    <div class="atlas-board ${stops.length>10?"atlas-dense":""}">
      ${atlasArt(night,route,origin)}
@@ -1738,7 +1900,9 @@ function renderHome(){
    <p class="small">💿 Oferta do dia: “${featured.name}” por ${money(priceOf(featured))} na ${SELLERS[featured.genre].shop}.</p>
    <div class="row"><button class="btn" onclick="go('map')">🗺️ Mapa</button><button class="btn cyan" onclick="go('pack')">🎒 Maleta</button>
    <button class="btn alt" onclick="openCareerBook()">Caderninho da carreira</button>
+   <button class="btn alt" id="loft-backup" onclick="openCareerBackup()">Backup da carreira</button>
    ${S.phase==="day"?`<button class="btn pink" onclick="setPhase('night')">🌙 Cair na noite</button>`:`<button class="btn pink" onclick="go('venues')">🎉 Escolher a festa</button>`}</div>
+   <span class="save-notice" data-save-notice role="status"></span><span class="save-notice" id="backup-restored" role="status"></span>
    </div></div></section></section>`;
 }
 function trackCard(t,mode){

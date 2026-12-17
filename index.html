@@ -92,6 +92,7 @@
   .btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,#fff6,transparent);transform:skewX(-20deg);transition:left .45s}
   .btn:hover:after{left:130%}
   #app>*{animation:viewIn .45s cubic-bezier(.2,.9,.25,1.15) both}
+  #app>.mix-layout{animation:none}
   @keyframes viewIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
   .stage{min-height:460px;border-radius:14px}
   .scene{position:absolute;inset:0;overflow:hidden}
@@ -1174,7 +1175,16 @@
   .mix-icon small{font:800 8px/1 system-ui;font-variant-numeric:tabular-nums}
   .mix-mixer-controls .mix-icon-boost{color:#ffd085;grid-auto-flow:column;align-items:center}
   .mix-mixer-controls .mix-icon[aria-pressed="true"]{color:#f0abb2}
-  .mix-desk-foot{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;min-height:24px;flex-wrap:wrap}
+  .mix-desk-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px 8px;min-height:24px}
+  .mix-foot-actions{display:flex;gap:4px;flex-wrap:wrap;grid-column:1;grid-row:1;justify-self:start}
+  .mix-desk-foot .mix-energy{grid-column:2;grid-row:1;justify-self:center}
+  .mix-desk-foot #mixTiming{grid-column:3;grid-row:1;justify-self:end;text-align:right}
+  .practice-screen .mix-desk-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  @media(max-width:520px){
+    .mix-desk-foot #mixTiming{grid-column:1/-1;grid-row:2;justify-self:center;text-align:center}
+    .mix-desk-foot:has(.mix-foot-actions) .mix-foot-actions{grid-column:1/-1;grid-row:2;justify-self:center}
+    .mix-desk-foot:has(.mix-foot-actions) #mixTiming{grid-row:3}
+  }
   .mix-energy{--energy-light:#9fe6af;display:flex;align-items:center;gap:7px;color:var(--energy-light);font:800 10px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
     border:1px solid #5f4d65;border-radius:4px;background:#17131f;padding:4px 7px}
   .mix-energy[data-band="mid"]{--energy-light:#f7d178}
@@ -3691,8 +3701,12 @@ function mixerDeck(armed){
       <span class="mix-fader-label" aria-hidden="true">A</span><span class="mix-fader-rail" aria-hidden="true"><i class="mix-fader-cap"></i></span><span class="mix-fader-label" aria-hidden="true">B</span>
     </button><span class="mix-fader-copy" aria-hidden="true">Virar disco</span>${mixerControls()}</div>`;
 }
+const boundMixFaders=new WeakSet();
 function bindMixFader(){
-  const knob=$("#mixAction"),rail=knob.querySelector(".mix-fader-rail");
+  const knob=$("#mixAction");
+  if(boundMixFaders.has(knob))return;
+  boundMixFaders.add(knob);
+  const rail=knob.querySelector(".mix-fader-rail");
   let drag=null,swallowPointerClick=false;
   const reset=()=>{if(gig)knob.style.setProperty("--fader",(gig.deck*100)+"%")};
   const position=x=>{const box=rail.getBoundingClientRect();return mixFaderPosition(x,box.left,box.width)};
@@ -3723,8 +3737,9 @@ function bindMixFader(){
   });
 }
 function trackTint(genre){return {house:"#efb47d",trance:"#88d4e4",dnb:"#c0d888",hardcore:"#ec9dbf"}[genre]}
-function mountGigReadouts(){
-  const stage=$("#clubscene"),heading=$("#mix-heading"),cue=$("#mix-cue"),feedback=$("#mix-feedback");
+function mountGigReadouts(view){
+  const find=selector=>view.querySelector(selector);
+  const stage=find("#clubscene"),cue=find("#mix-cue"),feedback=find("#mix-feedback");
   // Move os elementos vivos, em vez de duplicar seus IDs ou recriar as mecânicas.
   stage.querySelector(":scope > .gig-title")?.remove();
   const overlay=stage.querySelector(":scope > .round-cue,:scope > .beta-board,:scope > .knight-cue,:scope > .good-cue,:scope > .mystery-cue,:scope > .sub-streak,:scope > .porao-readout,:scope > .laje-readout");
@@ -3735,13 +3750,36 @@ function mountGigReadouts(){
   if(live){
     const avatar=live.querySelector(".npc-portrait"),line=live.querySelector("#hostLine");
     if(avatar)feedback.prepend(avatar);
-    if(line)$("#mix-host").append(line);
+    if(line)find("#mix-host").append(line);
   }
-  if(reaction)$("#mix-status").append(reaction);
-  const detail=stage.querySelector("#gigDetail");if(detail)$("#mix-copy").append(detail);
+  if(reaction)find("#mix-status").append(reaction);
+  const detail=stage.querySelector("#gigDetail");if(detail)find("#mix-copy").append(detail);
   stage.querySelectorAll(":scope > .gig-reaction,:scope > .laje-host,:scope > .porao-host,:scope > .sub-host,:scope > .round-reaction,:scope > .beta-response,:scope > .knight-response,:scope > .good-response,:scope > .mystery-response,:scope > .house-live,:scope > .host-dock").forEach(el=>el.remove());
   stage.querySelector(":scope > svg")?.setAttribute("preserveAspectRatio","xMidYMid meet");
-  heading.dataset.room=gig.venueId??"practice";
+}
+function refreshGigView(markup,v){
+  const app=$("#app"),template=document.createElement("template");
+  template.innerHTML=markup;
+  const next=template.content.firstElementChild,current=app.firstElementChild;
+  mountGigReadouts(next);
+  if(!current?.matches(".mix-layout")||current.dataset.room!==next.dataset.room){
+    app.replaceChildren(next);
+    return;
+  }
+  // A pista permanece montada: trocar uma faixa não reinicia luzes, dança nem confete.
+  current.dataset.phase=next.dataset.phase;
+  const stage=current.querySelector("#clubscene"),nextStage=next.querySelector("#clubscene");
+  for(const attr of nextStage.attributes)if(stage.getAttribute(attr.name)!==attr.value)stage.setAttribute(attr.name,attr.value);
+  const floor=stage.querySelector("#dancefloor"),nextFloor=nextStage.querySelector("#dancefloor");
+  if(floor&&nextFloor&&floor.className!==nextFloor.className)floor.className=nextFloor.className;
+  const kicker=current.querySelector(".mix-heading .mix-kicker"),label=next.querySelector(".mix-heading .mix-kicker").textContent;
+  if(kicker.textContent!==label)kicker.textContent=label;
+  updateDeskMeter("party",gig.party,v.difficulty);
+  updateDeskMeter("groove",gig.groove);
+  for(const selector of [".mix-signals",".mix-rig",".mix-desk-foot",".mix-crate"]){
+    const before=current.querySelector(selector),after=next.querySelector(selector);
+    if(!before.isEqualNode(after))before.replaceWith(after);
+  }
 }
 function renderGig(){
   const v=gigVenue(),host=gig.practice?{name:"Retorno",color:"#27e8ff"}:hostFor(v);
@@ -3780,7 +3818,7 @@ function renderGig(){
   const previousFocus=document.activeElement;
   const focused=previousFocus?.matches(".mix-layout :focus-visible")?{disc:previousFocus.dataset.disc,id:previousFocus.id}:null;
   const crateScroll=$("#gig-crate")?.scrollTop??0;
-  $("#app").innerHTML=`<section class="screen gig-screen mix-layout ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":mystery?"mystery-gig":homeScene?"house-gig":""}" data-phase="${phase}">
+  const markup=`<section class="screen gig-screen mix-layout ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":mystery?"mystery-gig":homeScene?"house-gig":""}" data-phase="${phase}" data-room="${v.id}">
    <header class="mix-heading" id="mix-heading"><div class="mix-heading-copy"><div class="mix-kicker">${gig.practice?"Loft · DJ Nights":`Ao vivo · Faixa ${trackNo}/6`}</div><h2>${v.name}</h2></div>
     ${gig.practice?"":`<div class="mix-meters" role="group" aria-label="Medidores da pista">
       ${deskMeter("party","Party",gig.party,v.difficulty)}${deskMeter("groove","Groove",gig.groove)}</div>`}</header>
@@ -3796,9 +3834,11 @@ function renderGig(){
    <section class="mix-console" aria-label="Cabine">
     <div class="mix-rig">${turntable(gig.deck===0?current:next,0)}${mixerDeck(Boolean(next&&playing))}${turntable(gig.deck===1?current:next,1)}</div>
     <div class="mix-desk-foot">
-     ${ready?`<button class="mix-btn mix-primary" id="mix-start" ${current?"":"disabled"} onclick="startSet()">Soltar o som</button>`:""}
-     ${gig.practice?`<button class="mix-btn" onclick="endPractice()">Sair do ensaio</button>`:
-       `${energyDisplay(S.energy)}${ready?`<button class="mix-btn" onclick="cancelGig()">Voltar sem tocar</button>`:""}`}
+     ${ready||gig.practice?`<div class="mix-foot-actions">
+       ${ready?`<button class="mix-btn mix-primary" id="mix-start" ${current?"":"disabled"} onclick="startSet()">Soltar o som</button>`:""}
+       ${gig.practice?`<button class="mix-btn" onclick="endPractice()">Sair do ensaio</button>`:
+         `<button class="mix-btn" onclick="cancelGig()">Voltar sem tocar</button>`}</div>`:""}
+     ${gig.practice?"":energyDisplay(S.energy)}
      <span id="mixTiming" class="mix-timing">${ready?"Escolha a abertura e deixe outro disco na fila.":phase==="silence"?"Escolha um disco na maleta para voltar.":mixTimingLabel()}</span>
     </div>
    </section>
@@ -3815,7 +3855,7 @@ function renderGig(){
     }).join("")}</div>
    </section>
   </section>`;
-  mountGigReadouts();
+  refreshGigView(markup,v);
   bindMixFader();
   if(playing)updateGigDom((gig.endsAt-performance.now())/1000);
   $("#gig-crate").scrollTop=crateScroll;

@@ -32,3 +32,10 @@ test('a virada por arrasto só dispara ao alcançar o lado oposto',()=>{
  assert.equal(reached(0,0),false);
  assert.equal(reached(1,1),false);
 });
+const energy=vm.runInNewContext(src.slice(src.indexOf('function energyLights('),src.indexOf('function energyDisplay('))+'\nenergyLights');
+test('a energia mantém os pontos reais e troca a cor nos limites 7 e 4',()=>{
+ for(const [input,lit,band] of [[15,10,'high'],[10,10,'high'],[9,9,'high'],[7,7,'high'],[6,6,'mid'],[4,4,'mid'],[3,3,'low'],[1,1,'low'],[0,0,'low'],[-1,0,'low']]){
+  assert.equal(energy(input).lit,lit);
+  assert.equal(energy(input).band,band);
+ }
+});

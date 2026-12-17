@@ -39,3 +39,15 @@ test('a energia mantém os pontos reais e troca a cor nos limites 7 e 4',()=>{
   assert.equal(energy(input).band,band);
  }
 });
+const sleeve=vm.runInNewContext(src.slice(src.indexOf('function recordSleeve('),src.indexOf('function gigCrateDeck('))+'\nrecordSleeve');
+test('cada edição tem desenho próprio e determinístico sem pedir imagens externas',()=>{
+ const titles={house:'PULSO',trance:'ÓRBITA',dnb:'FREQUÊNCIA',hardcore:'RUÍDO'};
+ for(const [genre,label] of Object.entries(titles)){
+  const first=sleeve({genre,id:genre+'1'}),second=sleeve({genre,id:genre+'2'});
+  assert.match(first,/<svg/);
+  assert.ok(first.includes(label));
+  assert.notEqual(first,second);
+  assert.equal(first,sleeve({genre,id:genre+'1'}));
+  assert.doesNotMatch(first,/<image|href=/i);
+ }
+});

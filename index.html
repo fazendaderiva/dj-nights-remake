@@ -1105,24 +1105,63 @@
   .mix-meter i{height:100%;display:block;background:#aad6bc;transition:width .22s linear}
   .mix-meter-party i{background:#eeb487}
   .mix-meter em{width:2px;top:0;bottom:0;position:absolute;background:#fff4df}
-  .mix-console{min-width:0;display:grid;gap:4px}
-  .mix-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .mix-slot{position:relative;display:flex;align-items:center;gap:8px;min-width:0;min-height:49px;padding:5px 9px;background:#211c2e;border:1px solid var(--mix-edge);border-radius:7px;overflow:hidden}
-  .mix-now{border-color:#779c89}
-  .mix-next{border-color:#6c728d;background:#201e30}
-  .mix-now .mix-kicker b{color:#b8e0c5}
-  .mix-next .mix-kicker b{color:#bdd0f0}
-  .mix-vinyl{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle,#16141c 0 2px,#333043 3px 4px);border:1px solid #504659}
-  .mix-vinyl::after{content:"";width:9px;height:9px;border-radius:50%;background:conic-gradient(var(--disc-color) 75%,#f0d8cc 0)}
-  .mix-vinyl.is-spinning{animation:spin 2s linear infinite}
-  .mix-track{min-width:0;flex:1}
+  /* Dois aparelhos e um mixer, abaixo do palco: a posição física do A/B nunca muda. */
+  .mix-console{--metal:#282531;--led-a:#ffbd75;--led-b:#8ddde2;min-width:0;display:grid;gap:4px;
+    padding:5px;border:1px solid #5f4d61;border-bottom:3px solid #372c41;border-radius:10px;background:#16131e;box-shadow:0 3px 0 #0b0910}
+  .mix-rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,.64fr) minmax(0,1fr);gap:5px;min-width:0}
+  .mix-slot,.mix-mixer{position:relative;min-width:0;border:1px solid #574c60;border-radius:6px;background:
+    repeating-linear-gradient(0deg,#fff2 0 .5px,transparent .5px 3px),linear-gradient(150deg,#35303d,var(--metal) 30%,#201d2a 92%);box-shadow:inset 0 1px #9e849955}
+  .mix-slot{--channel:var(--led-a);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:5px 7px;overflow:hidden}
+  .mix-slot[data-deck="B"]{--channel:var(--led-b)}
+  .mix-slot.mix-now[data-loaded="true"]{border-color:var(--channel)}
+  .mix-slot.mix-next[data-loaded="true"]{border-color:#8c7a93}
+  .mix-platter{position:relative;width:clamp(71px,8vw,116px);aspect-ratio:1.16;isolation:isolate}
+  .mix-vinyl{position:absolute;inset:1% 10% 1% 1%;width:auto;height:auto;display:grid;place-items:center;border-radius:50%;background:
+    radial-gradient(ellipse at center,transparent 48%,#0008 70%),conic-gradient(from 55deg,#101016,#4a4251 12%,#101016 27%,#121117 48%,#706174 57%,#141218 73%,#101016);
+    border:2px dotted #968f9d;box-shadow:0 3px #0a0810,0 4px 5px #000b}
+  .mix-vinyl::before{content:"";position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(ellipse,#29253066 0 1px,#130f1922 1px 3px);
+    border:1px solid #625d69}
+  .mix-record{position:absolute;inset:5%;border-radius:50%;overflow:hidden;background:
+    conic-gradient(from 150deg,transparent 6%,#a9a1ba55 12%,transparent 21%,transparent 50%,#a9a1ba55 62%,transparent 69%),
+    repeating-radial-gradient(circle,#110f17 0 2px,#36313d 3px 4px);box-shadow:0 1px 3px #000;display:grid;place-items:center}
+  .mix-record::after{content:"";width:35%;aspect-ratio:1;border-radius:50%;background:
+    radial-gradient(circle,#100c15 0 8%,transparent 10%),conic-gradient(var(--disc-color) 67%,#f3dbbf 0);box-shadow:0 0 0 1px #100c15}
+  .mix-record.is-spinning{animation:spin 1.8s linear infinite}
+  .mix-arm{position:absolute;z-index:1;inset:0 0 0 11%;width:89%;height:100%;overflow:visible;pointer-events:none}
+  .mix-needle{transform-origin:84px 15px;transform:rotate(-21deg);transition:transform .27s ease}
+  .mix-slot[data-engaged="true"] .mix-needle{transform:rotate(4deg)}
+  .mix-track{min-width:0;display:grid;gap:3px;align-content:center}
+  .mix-slot .mix-kicker{color:var(--channel);display:flex;align-items:center;gap:4px;letter-spacing:.08em;white-space:nowrap}
+  .mix-lamp{width:6px;height:6px;flex:none;border-radius:50%;background:#15111c;border:1px solid #8b7384}
+  .mix-slot[data-engaged="true"] .mix-lamp{background:var(--channel);box-shadow:0 0 7px var(--channel);border:0}
   .mix-track strong,.mix-spec{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
-  .mix-track strong{font-size:13px;margin:2px 0 0}
-  .mix-spec{font-size:10px;color:var(--mix-muted)}
-  .mix-time{font-size:13px;color:#e8d1bc;font-variant-numeric:tabular-nums;font-weight:700}
-  .mix-clear{display:grid;place-items:center;flex:0 0 26px;height:26px;padding:0;background:#332b42;border:1px solid #6e5e7d;border-radius:5px;color:#fff0e6;line-height:1;font-size:16px}
-  .mix-progress{position:absolute;inset:auto 0 0;height:3px;background:#342d41}
-  .mix-progress i{display:block;height:100%;background:#9cd4ae}
+  .mix-track strong{font-size:13px;font-weight:800}
+  .mix-spec{font-size:10px;color:#dacddd}
+  .mix-slot-foot{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:20px}
+  .mix-time{font-size:13px;color:var(--channel);background:#131019;padding:1px 3px;border-radius:3px;font-variant-numeric:tabular-nums;font-weight:700}
+  .mix-clear{display:grid;place-items:center;width:25px;height:24px;padding:0;background:#2e2737;border:1px solid #8b768f;border-radius:4px;color:#fff0e6;line-height:1;font-size:16px}
+  .mix-progress{position:absolute;inset:auto 0 0;height:2px;background:#342d41}
+  .mix-progress i{display:block;height:100%;background:var(--channel)}
+  .mix-mixer{display:grid;align-content:center;gap:2px;padding:3px 8px;background:linear-gradient(120deg,#2d2736,#191621)}
+  .mix-mixer-title{display:flex;justify-content:space-between;gap:4px;color:#f4d7bc;font:750 9px/1.1 system-ui;letter-spacing:.13em;text-transform:uppercase}
+  .mix-mixer-title span:last-child{color:#c6b7cc;font-size:8px}
+  .mix-beats{display:flex;gap:3px;justify-content:center}
+  .mix-beats i{height:4px;width:12px;border-radius:1px;background:#51435a}
+  .mix-beats i.lit{background:#f5c193;box-shadow:0 0 5px #ffc28a90}
+  .mix-mixer:has(.mix-window) .mix-beats i.lit{background:#b5f2af;box-shadow:0 0 6px #b5f29f}
+  .mix-mixer .mix-fader{--fader:0%;position:relative;display:block;width:100%;height:32px;min-height:32px;
+    border:1px solid #5b4e66;border-radius:5px;background:#15121c;color:#eaddf2;touch-action:none;padding:0;cursor:ew-resize}
+  .mix-fader:disabled{opacity:.78;cursor:default}
+  .mix-fader-rail{position:absolute;inset:9px 19px 10px;display:block;border-radius:2px;
+    background:repeating-linear-gradient(90deg,#5b5064 0 1px,transparent 1px 12.5%);pointer-events:none}
+  .mix-fader-rail::before{content:"";position:absolute;inset:4px -3px;height:4px;background:#08070b;border-bottom:1px solid #7b6b86}
+  .mix-fader-cap{position:absolute;top:-4px;left:var(--fader);width:21px;height:21px;
+    transform:translateX(-50%);border:1px solid #e1c6b9;border-radius:3px;background:
+    repeating-linear-gradient(0deg,#ffffff33 0 1px,transparent 1px 4px),linear-gradient(#938495,#312b39);box-shadow:0 2px 3px #000}
+  .mix-fader:not(:disabled):hover,.mix-fader.mix-window{border-color:#b9e1ac;box-shadow:0 0 7px #a8e2a344}
+  .mix-fader-label{position:absolute;top:9px;font:750 10px/1 system-ui;pointer-events:none}
+  .mix-fader-label:first-child{left:4px;color:var(--led-a)}.mix-fader-label:last-child{right:4px;color:var(--led-b)}
+  .mix-fader-copy{font:650 9px/1 system-ui;color:#e6d5e8;text-align:center;white-space:nowrap}
   .mix-transport{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
   .mix-btn{background:#2b243b;border:1px solid #675878;border-radius:5px;color:#f4eafd;padding:4px 8px;min-height:27px;font-size:11px;font-weight:650;line-height:1.1}
   .mix-btn:hover:not(:disabled),.mix-clear:hover,.mix-disc:hover{background:#3e324d}
@@ -1145,14 +1184,12 @@
   .mix-layout .mix-disc.next{background:#2b354e;border-color:#a3b8e3}
   .mix-layout .mix-disc.played:not(:hover){background:#211d2c;color:#e1cfdf}
   .mix-disc .mix-fav{display:none}.mix-disc.good-favorite .mix-fav{display:inline}
-  .mix-layout :is(.mix-btn,.mix-clear,.mix-disc,.mix-crate-toggle,select):focus-visible{outline:2px solid #fbce97;outline-offset:-2px}
-  @media(min-width:781px){
-    .mix-console{grid-template-columns:minmax(0,1fr) minmax(260px,.43fr);gap:6px}
-    .mix-transport{align-content:center;align-items:center;padding:3px 6px;background:#191625;border:1px solid var(--mix-edge);border-radius:7px}
-    .mix-layout #mixTiming{flex-basis:100%}
-  }
+  .mix-layout :is(.mix-btn,.mix-clear,.mix-fader,.mix-disc,.mix-crate-toggle,select):focus-visible{outline:2px solid #fbce97;outline-offset:-2px}
   @media(max-width:780px){
     .gig-screen.mix-layout,.gig-screen.mix-layout.practice-screen{padding-top:34px;gap:5px}
+    /* No retrato, não esticar a moldura muito além da arte panorâmica. */
+    .mix-layout>.clubscene:has(>svg){align-self:center;height:min(100%,clamp(140px,48vw,245px))}
+    .mix-layout:has(>.clubscene>svg){grid-template-rows:auto minmax(140px,min(48vw,245px)) auto auto auto;align-content:start}
     .mix-layout .mix-heading{padding-right:0;min-height:25px}
     .mix-signals,.mix-signals:not(:has(.mix-cue:not([hidden]))){grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:4px}
     .practice-screen .mix-signals{grid-template-columns:minmax(0,1fr)}
@@ -1166,19 +1203,26 @@
     .mix-layout .mix-cue>:first-child,.mix-cue .beta-board .beta-board-copy{font-size:9px}
     .mix-layout .mix-cue .beta-board svg{width:38px;height:27px}
     .mix-layout .mix-cue .mystery-seals span{font-size:8px}
-    .mix-slot{gap:4px;padding:4px 5px;min-height:44px}
+    .mix-rig{grid-template-columns:minmax(0,1fr) minmax(84px,.78fr) minmax(0,1fr);gap:3px}
+    .mix-slot{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;align-items:start;gap:3px;padding:4px}
+    .mix-track{width:100%;gap:2px;text-align:center}
+    .mix-slot .mix-kicker{justify-content:center;font-size:8px;letter-spacing:.03em}
+    .mix-platter{width:clamp(50px,18vw,81px)}
+    .mix-slot-foot{justify-content:center;min-height:23px}
+    .mix-mixer{padding-inline:4px}
+    .mix-mixer-title{justify-content:center;white-space:nowrap}
+    .mix-mixer-title span:last-child{display:none}
+    .mix-fader-rail{inset-inline:15px}
     .mix-track strong{font-size:11px}
     .mix-time{font-size:11px}
     .mix-clear{flex-basis:21px;height:22px}
-    .mix-vinyl{width:19px;height:19px}
-    .mix-vinyl::after{width:6px;height:6px}
     .mix-meters{min-width:0}
     .mix-transport .mix-btn{font-size:10px;min-height:29px}
     .mix-layout #mixTiming{font-size:9px}
-    .mix-crate-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:115px}
+    .mix-crate-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:clamp(85px,calc(100dvh - 455px),195px)}
   }
-  @media(max-width:350px){.mix-crate-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:72px}.mix-vinyl{display:none}.mix-transport{gap:4px}}
-  @media(prefers-reduced-motion:reduce){.mix-vinyl.is-spinning{animation:none}.mix-meter i{transition:none}}
+  @media(max-width:350px){.mix-crate-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:72px}.mix-platter{width:52px}.mix-transport{gap:4px}}
+  @media(prefers-reduced-motion:reduce){.mix-record.is-spinning{animation:none}.mix-meter i,.mix-needle{transition:none}}
 
 </style>
 </head>
@@ -3538,19 +3582,77 @@ function toggleGigCrate(button){
   button.setAttribute("aria-expanded",String(!gig.crateClosed));
   $("#crate-toggle-state").textContent=gig.crateClosed?"Abrir discos":"Recolher";
 }
-function compactDeck(t,now){
-  const side=(now?gig.deck:1-gig.deck)===0?"A":"B",genre=t?GENRES[t.genre]:null;
-  const label=now?(gig.phase==="ready"?"Abertura":gig.phase==="paused"?"Pausado":"Tocando"):"Próximo";
+function mixFaderPosition(clientX,left,width){
+  return width>0?Math.min(1,Math.max(0,(clientX-left)/width)):0.5;
+}
+function mixFaderReached(side,position){
+  return side===0?position>=0.65:position<=0.35;
+}
+function turntable(t,channel){
+  const now=channel===gig.deck,side=channel===0?"A":"B",genre=t?GENRES[t.genre]:null;
+  const engaged=Boolean(now&&t&&gig.phase==="playing");
+  const label=now?(gig.phase==="ready"?"Abertura":gig.phase==="paused"?"Pausado":gig.phase==="silence"?"Sem som":"Tocando"):"Próximo";
   const remaining=now&&t?(gig.phase==="ready"?t.duration:gig.phase==="paused"?gig.pausedRemaining/1000:(gig.endsAt-performance.now())/1000):t?.duration;
-  return `<article class="mix-slot ${now?"mix-now":"mix-next"}" aria-label="${now?"Disco atual":"Disco na fila"}" data-deck="${side}" style="--disc-color:${t?trackTint(t.genre):"#716579"}">
-    <span class="mix-vinyl ${now&&t&&gig.phase==="playing"?"is-spinning":""}" aria-hidden="true"></span>
-    <div class="mix-track"><div class="mix-kicker"><b>${label}</b> · Deck ${side}</div>
-     <strong title="${t?.name||""}">${t?.name||(now?(gig.phase==="silence"?"Sem som":"Escolha um disco"):"Fila vazia")}</strong>
-     ${t?`<span class="mix-spec">${genre.name} · ${genre.bpm} BPM</span>`:""}</div>
-    ${t?`<span class="mix-time" ${now?'id="trackTimer"':""}>${fmtTime(remaining)}</span>`:""}
-    ${!now&&t?`<button class="mix-clear" type="button" title="Tirar o próximo" aria-label="Tirar o próximo" onclick="removeNext()">×</button>`:""}
+  return `<article class="mix-slot ${now?"mix-now":"mix-next"}" aria-label="Deck ${side} · ${label}" data-deck="${side}" data-loaded="${Boolean(t)}" data-engaged="${engaged}" style="--disc-color:${t?trackTint(t.genre):"#716579"}">
+    <div class="mix-platter" aria-hidden="true">
+      <span class="mix-vinyl">${t?`<i class="mix-record${now?" is-spinning":""}" style="animation-play-state:${engaged?"running":"paused"};animation-delay:-${now&&gig.phase!=="ready"?Math.max(0,gig.duration-remaining):0}s"></i>`:""}</span>
+      <svg class="mix-arm" viewBox="0 0 100 84" preserveAspectRatio="none" focusable="false">
+        <ellipse cx="84" cy="15" rx="10" ry="9" fill="#181520" stroke="#928399"/>
+        <g class="mix-needle"><path d="M84 15 L80 46 Q79 52 74 57 L64 67" fill="none" stroke="#17121c" stroke-width="6" stroke-linecap="round"/>
+        <path d="M84 15 L80 46 Q79 52 74 57 L64 67" fill="none" stroke="#cbb6ae" stroke-width="3" stroke-linecap="round"/>
+        <path d="M66 63 L60 70" stroke="#292330" stroke-width="6" stroke-linecap="round"/><path d="M62 69 L59 72" stroke="#ffca8b" stroke-width="2" stroke-linecap="round"/></g>
+        <circle cx="84" cy="15" r="4.5" fill="#d6beae" stroke="#4e4052"/>
+      </svg>
+    </div>
+    <div class="mix-track">
+      <div class="mix-kicker"><i class="mix-lamp" aria-hidden="true"></i><b>${side} · ${label}</b></div>
+      <strong title="${t?.name||""}">${t?.name||"Prato vazio"}</strong>
+      ${t?`<span class="mix-spec">${genre.name} · ${genre.bpm} BPM</span><div class="mix-slot-foot">
+        <span class="mix-time" ${now?'id="trackTimer"':""}>${fmtTime(remaining)}</span>
+        ${!now?`<button class="mix-clear" type="button" title="Tirar o próximo" aria-label="Tirar o próximo" onclick="removeNext()">×</button>`:""}</div>`:""}
+    </div>
     ${now&&t?`<div class="mix-progress"><i id="trackProgress" style="width:${gig.phase==="ready"?0:Math.min(100,Math.max(0,(1-remaining/gig.duration)*100))}%"></i></div>`:""}
-   </article>`;
+  </article>`;
+}
+function mixerDeck(armed){
+  const side=gig.deck===0?"B":"A";
+  return `<div class="mix-mixer"><div class="mix-mixer-title"><span>Mixer</span><span>DJ Nights</span></div>
+    <div class="mix-beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <button type="button" class="mix-fader mix-action" id="mixAction" aria-label="Virar disco para o deck ${side}" aria-describedby="mixTiming"
+      title="Arraste para o outro deck ou clique para virar" ${armed?"":"disabled"} style="--fader:${gig.deck*100}%">
+      <span class="mix-fader-label" aria-hidden="true">A</span><span class="mix-fader-rail" aria-hidden="true"><i class="mix-fader-cap"></i></span><span class="mix-fader-label" aria-hidden="true">B</span>
+    </button><span class="mix-fader-copy" aria-hidden="true">Virar disco</span></div>`;
+}
+function bindMixFader(){
+  const knob=$("#mixAction"),rail=knob.querySelector(".mix-fader-rail");
+  let drag=null,swallowPointerClick=false;
+  const reset=()=>{if(gig)knob.style.setProperty("--fader",(gig.deck*100)+"%")};
+  const position=x=>{const box=rail.getBoundingClientRect();return mixFaderPosition(x,box.left,box.width)};
+  knob.addEventListener("pointerdown",e=>{
+    if(knob.disabled||e.button!==0||drag)return;
+    swallowPointerClick=false;
+    drag={id:e.pointerId,x:e.clientX,moved:false,side:gig.deck};
+    knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener("pointermove",e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(Math.abs(e.clientX-drag.x)>6)drag.moved=true;
+    if(drag.moved)knob.style.setProperty("--fader",(position(e.clientX)*100)+"%");
+  });
+  knob.addEventListener("pointerup",e=>{
+    if(drag?.id!==e.pointerId)return;
+    if(drag.moved){
+      const reached=mixFaderReached(drag.side,position(e.clientX));
+      swallowPointerClick=true;
+      if(reached&&drag.side===gig.deck)crossfadeNow();
+    }
+    drag=null;reset();
+  });
+  knob.addEventListener("lostpointercapture",()=>{drag=null;reset()});
+  knob.addEventListener("click",e=>{
+    if(e.detail>0&&swallowPointerClick){swallowPointerClick=false;return;}
+    crossfadeNow();
+  });
 }
 function trackTint(genre){return {house:"#efb47d",trance:"#88d4e4",dnb:"#c0d888",hardcore:"#ec9dbf"}[genre]}
 function mountGigReadouts(){
@@ -3626,11 +3728,10 @@ function renderGig(){
      </div>`}
    </section>
    <section class="mix-console" aria-label="Cabine">
-    <div class="mix-slots">${compactDeck(current,true)}${compactDeck(next,false)}</div>
+    <div class="mix-rig">${turntable(gig.deck===0?current:next,0)}${mixerDeck(Boolean(next&&playing))}${turntable(gig.deck===1?current:next,1)}</div>
     <div class="mix-transport">
      ${ready?`<button class="mix-btn mix-primary" id="mix-start" ${current?"":"disabled"} onclick="startSet()">Soltar o som</button>`:""}
-     ${playing||paused?`<button class="mix-btn mix-primary mix-action" id="mixAction" ${next&&playing?"":"disabled"} onclick="crossfadeNow()">Virar disco</button>
-      <button class="mix-btn" id="mix-pause" onclick="togglePauseGig()">${paused?"Continuar":"Pausar"}</button>`:""}
+     ${playing||paused?`<button class="mix-btn" id="mix-pause" onclick="togglePauseGig()">${paused?"Continuar":"Pausar"}</button>`:""}
      <button class="mix-btn mix-sound" id="mix-sound" aria-label="${AudioBox.muted?"Ligar som":"Silenciar"}" onclick="toggleSound()">${AudioBox.muted?"Som desligado":"Som"}</button>
      ${gig.practice?`<button class="mix-btn" onclick="endPractice()">Sair do ensaio</button>`:
        ready?`<button class="mix-btn" onclick="cancelGig()">Voltar sem tocar</button>`:
@@ -3652,6 +3753,8 @@ function renderGig(){
    </section>
   </section>`;
   mountGigReadouts();
+  bindMixFader();
+  if(playing)updateGigDom((gig.endsAt-performance.now())/1000);
   $("#gig-crate").scrollTop=crateScroll;
   if(focused){const el=focused.disc?document.querySelector(`[data-disc="${focused.disc}"]`):focused.id?document.getElementById(focused.id):null;el?.focus({preventScroll:true});}
 }
@@ -3911,6 +4014,8 @@ function updateGigDom(remaining){
   const hint=$("#mixTiming"),action=$("#mixAction");
   if(hint&&gig.phase!=="silence"){const msg=mixTimingLabel();if(hint.textContent!==msg)hint.textContent=msg;}
   if(action)action.classList.toggle("mix-window",hint?.textContent.startsWith("AGORA")??false);
+  const beat=gig.phase==="playing"&&gig.currentId?Math.floor(Math.max(0,gig.duration-remaining)/(60/GENRES[trackById(gig.currentId).genre].bpm))%4:-1;
+  document.querySelectorAll(".mix-beats i").forEach((led,i)=>led.classList.toggle("lit",i===beat));
 }
 function endCurrent(auto){
   if(!gig||gig.phase!=="playing"||!gig.currentId)return;

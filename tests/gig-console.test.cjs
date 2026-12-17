@@ -18,3 +18,17 @@ test('a grade ordena por gênero e energia sem mudar a ordem gravada da maleta',
  assert.equal(sort(tracks,genres).map(t=>t.id).join(','),'h1,h2,t,d');
  assert.equal(tracks.map(t=>t.id).join(','),'t,h2,h1,d');
 });
+const {position,reached}=vm.runInNewContext(src.slice(src.indexOf('function mixFaderPosition('),src.indexOf('function turntable('))+'\n({position:mixFaderPosition,reached:mixFaderReached})');
+test('o cursor do crossfader fica entre os dois extremos da trilha',()=>{
+ assert.equal(position(10,20,100),0);
+ assert.equal(position(70,20,100),.5);
+ assert.equal(position(200,20,100),1);
+ assert.equal(position(0,0,0),.5);
+});
+test('a virada por arrasto só dispara ao alcançar o lado oposto',()=>{
+ for(const side of [0,1])assert.equal(reached(side,.5),false);
+ assert.equal(reached(0,.65),true);
+ assert.equal(reached(1,.35),true);
+ assert.equal(reached(0,0),false);
+ assert.equal(reached(1,1),false);
+});

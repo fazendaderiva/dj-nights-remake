@@ -14,6 +14,8 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 - Início igual ao guest do original: $100, respeito 0, energia 15. Discos básicos custam $22–$30, então os $100 iniciais compram 4 básicos de estilos diferentes ($88) ou 3 básicos mais fortes (até $90); níveis superiores custam $38–$50, $58–$74 e $82–$104.
 - Gosto escondido de cada pista (pesos por estilo, como nos dados do arquivo guest), cachê, respeito, clubes em dias específicos da semana e Mystery Club após vencer em 5 clubes diferentes.
 
+**Festas em casa**: além da Laje e do Porão do Tio Zé, as outras oito festas têm cenário próprio na chegada e durante o set. Clique no anfitrião para interromper a atividade dele e ouvir uma dica sobre a pista. A arte e os anfitriões mudam, mas as regras de pontuação das oito festas permanecem as mesmas.
+
 **Subversion**: a primeira boate abre na segunda à noite. Fale com Nina na porta. A **Costura** dá bônus por viradas manuais consecutivas na batida; no automático, o som continua sem esse bônus.
 
 **Round House** abre na terça à noite. A roda pede mudanças de gênero ou energia para o próximo disco, sempre com uma opção que já está na maleta. Atender ao pedido rende bônus, mesmo usando a troca automática.

@@ -1011,6 +1011,56 @@
   .atlas-guide strong{color:#ffe0a9}
   .atlas-pin.is-suggested:not([aria-pressed="true"]) .atlas-marker{outline:2px solid #ffe0a9;outline-offset:2px}
   @media(max-width:720px){.atlas-pin.is-suggested .atlas-pin-label{display:block;font-size:8px}}
+  /* Festas do bairro: arte em cena inteira e controles fora da ilustração. */
+  body:has(.house-scene):before{opacity:.07}
+  .house-arrival,.house-gig{background:#211c32;color:#f8e5d5}
+  .house-scene{isolation:isolate;background:var(--house-wall);border:1px solid var(--house-accent)}
+  .house-art{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+  .house-scene .gig-title{border-color:var(--house-accent);background:#292436ee;border-radius:6px;max-width:calc(100% - 28px)}
+  .house-scene .gig-title .genre{color:var(--house-trim)}
+  .house-scene .gig-title h2{color:#fff0d6}
+  .house-entry-overlay{position:absolute;display:flex;align-items:flex-end;gap:12px;z-index:9;left:clamp(12px,9%,120px);bottom:clamp(12px,6%,44px);right:12px}
+  .house-host-spot{display:grid;justify-items:center;flex:none}
+  .house-call{width:clamp(90px,15vw,182px);display:block;border:0;padding:0;background:none;filter:drop-shadow(3px 6px 0 #241a3266)}
+  .house-call .npc-art{display:block;width:100%;height:auto}
+  .house-call:hover .npc-art{filter:brightness(1.13)}
+  .house-call:focus-visible,.house-bubble:focus-visible{outline:2px solid #ffe3a9;outline-offset:3px;border-radius:7px}
+  .house-action{display:block;padding:5px 8px;background:#2a2338;border:1px solid var(--house-accent);border-radius:5px;font-size:11px;max-width:170px;text-align:center}
+  .house-bubble{max-width:320px;min-width:0;background:#f6dfc1;color:#392c40;border:2px solid #a67876;border-radius:8px;padding:9px 12px;box-shadow:4px 4px #292238;max-height:100%;overflow:auto;font-size:13px}
+  .house-bubble p{margin:3px 0 7px;line-height:1.35}
+  .house-bubble .btn{padding:4px 8px;font-size:10px;min-height:26px}
+  .house-arrival-panel{background:#241e34;border:1px solid #785c70;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:10px 14px}
+  .house-arrival-panel p{font-size:12px;line-height:1.4;margin:3px 0}
+  .house-arrival-panel .btn{margin:0;padding:7px 10px;font-size:11px}
+  .house-live{position:absolute;z-index:7;left:12px;bottom:10px;max-width:min(325px,85%);display:flex;align-items:center;gap:7px;background:#241c31e8;border:1px solid var(--house-accent);border-radius:6px;padding:5px 8px;font-size:11px}
+  .house-live .avatar{width:40px;height:40px;flex:0 0 40px}
+  .house-live p{margin:1px 0;line-height:1.25}
+  .house-reaction{position:absolute;z-index:7;right:12px;top:9px;max-width:44%;padding:4px 8px;margin:0;border-radius:5px;background:#282035de;color:#ffe8bc;font-size:clamp(11px,1.3vw,16px);font-weight:700;text-align:right}
+  .house-wash{opacity:.33;transition:opacity .35s}
+  .house-scene[data-mood="hot"] .house-wash{opacity:.88}
+  .house-scene[data-mood="silent"] .house-wash{opacity:.07}
+  .house-person,.house-arm,.house-hand{transform-box:fill-box;transform-origin:50% 90%}
+  .house-person{animation:houseDance var(--beat) ease-in-out var(--lag) infinite alternate;animation-play-state:paused}
+  .house-scene:is([data-mood="warming"],[data-mood="hot"]):not([data-paused="true"]) .house-person{animation-play-state:running}
+  .house-scene[data-mood="hot"] .house-arm{transform:translateY(-3px) rotate(var(--sway))}
+  .house-scene[data-mood="silent"] .house-arm{transform:translateY(6px) scaleY(.7)}
+  .house-hand{animation:houseWork 1.4s ease-in-out infinite alternate}
+  .house-spark{animation:houseGlow 2s ease-in-out var(--lag,0s) infinite alternate}
+  @keyframes houseDance{from{transform:rotate(-2deg)}to{transform:translateY(-8px) rotate(var(--sway))}}
+  @keyframes houseWork{to{transform:rotate(-6deg) translate(-1px,2px)}}
+  @keyframes houseGlow{from{opacity:.65}to{opacity:1}}
+  @media(max-width:640px){
+    .house-entry-overlay{left:9px;right:9px;bottom:10px;gap:7px}
+    .house-host-spot{max-width:36%}
+    .house-action{max-width:100px;font-size:9px;padding:3px 5px}
+    .house-bubble{font-size:11px;padding:6px 8px}
+    .house-scene .gig-title h2{font-size:20px}
+    .house-reaction{right:8px;top:56px;max-width:75%;font-size:10px}
+    .house-live{left:7px;bottom:6px;gap:5px;padding:3px 6px;font-size:10px}
+    .house-live .avatar{width:29px;height:29px;flex-basis:29px}
+    .house-arrival-panel{padding:8px}
+  }
+  @media(prefers-reduced-motion:reduce){.house-person,.house-hand,.house-spark{animation:none!important}.house-wash{transition:none}}
 </style>
 </head>
 <body>
@@ -1071,6 +1121,8 @@ const CLUB_HOSTS=[
  ["Clara","clara","curadora"],["Breno","breno","dono da sala"]
 ];
 function hostFor(v){
+  const scene=houseSceneFor(v.id);
+  if(scene)return{name:scene.name,key:scene.host,role:scene.role,color:scene.colors[2]};
   if(v.id===PORAO_ID)return{name:"Tio Zé",key:"ze",role:"anfitrião do porão",color:"#deb07c"};
   if(v.type==="mystery")return{name:"A Figura Mascarada",key:"mystery",role:"guardiã do Mystery Club",color:"#7a4dff"};
   const n=parseInt(v.id.replace(/\D/g,""),10)-1;
@@ -1124,6 +1176,16 @@ function merchantRoutine(motif,skin,shade,coat,busy){
   const crt=`<g stroke="#2b2839" stroke-width="1.6"><path d="M22 111h10l1 8h7v3H14v-3h8Z" fill="#777a76"/><path d="M7 87h35l6 4-4 20H9l-3-5Z" fill="#a7a5a0"/><path d="M10 90h27l3 3-2 14H11Z" fill="#354448"/><path d="M13 94h19m-19 4h17m-17 4h8" stroke="#acd6aa" stroke-width="1.2"/>${busy?'<path class="merchant-cursor" d="M25 102h4" stroke="#dbf6ae" stroke-width="1.8"/>':""}</g>`;
   if(!busy)return motif==="computer"?crt:motif==="magazine"?'<path d="M55 116l37-7 10 5-35 8Z" fill="#ca8992" stroke="#463040" stroke-width="1.8"/>':"";
   const routines={
+    candles:`${arm("M29 110l17 13 10-8")}${arm("M97 109l-11 10-10-13")}
+      <path d="M43 112h43v13H43z" fill="#c38187" stroke="#4c3548" stroke-width="2"/><path d="M41 111h47v4H41z" fill="#f2c4a5"/>
+      <path d="M53 110v-8m7 8v-10m6 10v-7" stroke="#ffd997" stroke-width="2"/>${hand(50,122,-45)}
+      <g class="house-hand"><path d="M74 111v-15" stroke="#e6c87f" stroke-width="2.4"/>${hand(79,105,-45)}</g>`,
+    tongs:`${arm("M97 109l-14 11-14-11")}${arm("M30 110l7 12 15-3")}
+      <path d="M37 121h51v10H37z" fill="#75525a" stroke="#493146" stroke-width="2"/><path d="M44 123h37" stroke="#dd976e" stroke-width="2"/>
+      <g class="house-hand"><path d="M76 109 55 118m22-6-17 10" stroke="#dbb9a1" stroke-width="1.7"/>${hand(73,110,-45)}</g>${hand(46,120,-26)}`,
+    pitcher:`${arm("M33 111l13 11 10-9")}${arm("M95 110l-9 10-9-11")}
+      <path d="M52 112h11l-1 14h-9z" fill="#e7b998" stroke="#775b68" stroke-width="1.4"/>${hand(52,122,-43)}
+      <g class="house-hand"><path d="M68 99h15v19H68l-2-15-4-5Z" fill="#dfbea0" stroke="#765967" stroke-width="1.5"/><path d="M83 104h6v9h-6" fill="none" stroke="#e7caba" stroke-width="2"/>${hand(87,112,-40)}</g>`,
     invitation:`${arm("M29 109l14 13 14-9")}${arm("M97 109l-8 12-12-11")}
       <path d="M43 111h43v15H43z" fill="#645672" stroke="#342d45" stroke-width="2"/>
       <path d="M48 119h14m6-4h12" stroke="#bdab96" stroke-width="1.5"/>
@@ -1661,7 +1723,7 @@ function mapPanel(loc){
     ${loc.id===BETA_ID?`<p class="atlas-selection-note">Quarta à noite. Ligue três pares diferentes de gêneros no painel da Luna.</p>`:""}
     ${loc.id===ROUND_ID?`<p class="atlas-selection-note">Terça à noite. A roda pede o próximo disco enquanto você toca.</p>`:""}
     ${loc.id===SUBVERSION_ID?`<p class="atlas-selection-note">Segunda à noite. Emende viradas na batida para manter a pista no compasso.</p>`:""}
-    ${ATLAS_FEATURES[loc.id]?`<p class="atlas-selection-note">${ATLAS_FEATURES[loc.id]}</p>`:""}
+    ${(ATLAS_FEATURES[loc.id]||houseSceneFor(loc.id))?`<p class="atlas-selection-note">${ATLAS_FEATURES[loc.id]||houseSceneFor(loc.id).hint}</p>`:""}
     <p><span class="badge">💵 Cachê até ${money(venuePayout(v.pay,true,100,100))}</span><span class="badge">🎯 Party meter ${v.difficulty}</span>
     ${v.successes?`<span class="badge good">✓ Vencida ${v.successes}x</span>`:""}${venueHasInvite(v)?`<span class="badge good">✉️ Convite</span>`:""}</p>
     ${access.off?`<p><span class="badge lock">${access.label}</span></p>`:""}
@@ -2307,6 +2369,11 @@ function startGig(id){
       v.type==="house"?`Chegou o DJ! A casa é sua — só não deixa minha tia sentar. ${venueHint(v)}`:
       v.type==="club"?`Boa noite, ${esc(S.djName)}. A pista é exigente e o relógio não perdoa: deixa sempre o próximo disco pronto. ${venueHint(v)}`:
       `Então você chegou até aqui. Toque como se a cidade inteira estivesse ouvindo — porque está.`};
+  const homeScene=houseSceneFor(id);
+  if(homeScene){
+    gig.fromMapOrigin=fromMapOrigin;gig.returnView=S.view;
+    gig.hostLine="A pista está pronta. Escolha o disco de abertura.";
+  }
   if(id===SUBVERSION_ID){
     gig.subStreak=0;gig.subBest=0;gig.fromMapOrigin=fromMapOrigin;gig.returnView=S.view;
     gig.hostLine="E aí, DJ. House e Trance costumam segurar a roda. Prepara outro disco e vira quando o mixer marcar AGORA. Viradas seguidas acendem a Costura. No automático, o som segue, mas a sequência zera.";
@@ -2342,9 +2409,146 @@ function startGig(id){
 function cancelGig(){
   if(!gig||!["arrival","ready"].includes(gig.phase))return;
   const v=gigVenue();S.energy=Math.min(15,S.energy+6);S.gigs=Math.max(0,S.gigs-1);v.attempts=Math.max(0,v.attempts-1);
-  if(v.id===SUBVERSION_ID||v.id===ROUND_ID||v.id===BETA_ID||v.id===KNIGHT_ID||v.id===GOOD_ID||v.id===MYSTERY_ID){S.view=gig.returnView;mapOriginId=gig.fromMapOrigin;}else S.view="venues";
+  if(gig.returnView){S.view=gig.returnView;mapOriginId=gig.fromMapOrigin;}else S.view="venues";
   gig=null;save();render();
 }
+/* ===== Circuito das festas em casa: cenários e anfitriões ===== */
+const HOUSE_SCENES={
+  house2:{host:"rafa",name:"Rafa",role:"aniversariante",tag:"Sala do bolo",theme:"birthday",colors:["#654056","#3b2c4b","#efb077","#f2cc9f"],motif:"candles",busy:"Arrumando as velas do bolo",hint:"Balões, velinhas e o bolo no aparador da sala.",line:"Chega mais! As velinhas eu acendo depois. Antes do parabéns, quero ver todo mundo longe do sofá."},
+  house3:{host:"bia",name:"Bia",role:"dona da casa",tag:"Sala de estar",theme:"living",colors:["#294d53","#213044","#d9a697","#9dbb9e"],motif:"magazine",busy:"Folheando o álbum de fotos",hint:"Fotos na parede e espaço para dançar onde ficava a mesa.",line:"Deixa o álbum aqui comigo. A gente empurrou a mesa da sala pra abrir a pista. Experimenta um disco e vê quem levanta primeiro."},
+  house4:{host:"igor",name:"Igor",role:"anfitrião do quintal",tag:"Quintal da brasa",theme:"bbq",colors:["#4b4553","#312638","#f6956a","#f0c992"],motif:"tongs",busy:"Virando os espetinhos",hint:"Brasa, azulejos e varal de luzes no quintal.",line:"Encosta aqui, DJ. Só não passa o cabo por trás da churrasqueira, beleza? Deixa os discos mais pesados pra quando juntarem na roda."},
+  house5:{host:"leo",name:"Léo",role:"morador da república",tag:"Garagem da república",theme:"garage",colors:["#403660","#211d40","#ad92e9","#9edabe"],motif:"patchboard",busy:"Testando o painel de luz",hint:"Sofá reaproveitado e letreiro de neon na garagem.",line:"A gambiarra do neon pegou! Põe teu som na mesa. Se a galera largar o sofá, a gente acertou."},
+  house6:{host:"ju",name:"Ju",role:"anfitriã da varanda",tag:"Varanda jardim",theme:"garden",colors:["#305555","#283649","#a8c5a2","#f7d6a5"],motif:"phone",busy:"Conferindo pedidos no celular",hint:"Vasos, treliças e fios de luz na varanda.",line:"Me mandaram pedido até no celular. Começa com espaço pra conversa e vê qual batida faz a turma tirar o copo da mão."},
+  house8:{host:"madu",name:"Madu",role:"guardiã da surpresa",tag:"Sala da surpresa",theme:"surprise",colors:["#503854","#2f254a","#cf8ca7","#f4ce8f"],motif:"dedications",busy:"Separando cartões da surpresa",hint:"Cortinas fechadas, caixas de presente e confete.",line:"Psiu. Tá todo mundo escondido atrás da cortina. Quando a pista começar, pode mandar som: a surpresa eu seguro daqui."},
+  house9:{host:"sonia",name:"Sônia",role:"anfitriã da casa amarela",tag:"Pátio da casa",theme:"patio",colors:["#7a5650","#443148","#efba65","#aecab3"],motif:"pitcher",busy:"Servindo refresco",hint:"Portas amarelas, ladrilhos e jarra de refresco.",line:"Tem refresco no aparador. Pode ocupar o pátio todinho. Só presta atenção na turma da porta: se ela vier pro meio, tua escolha funcionou."},
+  house10:{host:"theo",name:"Theo",role:"anfitrião da cobertura",tag:"Cobertura panorâmica",theme:"penthouse",colors:["#3e426a","#252742","#b6a7e3","#aadcd9"],motif:"soundcheck",busy:"Ajustando o retorno da cabine",hint:"Vidros de ponta a ponta e a cidade toda lá embaixo.",line:"Tá ouvindo a caixa daqui, né? A vista faz metade do trabalho; a outra metade é tua. Espera a pista pedir antes de acelerar."}
+};
+function houseSceneFor(id){return Object.hasOwn(HOUSE_SCENES,id)?HOUSE_SCENES[id]:null}
+function houseArchitecture(theme){
+  // Peças grandes no miolo para o enquadramento estreito; detalhes laterais no panorama.
+  const window=(x,y,w,h)=>`<g stroke="#292738" stroke-width="5"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#273746"/>
+    <path d="M${x+5} ${y+h-35}h${w-10}" stroke="#577085"/><path d="M${x+w/2} ${y+2}v${h-4}M${x+2} ${y+h/2}h${w-4}" stroke="#a4aaa0" opacity=".5"/></g>`;
+  const plant=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0q-33-12-30-42 26 2 35 29-3-28 24-43 13 25-17 46 31-17 41 0-19 25-43 19" fill="#54796f" stroke="#29373d" stroke-width="2"/><path d="M-12 6h34l-5 25H-7z" fill="#ba785e" stroke="#392e40" stroke-width="2"/></g>`;
+  const frame=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="0" y="0" width="58" height="69" rx="3" fill="#332e43" stroke="#b68b73" stroke-width="3"/><path d="M9 54 26 27l12 15 11-12v28H9z" fill="#9b8a8c"/><circle cx="39" cy="21" r="7" fill="#dfb78c"/></g>`;
+  const couch=(x,y)=>`<g transform="translate(${x} ${y})" stroke="#2b2439" stroke-width="4"><path d="M21 5q0-12 17-12h190q17 0 17 12v59H21z" fill="#806073"/><rect x="3" y="36" width="260" height="46" rx="13" fill="#6b526c"/><path d="M29 83v11m209-11v11M87 7v55m83-55v55" fill="none"/><path d="m44 16 39-5 4 39-40 5z" fill="#c27879"/><path d="m180 18 40 4-4 37-41-4z" fill="#c7a883"/></g>`;
+  const balloon=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 21q16 36 4 60" fill="none" stroke="#d3ab9b" stroke-width="1.5"/><ellipse rx="20" ry="24" fill="${c}" stroke="#4d334b" stroke-width="2"/><path d="M-11-8q2-8 8-10" stroke="#fff8" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const gift=(x,y,w,h,color)=>`<g transform="translate(${x} ${y})" stroke="#4e3753" stroke-width="2"><rect width="${w}" height="${h}" rx="3" fill="${color}"/><path d="M${w/2} 0v${h}M0 ${h*.4}h${w}M${w/2} 0q-28-20-28-7 1 8 28 7 30-21 29-7 0 9-29 7" stroke="#f0bf97" stroke-width="4" fill="none"/></g>`;
+  const arch=(x,y,w,h,door)=>`<g transform="translate(${x} ${y})"><path d="M0 ${h}V${w/2}a${w/2} ${w/2} 0 0 1 ${w} 0v${h-w/2}Z" fill="#342d40" stroke="#d4a879" stroke-width="8"/><path d="M9 ${h}V${w/2}a${w/2-9} ${w/2-9} 0 0 1 ${w-18} 0v${h-w/2}Z" fill="${door}"/><path d="M${w/2} ${h}V12" stroke="#4f454a" stroke-width="4"/></g>`;
+  const city=(y)=>Array.from({length:32},(_,i)=>{
+    const x=i*37-12,w=30+i%3*3,h=38+i*43%118;
+    return `<path d="M${x} ${y}v-${h}h${w}v${h}Z" fill="${i%2?"#34354e":"#262a44"}"/>`+
+      Array.from({length:Math.floor(h/14)-1},(_,j)=>`<path d="M${x+6} ${y-h+11+j*14}h4m6 0h4m6 0h4" stroke="${(i+j)%3?"#a4abb8":"#efc993"}" stroke-width="2" opacity=".6"/>`).join("");
+  }).join("");
+  const bunting=(a,b,y)=>`<path d="M${a} ${y}Q576 ${y+70} ${b} ${y}" fill="none" stroke="#cfac9e" stroke-width="2"/>`+Array.from({length:15},(_,i)=>{
+    const t=(i+.5)/15,x=a+(b-a)*t,yy=y+140*t*(1-t);
+    return `<path d="M${x-11} ${yy}h22l-10 27Z" fill="${["#c56b7f","#e6ac80","#a4b68c","#ab8cba"][i%4]}" stroke="#6c475a" stroke-width="1.4"/>`;
+  }).join("");
+  switch(theme){
+    case "birthday":return `${window(110,82,205,152)}${window(840,82,205,152)}${bunting(148,1004,71)}
+      ${balloon(414,130,"#c77694")}${balloon(447,112,"#e5af7a")}${balloon(710,125,"#a585aa")}${balloon(740,111,"#d5838f")}
+      <g stroke="#493047" stroke-width="4"><path d="M426 225h300v69h-300z" fill="#704b62"/><path d="M413 222h326v17H413z" fill="#ca8890"/><path d="M521 212h111v9H521z" fill="#bca8a7"/>
+      <path d="M531 182h91v30h-91z" fill="#c47c83"/><path d="M531 186q12 16 23 4 8 15 20 2 10 13 19-2 12 15 29-4v-10h-91z" fill="#f4c7a8"/></g>
+      <path d="M557 177v-23m19 23v-24m18 24v-23" stroke="#f2d397" stroke-width="4"/><path class="house-spark" d="M557 150q-7-4 0-12 7 8 0 12m19 0q-7-4 0-12 7 8 0 12m18 0q-7-4 0-12 7 8 0 12" fill="#ffdb8e"/>
+      ${gift(460,192,45,29,"#867998")}${gift(655,192,46,29,"#a4687b")}`;
+    case "living":return `${window(119,80,245,159)}${couch(445,217)}${plant(393,259,1.28)}${plant(784,266,1.1)}
+      ${frame(474,114,-5)}${frame(546,96,3)}${frame(620,116,-3)}
+      <path d="M981 102v183m-28 0h56" stroke="#b9ae92" stroke-width="4"/><path d="M963 89h38l18 39h-74z" fill="#d1a693" stroke="#675566" stroke-width="3"/>
+      <path d="m971 129-70 115h158l-66-115" fill="#da958b" opacity=".19"/>`;
+    case "bbq":return `<path d="M0 93 142 49l168 42 166-8 127-38 201 38 172-15 176-17v238H0z" fill="#54495b" opacity=".7"/>
+      ${bunting(85,1060,64)}<path d="M0 172h1152v111H0z" fill="#7a5761" stroke="#533b4e" stroke-width="3"/>
+      <path d="M0 200h1152M0 233h1152m-1152 31h1152" stroke="#c18c7b" stroke-width="2" opacity=".5"/>
+      ${Array.from({length:19},(_,i)=>`<path d="M${i*65} 173v27m${-32} 0v33m32 0v31" stroke="#c18c7b" opacity=".45" stroke-width="2"/>`).join("")}
+      <g stroke="#452d3c" stroke-width="4"><path d="M635 278v-74q0-31 29-43v-50h48v50q31 15 31 43v74z" fill="#ba7666"/>
+      <path d="M651 222v-18q0-26 37-26t38 26v18z" fill="#302637"/>
+      <path d="M651 228h76v13h-76z" fill="#a36c69"/></g>
+      <path class="house-spark" d="M666 220q-10-8 2-18 1 9 6 9 4-18 11-21-2 17 7 18 6-11 11-9 8 13-1 21z" fill="#ed9b62"/>
+      <path d="M411 225h191v15H411z" fill="#c48a76" stroke="#573d4a" stroke-width="3"/><path d="m425 241-8 46m174-46 8 46" stroke="#664359" stroke-width="8"/>${plant(880,250,1.2)}`;
+    case "garage":return `<path d="M0 70h1152M0 270h1152" stroke="#292438" stroke-width="12"/>
+      <rect x="156" y="110" width="340" height="170" rx="8" fill="#332f46" stroke="#756780" stroke-width="5"/>
+      ${Array.from({length:6},(_,i)=>`<path d="M165 ${124+i*23}h320" stroke="#584d6a" stroke-width="4"/>`).join("")}
+      <g transform="translate(527 93)"><rect width="267" height="83" rx="9" fill="#2c244b" stroke="#786696" stroke-width="3"/>
+      <path class="house-spark" d="M19 65V19l44 46V19m18 23v-46h42v15H88m0 12h33m33-27v46h39V19zm63 46V19l31 46V19" stroke="#d49bef" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      ${couch(575,210)}<path d="M888 115h164v143H888z" fill="#292840" stroke="#6d6095" stroke-width="3"/><path d="M897 145h146m-146 38h146m-146 38h146" stroke="#8c7193" stroke-width="3"/>
+      ${Array.from({length:12},(_,i)=>`<rect x="${907+i%4*31}" y="${129+Math.floor(i/4)*38}" width="19" height="14" rx="2" fill="${i%2?"#a9859a":"#71978f"}"/>`).join("")}`;
+    case "garden":return `<path d="M165 77h822v199H165z" fill="#314a55" stroke="#698681" stroke-width="5"/><path d="M185 96h782v157H185z" fill="#293b4e"/>${city(247)}
+      <path d="M378 84v184m393-184v184M171 112h810m-810 109h810" stroke="#82918a" stroke-width="4"/>
+      ${[220,295,404,488,660,735,830,910].map((x,i)=>plant(x,245,.8+(i%3)*.19)).join("")}
+      <path d="M482 84v-28h162v28m-144-28v94m124-94v94" stroke="#b59786" stroke-width="3" fill="none"/>
+      ${plant(501,121,.62)}${plant(625,121,.62)}<path d="M137 269h878" stroke="#9e7e77" stroke-width="9"/>`;
+    case "surprise":return `<path d="M197 47h756v241H197z" fill="#312741" stroke="#9b718b" stroke-width="4"/>
+      <path d="M206 53h349q-26 113-135 174l-206 48zm739 0H597q28 113 133 174l207 48z" fill="#89556f" stroke="#b87790" stroke-width="3"/>
+      <path d="M254 58q8 112-17 197m132-197q-15 111-80 176m203-176q-20 106-100 163m505-163q-2 112 20 197M783 58q13 114 77 176M659 58q21 106 101 163" stroke="#ca8498" stroke-opacity=".48" fill="none" stroke-width="4"/>
+      ${gift(508,215,100,64,"#b97798")}${gift(597,239,92,41,"#766b9b")}${gift(461,243,58,38,"#779884")}${bunting(340,807,56)}
+      ${Array.from({length:15},(_,i)=>`<rect class="house-spark" style="--lag:-${i*.11}s" x="${456+i*17}" y="${125+i*29%80}" width="5" height="10" rx="1" fill="${i%2?"#d69b9a":"#e9c88c"}" transform="rotate(${i*19} ${456+i*17} ${125+i*29%80})"/>`).join("")}`;
+    case "patio":return `<path d="M156 54h839v237H156z" fill="#aa755a" stroke="#bb8a6c" stroke-width="5"/>
+      ${arch(254,80,118,204,"#ca9f58")}${arch(475,64,197,220,"#d6aa5d")}${arch(780,80,118,204,"#ca9f58")}
+      <path d="M95 289h962" stroke="#775865" stroke-width="6" stroke-dasharray="11 9"/>
+      ${plant(408,257,1.2)}${plant(733,258,1.05)}
+      <path d="M520 134h105m-105 44h105m-105 48h105" stroke="#f3cb80" fill="none" stroke-width="4"/><path d="M558 204h8m19 0h8" stroke="#574846" stroke-width="4"/>`;
+    case "penthouse":return `<path d="M94 54h964v222H94z" fill="#2d3854" stroke="#857f9e" stroke-width="6"/>
+      <circle cx="709" cy="99" r="38" fill="#d6c1b7"/><circle cx="729" cy="89" r="34" fill="#2d3854"/>
+      ${city(275)}<path d="M99 270h954M284 53v217m194-217v217m194-217v217m194-217v217" stroke="#8787a1" stroke-width="6"/><path d="m520 60-100 209m175-209-100 209m469-209-100 209" stroke="#d4d9e8" opacity=".18" stroke-width="9"/>
+      <path d="M498 233h156v55H498z" fill="#564e68" stroke="#34334d" stroke-width="4"/><path class="house-spark" d="M505 247h142" stroke="#b8e9df" stroke-width="4" stroke-dasharray="9 4"/>`;
+    default:return "";
+  }
+}
+function housePartyArt(scene,arrival){
+  const [wall,base,accent,trim]=scene.colors,name=scene.theme;
+  const shadows=["#ad7059","#83523f","#ba896d","#d79d79","#996458","#e0ad8a"];
+  const positions=arrival?[[226,334,.72],[349,345,.9],[802,340,.86],[919,329,.72]]:
+      [[153,349,.79],[257,335,.78],[360,349,1],[455,327,.8],[551,353,1],[650,331,.84],[742,350,.97],[856,334,.81],[962,349,1]];
+  const people=positions.map(([x,y,k],i)=>`<g transform="translate(${x} ${y}) scale(${k})">
+   <g class="house-person" style="--lag:-${(i%6)*.09}s;--sway:${i%2?-6:6}deg">
+   <ellipse cx="0" cy="29" rx="29" ry="6" fill="#252338" opacity=".6"/><path d="m-9 2-4 25m23-25 5 25" stroke="#2c2839" stroke-width="9" stroke-linecap="round"/>
+   <path class="house-arm" d="m-12-24-13 11-4-13m43 2 11 9 5-13" fill="none" stroke="${shadows[i%6]}" stroke-width="7" stroke-linecap="round"/>
+   <path d="M-13-25q14-8 27 0l3 27q-20 7-36 0z" fill="${[accent,"#566c77","#a76576","#697967",trim][(i+name.length)%5]}" stroke="#2d263b" stroke-width="2"/>
+   <path d="m-10-17 23 6" stroke="#fff5" stroke-width="2"/>
+   <path d="M-11-42q0-16 13-16 14 0 13 17-2 10-13 11-11-1-13-12Z" fill="${shadows[i%6]}" stroke="#302638" stroke-width="2"/>
+   <path d="M-11-42q-8-18 12-22 14 0 16 13l-10 0-5-6-6 7-7 0z" fill="${i%3?"#302638":"#624447"}"/>
+   <path d="M-3-42h.1m10 0h.1" stroke="#302638" stroke-width="2.3" stroke-linecap="round"/>
+   </g></g>`).join("");
+  return `<svg class="house-art" viewBox="0 0 1152 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs><linearGradient id="house-wall" x2="0" y2="1"><stop stop-color="${wall}"/><stop offset="1" stop-color="${base}"/></linearGradient>
+   <radialGradient id="house-light"><stop stop-color="${accent}" stop-opacity=".68"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+   <pattern id="house-floor" width="39" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h39v22H0z" fill="${base}"/><path d="M0 22h39M0 0v22m19-22v11" stroke="${trim}" stroke-opacity=".19" stroke-width="2"/></pattern></defs>
+   <rect width="1152" height="400" fill="url(#house-wall)"/>
+   ${houseArchitecture(name)}
+   <path d="M0 294h1152v106H0z" fill="url(#house-floor)"/>
+   <ellipse class="house-wash" cx="576" cy="286" rx="388" ry="110" fill="url(#house-light)"/>
+   <path d="M20 61Q288 104 575 62 884 99 1132 61" stroke="#322940" fill="none" stroke-width="2"/>
+   ${Array.from({length:20},(_,i)=>`<circle class="house-spark" style="--lag:-${i*.17}s" cx="${42+i*56}" cy="${65+20*Math.sin((i%10)*Math.PI/10)}" r="3.5" fill="${i%2?accent:trim}"/>`).join("")}
+   ${[74,1010].map(x=>`<g transform="translate(${x} 228)" stroke="#765f76" stroke-width="3"><rect width="66" height="85" rx="6" fill="#29263a"/><circle cx="33" cy="59" r="18" fill="#211d31"/><circle cx="33" cy="22" r="8" fill="#211d31"/></g>`).join("")}
+   ${people}</svg>`;
+}
+function houseHostCall(){
+  if(!gig||gig.phase!=="arrival"||!houseSceneFor(gig.venueId))return;
+  gig.askedHost=!gig.askedHost;
+  render(false);
+  $(gig.askedHost?"#houseGreeting":"#houseCall")?.focus({preventScroll:true});
+}
+function housePartyStage(title,v,arrival){
+  const scene=houseSceneFor(v.id),host=hostFor(v),mood=lajeMood(gig.phase,gig.groove);
+  return `<section class="clubscene house-scene" id="clubscene" data-house="${scene.theme}" data-mood="${mood}" data-paused="${gig.phase==="paused"}" style="--house-wall:${scene.colors[1]};--house-accent:${scene.colors[2]};--house-trim:${scene.colors[3]}">
+   ${housePartyArt(scene,arrival)}${title}
+   ${arrival?`<div class="house-entry-overlay"><div class="house-host-spot">
+    <button class="house-call" id="houseCall" onclick="houseHostCall()" aria-label="Chamar ${host.name}" aria-expanded="${!!gig.askedHost}">${npcArt(host.key,gig.askedHost?"up":"calm",{motif:scene.motif,busy:!gig.askedHost})}</button>
+    <span class="house-action">${gig.askedHost?host.name:scene.busy}</span></div>
+    ${gig.askedHost?`<div class="house-bubble" id="houseGreeting" tabindex="-1"><b>${host.name}</b><p>${scene.line}</p><p>${houseTasteHint(v)}</p><button class="btn alt" onclick="houseHostCall()">Valeu!</button></div>`:""}</div>`:
+    `<p class="house-reaction" id="gigReaction">${gig.reaction}</p><div class="house-live">${npcAvatar(host,"",lajeHostMood(),"houseLiveNpc")}<div><b>${host.name}</b><p id="hostLine">${gig.hostLine}</p></div></div>`}
+  </section>`;
+}
+function houseTasteHint(v){
+  const prefs=venuePreferences(v,S.seed),genres=Object.keys(GENRES).sort((a,b)=>prefs[b]-prefs[a]);
+  return `Pelo que ouvi por aqui, a turma gosta de ${GENRES[genres[0]].name} e ${GENRES[genres[1]].name}.`;
+}
+function renderHouseArrival(title,v){
+  const scene=houseSceneFor(v.id);
+  $("#app").innerHTML=`<section class="screen arrival-screen house-arrival">${housePartyStage(title,v,true)}
+   <section class="arrival-panel house-arrival-panel"><div><div class="genre house">Festa em casa · Meta ${v.difficulty}</div><p>${scene.hint} Chame ${scene.name} para conversar.</p></div>
+    <div class="row"><button class="btn pink" onclick="prepareDecks()">Assumir os toca-discos</button><button class="btn alt" onclick="cancelGig()">Voltar sem tocar</button></div>
+   </section></section>`;
+}
+
 /* ===== Festa da Laje: cena-mestra ===== */
 function lajeMood(phase,groove){
   if(phase==="silence")return "silent";
@@ -3199,7 +3403,8 @@ function renderMysteryArrival(title,v){
 function renderGig(){
   const v=gigVenue(),host=gig.practice?{name:"Retorno",color:"#27e8ff"}:hostFor(v);
   const featured=v.id==="house1",basement=v.id===PORAO_ID,sub=v.id===SUBVERSION_ID,round=v.id===ROUND_ID,beta=v.id===BETA_ID,knight=v.id===KNIGHT_ID,good=v.id===GOOD_ID,mystery=v.id===MYSTERY_ID;
-  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":sub?"Sessão 03 · Clube":round?"Sessão 04 · Na roda":beta?"Sessão 05 · Em teste":knight?"Sessão 06 · Último ato":good?"Sessão 07 · No ar":mystery?"Final · Os três selos":v.type==="house"?"Festa em casa":v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
+  const homeScene=houseSceneFor(v.id);
+  const sceneTop=`<div class="gig-title"><div class="genre ${featured?"house":"hardcore"}">${featured?"Sessão 01 · No terraço":basement?"Sessão 02 · Escada abaixo":sub?"Sessão 03 · Clube":round?"Sessão 04 · Na roda":beta?"Sessão 05 · Em teste":knight?"Sessão 06 · Último ato":good?"Sessão 07 · No ar":mystery?"Final · Os três selos":v.type==="house"?(homeScene?.tag||"Festa em casa"):v.type==="club"?"Clube":v.type==="practice"?"Loft":"Mystery Club"}</div><h2>${v.name}</h2></div>`;
   if(gig.phase==="arrival"){
     if(basement)return renderPoraoArrival(sceneTop,v);
     if(sub)return renderSubArrival(sceneTop,v);
@@ -3208,6 +3413,7 @@ function renderGig(){
     if(knight)return renderKnightArrival(sceneTop,v);
     if(good)return renderGoodArrival(sceneTop,v);
     if(mystery)return renderMysteryArrival(sceneTop,v);
+    if(homeScene)return renderHouseArrival(sceneTop,v);
     const known=Object.entries(v.known).sort((x,y)=>y[1]-x[1]);
     $("#app").innerHTML=`<section class="screen arrival-screen ${featured?"laje-arrival":""}">
      ${featured?lajeStage(sceneTop,true):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
@@ -3242,8 +3448,8 @@ function renderGig(){
       t?`<div class="track-timer" style="color:var(--cyan)" title="duração quando entrar">${fmtTime(t.duration)}</div>`:`<div class="track-timer" style="color:#665">--:--</div>`}
     </article>`;
   };
-  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":mystery?"mystery-gig":""}">
-   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):sub?subStage(sceneTop,false):round?roundStage(sceneTop,false):beta?betaStage(sceneTop,false):knight?knightStage(sceneTop,false):good?goodStage(sceneTop,false):mystery?mysteryStage(sceneTop,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
+  $("#app").innerHTML=`<section class="screen gig-screen ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":mystery?"mystery-gig":homeScene?"house-gig":""}">
+   ${featured?lajeStage(sceneTop,false):basement?poraoStage(sceneTop,false):sub?subStage(sceneTop,false):round?roundStage(sceneTop,false):beta?betaStage(sceneTop,false):knight?knightStage(sceneTop,false):good?goodStage(sceneTop,false):mystery?mysteryStage(sceneTop,false):homeScene?housePartyStage(sceneTop,v,false):`<section class="clubscene" id="clubscene"><div class="ledwall"></div>${sceneTop}
      <div class="gig-reaction"><div class="reaction" id="gigReaction">${gig.reaction}</div><p id="gigDetail">${gig.detail}</p></div>
      <div class="eqwall">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i%9)*-.07}s;animation-duration:${.32+(i%6)*.06}s;opacity:${.35+gig.groove/160}"></i>`).join("")}</div>
      <div class="smoke" style="left:2%;bottom:70px"></div><div class="smoke" style="right:2%;bottom:100px;animation-delay:-4s"></div>
@@ -3269,6 +3475,7 @@ function renderGig(){
          <button class="btn alt" onclick="toggleSound()" title="som">${AudioBox.muted?"🔇":"🔊"}</button></div>`:""}
        ${gig.phase==="silence"?`<p class="small" style="color:var(--pink);margin:0"><b>${gig.practice?"Fim da faixa.":"Vaia no silêncio!"}</b> Escolha outro disco.</p>`:""}
        ${gig.practice?`<button class="btn alt" onclick="endPractice()">Sair do ensaio</button>`:
+       homeScene&&gig.phase==="ready"?`<button class="btn alt" onclick="cancelGig()">Voltar sem tocar</button>`:
        `<button class="btn cyan" ${S.boosts>0&&!gig.boostUsed&&gig.phase!=="ready"?"":"disabled"} onclick="useBoost()">⚡ Boost (${S.boosts})</button>`}
        ${next&&gig.phase!=="ready"?`<button class="btn alt" onclick="removeNext()">Tirar o próximo</button>`:""}
      </article>${deckPanel(1)}</div>
@@ -3528,6 +3735,13 @@ function updateGigDom(remaining){
   if(v.id===SUBVERSION_ID||v.id===ROUND_ID||v.id===BETA_ID||v.id===KNIGHT_ID||v.id===GOOD_ID||v.id===MYSTERY_ID){
     const scene=$("#clubscene"),mood=lajeMood(gig.phase,gig.groove);
     if(scene&&scene.dataset.mood!==mood)scene.dataset.mood=mood;
+  }
+  if(houseSceneFor(v.id)){
+    const stage=$("#clubscene"),mood=lajeMood(gig.phase,gig.groove),face=$("#houseLiveNpc"),hostMood=lajeHostMood();
+    if(stage&&stage.dataset.mood!==mood)stage.dataset.mood=mood;
+    if(face&&face.dataset.mood!==hostMood){
+      face.dataset.mood=hostMood;face.innerHTML=npcArt(hostFor(v).key,hostMood);
+    }
   }
   const hint=$("#mixTiming"),action=$("#mixAction");
   if(hint){const msg=mixTimingLabel();if(hint.textContent!==msg)hint.textContent=msg;}

@@ -1200,21 +1200,56 @@
   .mix-primary:not(:disabled):hover{background:#f5c699}
   .mix-primary.mix-window:not(:disabled){outline:0;background:#b9e3bf;border-color:#cfead5;color:#1f3327}
   .mix-layout #mixTiming{min-height:0;color:var(--mix-muted);font-size:10px;line-height:1.15}
-  .mix-crate{min-width:0;background:#191625;border:1px solid var(--mix-edge);border-radius:7px}
-  .mix-crate-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:4px 8px;background:none;border:0;color:#f5e0cc;text-align:left;min-height:24px;font-size:12px}
-  .mix-crate-toggle span{color:var(--mix-muted);font-size:10px;font-weight:500;margin-left:4px}
-  .mix-crate-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:1px 5px 5px;overflow-y:auto;max-height:92px;overscroll-behavior:contain;scrollbar-width:thin}
-  .mix-crate-grid[hidden]{display:none}
-  .mix-layout .mix-disc{min-width:0;padding:4px 6px;border:1px solid #554966;border-left:3px solid var(--disc-color);border-radius:5px;
-    background:#262137;color:#fff0e6;box-shadow:none;transform:none;font-size:11px;line-height:1.18;opacity:1}
-  .mix-disc strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mix-disc-info{display:block;font-size:9px;color:#d9c9dd;margin-top:2px;line-height:1.2}
-  .mix-disc-info b,.mix-disc-info em{display:inline;color:#eadfc9;font-size:9px;font-weight:650;font-style:normal;white-space:nowrap}
-  .mix-layout .mix-disc.current{background:#2b3d37;border-color:#92bf9f;outline:none}
-  .mix-layout .mix-disc.next{background:#2b354e;border-color:#a3b8e3}
-  .mix-layout .mix-disc.played:not(:hover){background:#211d2c;color:#e1cfdf}
-  .mix-disc .mix-fav{display:none}.mix-disc.good-favorite .mix-fav{display:inline}
-  .mix-layout :is(.mix-btn,.mix-clear,.mix-fader,.mix-disc,.mix-crate-toggle,select):focus-visible{outline:2px solid #fbce97;outline-offset:-2px}
+  /* Gaveta de vinis: trilho físico abaixo da cabine, sem cobrir a pista. */
+  .mix-crate{--sleeve:74px;--rail-card:107px;min-width:0;margin:-6px 5px 0;padding:2px 6px 0;
+    border:1px solid #5b4b64;border-top:0;border-radius:0 0 9px 9px;background:#17131f;box-shadow:0 3px #0a0810}
+  .mix-crate-toggle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;width:100%;min-height:30px;
+    padding:3px 8px;border:0;border-radius:4px;background:linear-gradient(#35303d,#282331);color:#f3dece;font:800 10px/1.1 system-ui}
+  .mix-crate-toggle>span:first-child{justify-self:start;display:flex;align-items:center;gap:5px;letter-spacing:.1em;text-transform:uppercase}
+  .mix-crate-toggle small{font:650 9px/1 system-ui;color:#cabbd0;letter-spacing:0;text-transform:none}
+  .crate-grip{width:60px;height:6px;border-radius:5px;background:#13101a;box-shadow:inset 0 2px #08070c,0 1px #796981}
+  .mix-crate-toggle .crate-action{justify-self:end;display:flex;align-items:center;gap:4px;color:#e0c7b9;white-space:nowrap}
+  .crate-action svg,.mix-crate-toggle>span:first-child svg{width:13px;height:13px;flex:none}
+  .crate-action svg{transition:transform .24s ease}
+  .mix-crate[data-open="true"] .crate-action svg{transform:rotate(180deg)}
+  .mix-drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.24,.8,.32,1)}
+  .mix-crate[data-open="true"] .mix-drawer{grid-template-rows:1fr}
+  .mix-drawer-clip{min-height:0;overflow:hidden}
+  .mix-drawer-body{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;padding:3px 2px 2px;
+    background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px),linear-gradient(#0e0c16,#252030);
+    opacity:0;transform:translateY(-9px);transition:opacity .18s,transform .28s}
+  .mix-crate[data-open="true"] .mix-drawer-body{opacity:1;transform:translateY(0)}
+  .mix-crate-rail{min-width:0;display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:4px 3px 4px;
+    scroll-snap-type:x proximity;scroll-padding-inline:3px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#76647f #18131f}
+  .mix-drawer-nav{width:26px;height:35px;padding:0;display:grid;place-items:center;border:1px solid #675772;border-radius:4px;
+    color:#f3d9be;background:linear-gradient(#3d3448,#252032)}
+  .mix-drawer-nav svg{width:15px;height:15px}
+  .mix-drawer-nav:not(:disabled):hover{background:#50405b}
+  .mix-drawer-nav:disabled{opacity:.28;cursor:default}
+  .mix-layout .mix-disc{--pull:6px;flex:0 0 var(--rail-card);min-width:0;display:grid;grid-template-rows:auto auto auto auto;align-content:start;gap:1px;
+    scroll-snap-align:start;text-align:left;border:1px solid transparent;border-radius:5px;padding:2px 4px 3px;color:#fff0e6;
+    background:transparent;box-shadow:none;transform:none;opacity:1;line-height:1.1}
+  .mix-layout .mix-disc:hover,.mix-layout .mix-disc:focus-visible{--pull:16px;background:#30273c;border-color:#66536e}
+  .mix-layout .mix-disc.current{--pull:16px;background:#28332e;border-color:#81a993;outline:none}
+  .mix-layout .mix-disc.next{--pull:19px;background:#272f43;border-color:#8cadd3}
+  .mix-disc-visual{position:relative;isolation:isolate;width:calc(var(--sleeve) + 19px);height:var(--sleeve);margin:auto auto 2px}
+  .mix-disc-cover{position:absolute;inset:0 auto 0 0;width:var(--sleeve);display:block;border:1px solid #d1abc087;border-radius:3px;box-shadow:2px 2px 6px #050409c9;overflow:hidden}
+  .mix-disc-cover svg{display:block;width:100%;height:100%}
+  .mix-disc-vinyl{display:grid;place-items:center;position:absolute;top:4%;left:4%;width:var(--sleeve);height:92%;border-radius:50%;
+    background:conic-gradient(from 15deg,#15121a,#83718b 15%,#18151e 30%,#18151e 50%,#65576f 67%,#18151d 84%,#15121a);border:1px solid #786980;
+    transform:translateX(var(--pull));transition:transform .25s cubic-bezier(.2,.85,.35,1);box-shadow:2px 2px 3px #06050b}
+  .mix-disc-vinyl::before{content:"";position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2px,#0005 2px 3px)}
+  .mix-disc-vinyl::after{content:"";width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#110c14 0 8%,transparent 13%),var(--disc-color)}
+  .mix-disc strong,.mix-disc-info,.mix-disc-status{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mix-disc strong{font-size:10px}
+  .mix-disc-info{font-size:8px;color:#e2d4e7}
+  .mix-disc-status{min-height:11px;font:800 8px/1.2 system-ui;color:var(--disc-color)}
+  .mix-disc.played .mix-disc-status{color:#c4acce}
+  .mix-layout :is(.mix-btn,.mix-clear,.mix-fader,.mix-disc,.mix-crate-toggle,.mix-drawer-nav,select):focus-visible{outline:2px solid #fbce97;outline-offset:-2px}
+  @media(min-width:781px) and (max-height:650px){.mix-crate{--sleeve:57px;--rail-card:100px}}
+  @media(max-width:420px){.mix-crate{--sleeve:69px;--rail-card:100px;margin-inline:2px;padding-inline:3px}.mix-drawer-nav{width:24px}}
+  @media(max-width:350px){.mix-crate{--sleeve:57px;--rail-card:88px}.crate-grip{width:36px}}
+  @media(prefers-reduced-motion:reduce){.mix-drawer,.mix-drawer-body,.mix-disc-vinyl,.crate-action svg{transition:none}}
   @media(max-width:780px){
     .gig-screen.mix-layout,.gig-screen.mix-layout.practice-screen{padding-top:5px;gap:5px}
     /* No retrato, não esticar a moldura muito além da arte panorâmica. */
@@ -1253,9 +1288,8 @@
     .mix-desk-foot .mix-btn{font-size:10px;min-height:29px}
     .mix-mixer-controls .mix-icon{min-height:33px}
     .mix-layout #mixTiming{font-size:9px}
-    .mix-crate-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:clamp(85px,calc(100dvh - 455px),195px)}
   }
-  @media(max-width:350px){.mix-crate-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:72px}.mix-platter{width:52px}}
+  @media(max-width:350px){.mix-platter{width:52px}}
   @media(prefers-reduced-motion:reduce){.mix-record.is-spinning{animation:none}.mix-meter i,.mix-needle{transition:none}}
 
 </style>
@@ -3610,11 +3644,91 @@ function consoleCrateTracks(tracks,genres){
 }
 function toggleGigCrate(button){
   if(!gig)return;
-  const panel=$("#gig-crate");
   gig.crateClosed=!gig.crateClosed;
-  panel.hidden=gig.crateClosed;
-  button.setAttribute("aria-expanded",String(!gig.crateClosed));
-  $("#crate-toggle-state").textContent=gig.crateClosed?"Abrir discos":"Recolher";
+  const crate=button.closest(".mix-crate"),open=!gig.crateClosed;
+  crate.dataset.open=String(open);
+  crate.querySelector(".mix-drawer").inert=!open;
+  button.setAttribute("aria-expanded",String(open));
+  $("#crate-toggle-state").textContent=open?"Recolher":"Abrir gaveta";
+  if(!open&&crate.querySelector(".mix-drawer").contains(document.activeElement))button.focus({preventScroll:true});
+  updateCrateArrows();
+}
+function updateCrateArrows(){
+  const rail=$("#gig-crate-rail");
+  if(!rail)return;
+  $("#crate-back").disabled=rail.scrollLeft<2;
+  $("#crate-next").disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+}
+function scrollGigCrate(direction){
+  const rail=$("#gig-crate-rail"),card=rail?.firstElementChild;
+  if(!card)return;
+  const step=card.offsetWidth+5,count=Math.max(1,Math.floor(rail.clientWidth/step)-1);
+  rail.scrollBy({left:direction*step*count,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+}
+window.addEventListener("resize",updateCrateArrows);
+function gigCrateIcon(kind){
+  const path={record:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",down:"m6 9 6 6 6-6",back:"m14 6-6 6 6 6",next:"m10 6 6 6-6 6"}[kind];
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+}
+function recordSleeve(t){
+  const [ink,shade,light,imprint]={
+    house:["#442839","#b97360","#ffce91","PULSO"],
+    trance:["#142744","#3b85aa","#b2f3e9","ÓRBITA"],
+    dnb:["#1d3027","#62975d","#e0efaa","FREQUÊNCIA"],
+    hardcore:["#381b2c","#b74567","#ffd0bc","RUÍDO"]
+  }[t.genre];
+  const n=Number(t.id.match(/\d+$/)[0]),x=18+(n*17)%57,y=25+(n*13)%35,a=12+n%15;
+  const art={
+    house:()=>`<circle cx="${x}" cy="${y}" r="${a}" fill="${light}"/><path d="M0 66L20 ${42+n%14}l18 11 13-5 21 16 28-18v54H0Z" fill="${shade}"/><path d="M0 74l24-8 31 4 21-10 24 7v33H0Z" fill="${ink}"/><path d="M5 77h87m-82 6h72" stroke="${light}" opacity=".43" stroke-width="1"/>`,
+    trance:()=>`<g transform="rotate(${n*19} 50 45)" fill="none" stroke="${light}"><ellipse cx="50" cy="45" rx="41" ry="${a}" opacity=".65"/><ellipse cx="50" cy="45" rx="31" ry="${a+7}" opacity=".4"/><ellipse cx="50" cy="45" rx="22" ry="${a+13}"/></g><circle cx="50" cy="45" r="${7+n%8}" fill="${shade}" stroke="${light}"/><circle cx="${x}" cy="${y}" r="2.5" fill="${light}"/>`,
+    dnb:()=>`<g transform="rotate(-12 50 50)">${Array.from({length:11},(_,i)=>{const h=8+((i+1)*(n*9+7))%51;return `<rect x="${9+i*8}" y="${61-h}" width="5" height="${h}" fill="${i%3?shade:light}"/>`}).join("")}</g><path d="M3 67h94m-94 5h94" stroke="${light}" opacity=".55" stroke-dasharray="1 3"/>`,
+    hardcore:()=>`<path d="M-6 55 33 14l17 17L85-5l18 17-34 40 18 16-21 22-19-17-18 15Z" fill="${shade}" transform="rotate(${n*11} 50 45)"/><path d="m9 65 ${x} -45-8 38 19-15-30 35 3-22Z" fill="${light}"/><path d="M0 ${y}H100" stroke="${light}" opacity=".65" stroke-dasharray="2 7"/>`
+  }[t.genre]();
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" fill="${ink}"/><path d="M0 2h100v5H0Z" fill="${shade}"/>${art}
+    <rect x="0" y="77" width="100" height="23" fill="${ink}" opacity=".94"/>
+    <text x="7" y="89" fill="${light}" font-size="8" font-weight="900" letter-spacing="1" font-family="system-ui">${imprint}</text>
+    <text x="93" y="89" text-anchor="end" fill="${light}" font-size="8" font-family="monospace">${String(n).padStart(2,"0")}</text>
+    <path d="M7 94h85" stroke="${light}" opacity=".36"/></svg>`;
+}
+function crateRecordState(t){
+  const [role,tag]=consoleTrackRole(t.id,gig.currentId,gig.nextId,gig.played,gig.phase);
+  const held=gig.venueId===KNIGHT_ID&&gig.knightState==="held"&&gig.knightReserve===t.id;
+  const favorite=gig.venueId===GOOD_ID&&!gig.goodBis.used&&gig.goodBis.favorite===t.id;
+  const status=[tag,held?"★ Reserva":"",favorite?"★ Favorita":""].filter(Boolean).join(" · ");
+  const description=[t.name,GENRES[t.genre].name,"Energia "+t.energy,status].filter(Boolean).join(" · ");
+  return {role,status,description,active:role==="current"||role==="next"};
+}
+function gigCrateDeck(){
+  const open=!gig.crateClosed;
+  return `<section class="mix-crate" aria-label="Maleta de vinis" data-open="${open}">
+    <button type="button" class="mix-crate-toggle" id="mix-crate-toggle" aria-expanded="${open}" aria-controls="gig-crate" onclick="toggleGigCrate(this)">
+      <span>${gigCrateIcon("record")} Vinis <small>${S.pack.length} discos</small></span><i class="crate-grip" aria-hidden="true"></i>
+      <span class="crate-action"><span id="crate-toggle-state">${open?"Recolher":"Abrir gaveta"}</span>${gigCrateIcon("down")}</span>
+    </button>
+    <div class="mix-drawer" id="gig-crate" ${open?"":"inert"} onkeydown="if(event.key==='Escape'){event.preventDefault();toggleGigCrate(document.getElementById('mix-crate-toggle'));}">
+      <div class="mix-drawer-clip"><div class="mix-drawer-body">
+        <button type="button" class="mix-drawer-nav" id="crate-back" aria-label="Ver discos anteriores" onclick="scrollGigCrate(-1)" disabled>${gigCrateIcon("back")}</button>
+        <div class="mix-crate-rail" id="gig-crate-rail" onscroll="updateCrateArrows()">${consoleCrateTracks(S.pack.map(trackById),GENRES).map(t=>{
+          const {role,status,description,active}=crateRecordState(t);
+          return `<button type="button" class="mix-disc ${role}" data-disc="${t.id}" style="--disc-color:${trackTint(t.genre)}"
+            aria-pressed="${active}" aria-label="${esc(description)}" title="${esc(description)}" onclick="queueTrack('${t.id}')">
+            <span class="mix-disc-visual" aria-hidden="true"><i class="mix-disc-vinyl"></i><span class="mix-disc-cover">${recordSleeve(t)}</span></span>
+            <strong>${esc(t.name)}</strong><span class="mix-disc-info">${GENRES[t.genre].name} · E${t.energy}</span><span class="mix-disc-status">${status}</span>
+          </button>`;
+        }).join("")}</div>
+        <button type="button" class="mix-drawer-nav" id="crate-next" aria-label="Ver mais discos" onclick="scrollGigCrate(1)">${gigCrateIcon("next")}</button>
+      </div></div>
+    </div></section>`;
+}
+function refreshGigCrate(){
+  // Só os estados mudam durante o set; preserve o trilho, o foco e a arte das capas.
+  document.querySelectorAll("#gig-crate-rail [data-disc]").forEach(button=>{
+    const {role,status,description,active}=crateRecordState(trackById(button.dataset.disc));
+    const attrs={class:("mix-disc "+role).trim(),"aria-pressed":String(active),"aria-label":description,title:description};
+    for(const [key,value] of Object.entries(attrs))if(button.getAttribute(key)!==value)button.setAttribute(key,value);
+    const caption=button.querySelector(".mix-disc-status");
+    if(caption.textContent!==status)caption.textContent=status;
+  });
 }
 function mixFaderPosition(clientX,left,width){
   return width>0?Math.min(1,Math.max(0,(clientX-left)/width)):0.5;
@@ -3776,10 +3890,11 @@ function refreshGigView(markup,v){
   if(kicker.textContent!==label)kicker.textContent=label;
   updateDeskMeter("party",gig.party,v.difficulty);
   updateDeskMeter("groove",gig.groove);
-  for(const selector of [".mix-signals",".mix-rig",".mix-desk-foot",".mix-crate"]){
+  for(const selector of [".mix-signals",".mix-rig",".mix-desk-foot"]){
     const before=current.querySelector(selector),after=next.querySelector(selector);
     if(!before.isEqualNode(after))before.replaceWith(after);
   }
+  refreshGigCrate();
 }
 function renderGig(){
   const v=gigVenue(),host=gig.practice?{name:"Retorno",color:"#27e8ff"}:hostFor(v);
@@ -3817,7 +3932,6 @@ function renderGig(){
   const phase=gig.phase,playing=phase==="playing",ready=phase==="ready";
   const previousFocus=document.activeElement;
   const focused=previousFocus?.matches(".mix-layout :focus-visible")?{disc:previousFocus.dataset.disc,id:previousFocus.id}:null;
-  const crateScroll=$("#gig-crate")?.scrollTop??0;
   const markup=`<section class="screen gig-screen mix-layout ${gig.practice?"practice-screen":featured?"laje-gig":basement?"porao-gig":sub?"sub-gig":round?"round-gig":beta?"beta-gig":knight?"knight-gig":good?"good-gig":mystery?"mystery-gig":homeScene?"house-gig":""}" data-phase="${phase}" data-room="${v.id}">
    <header class="mix-heading" id="mix-heading"><div class="mix-heading-copy"><div class="mix-kicker">${gig.practice?"Loft · DJ Nights":`Ao vivo · Faixa ${trackNo}/6`}</div><h2>${v.name}</h2></div>
     ${gig.practice?"":`<div class="mix-meters" role="group" aria-label="Medidores da pista">
@@ -3842,23 +3956,12 @@ function renderGig(){
      <span id="mixTiming" class="mix-timing">${ready?"Escolha a abertura e deixe outro disco na fila.":phase==="silence"?"Escolha um disco na maleta para voltar.":mixTimingLabel()}</span>
     </div>
    </section>
-   <section class="mix-crate" aria-label="Maleta">
-    <button class="mix-crate-toggle" id="mix-crate-toggle" aria-expanded="${!gig.crateClosed}" aria-controls="gig-crate" onclick="toggleGigCrate(this)">
-      <b>Maleta <span>${S.pack.length} discos</span></b><span id="crate-toggle-state">${gig.crateClosed?"Abrir discos":"Recolher"}</span>
-    </button>
-    <div class="mix-crate-grid" id="gig-crate" ${gig.crateClosed?"hidden":""}>${consoleCrateTracks(S.pack.map(trackById),GENRES).map(t=>{
-      const [role,tag]=consoleTrackRole(t.id,gig.currentId,gig.nextId,gig.played,phase);
-      const held=knight&&gig.knightState==="held"&&gig.knightReserve===t.id, favorite=good&&!gig.goodBis.used&&gig.goodBis.favorite===t.id;
-      return `<button class="crate-track mix-disc ${role} ${held?"knight-held":""} ${favorite?"good-favorite":""}" data-disc="${t.id}" style="--disc-color:${trackTint(t.genre)}" aria-pressed="${role==="current"||role==="next"}" title="${t.name} · Força ${powerLetter(t)} · ${fmtTime(t.duration)}" onclick="queueTrack('${t.id}')">
-       <strong>${t.name}</strong><span class="mix-disc-info">${GENRES[t.genre].name} · Energia ${t.energy}${tag?` · <b>${tag}</b>`:""}${held?' <em>★ Reserva</em>':""}<em class="mix-fav">★ Favorita</em></span>
-      </button>`;
-    }).join("")}</div>
-   </section>
+   ${gigCrateDeck()}
   </section>`;
   refreshGigView(markup,v);
   bindMixFader();
   if(playing)updateGigDom((gig.endsAt-performance.now())/1000);
-  $("#gig-crate").scrollTop=crateScroll;
+  updateCrateArrows();
   if(focused){const el=focused.disc?document.querySelector(`[data-disc="${focused.disc}"]`):focused.id?document.getElementById(focused.id):null;el?.focus({preventScroll:true});}
 }
 function prepareDecks(){gig.phase="ready";render(false)}
@@ -4023,7 +4126,7 @@ function tickGig(){
           if(cue){cue.dataset.ready=goodReady(bis);cue.dataset.hit=bis.used;cue.innerHTML=goodCue();}
           if(hit&&stage)stage.dataset.bis="true";
           if(hit&&npc)npc.innerHTML=npcArt("alice","up");
-          document.querySelectorAll(".crate-track").forEach(el=>el.classList.toggle("good-favorite",!bis.used&&el.dataset.disc===bis.favorite));
+          if(hit||newFavorite)refreshGigCrate();
           if(label)label.textContent=gig.reaction;
           if(line)line.textContent=gig.hostLine;
         }else if(v.id===KNIGHT_ID){

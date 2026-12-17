@@ -4,7 +4,7 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 ## Estrutura inspirada no original
 - **Imersão em tela cheia**: cada lugar é uma tela única e focada, sem página rolando por trás — no mapa só o mapa (com a ficha do lugar ao lado ou abaixo da cidade), no loft só o loft, na festa só a festa. HUD mínima em pílulas no topo e navegação em dock inferior; a dock não aparece no mapa nem durante o set. Loja, maleta e lista de festas rolam apenas dentro da própria tela.
-- **Festa numa tela só**: plateia animada, host, groove/party meter, os dois toca-discos com mixer e a maleta cabem juntos na viewport, sem rolagem — a cena da pista absorve o espaço que sobra e os decks encolhem em janelas baixas.
+- **Pista em destaque**: a arte e a plateia ficam livres, com reações, medidores e objetivos fora da ilustração. A cabine mantém **Tocando** e **Próximo** em posições fixas, mesmo quando o deck A e o B se alternam. A maleta pode ser recolhida e agrupa os discos por gênero e energia, sem rolagem lateral.
 - **Mapa da cidade** clicável: loft, 4 lojas, 10 festas em casa, 10 clubes e o Mystery Club escondido. O trajeto pontilhado usa as ruas e as duas pontes; entre no loft para acessar a maleta e descansar.
 - **Dia/noite**: de manhã as lojas abrem; à noite, festas e clubes. Dormir avança o dia e restaura a energia.
 - **Vendedores** com nome, rosto e falas próprias em cada loja (House, Trance, Drum 'n' Bass e Hardcore): comentam previews e compras, dão dicas e vendem boost de pista.

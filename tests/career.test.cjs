@@ -3,7 +3,7 @@ const src=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'
 const cut=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 const {careerPlan,venuePayout,newState}=vm.runInNewContext(
  'const GENRES={house:{},trance:{},dnb:{},hardcore:{}};'+cut('const WEEK=','const SELLERS=')+
- cut('function rng(','let S=null;')+cut('const CLUBS_FOR_INVITE=','function priceOf(')+
+ cut('function rng(','/* A carreira nunca importa')+cut('const CLUBS_FOR_INVITE=','function priceOf(')+
  '\n({careerPlan,venuePayout,newState})');
 const packed=()=>Object.assign(newState('DJ Teste'),{pack:['house1','trance1','dnb1'],owned:['house1','trance1','dnb1']});
 const club=(s,n)=>s.venues.find(v=>v.id==='club'+n);

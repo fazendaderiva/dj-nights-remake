@@ -35,3 +35,10 @@ Recriação jogável, em um único `index.html`, do clássico Flash de 2000.
 
 ## Como jogar
 Abra `index.html` no navegador.
+
+### Levar a carreira para outra pasta ou versão
+1. Onde sua carreira aparece, entre no **Loft → Backup da carreira → Baixar backup da carreira**. Guarde o arquivo JSON.
+2. Em outra cópia do jogo, escolha **Restaurar carreira** na abertura, ou use **Backup da carreira** no loft.
+3. Selecione o JSON, confira o resumo e confirme. Se já existir uma carreira nessa cópia, baixe o backup dela antes de substituí-la.
+
+Não precisa de conta, servidor ou conexão. Abrir um ZIP extraído em outra pasta pode mostrar só a tela inicial, pois o navegador pode guardar o progresso em separado para cada caminho. Se a cópia antiga não tiver a opção de backup, guarde uma cópia do HTML antigo e coloque o HTML novo no caminho exato onde abriu o jogo antes. Abra no mesmo navegador e perfil e, **se a carreira aparecer**, exporte o JSON. Mover para outra pasta por si só não transfere o progresso.

@@ -92,7 +92,7 @@
   .btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,#fff6,transparent);transform:skewX(-20deg);transition:left .45s}
   .btn:hover:after{left:130%}
   #app>*{animation:viewIn .45s cubic-bezier(.2,.9,.25,1.15) both}
-  #app>.mix-layout{animation:none}
+  #app>:is(.mix-layout,.counter-shop){animation:none}
   @keyframes viewIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
   .stage{min-height:460px;border-radius:14px}
   .scene{position:absolute;inset:0;overflow:hidden}
@@ -484,11 +484,54 @@
   @media(prefers-reduced-motion:reduce){.groove-player em{animation:none!important}}
 
 
-  .groove-catalog .card{background:#2d2735;border-color:#796172;border-radius:6px}
-  .groove-catalog .sleeve.house{background:radial-gradient(circle at 68% 26%,#e3ad79 0 14%,transparent 14.5%),linear-gradient(145deg,#8f5d5b 0 44%,#554557 45% 67%,#3d364b 68%);border-color:#b0877d}
-  .groove-catalog .card:nth-child(3n+2) .sleeve.house{background:radial-gradient(circle at 66% 27%,#e0c48c 0 14%,transparent 14.5%),linear-gradient(145deg,#58796f 0 44%,#3f5b61 45% 67%,#303b4f 68%)}
-  .groove-catalog .card:nth-child(3n) .sleeve.house{background:radial-gradient(circle at 66% 27%,#dc9b79 0 14%,transparent 14.5%),linear-gradient(145deg,#8b586a 0 44%,#663e58 45% 67%,#49374a 68%)}
-  .groove-catalog .sleeve-title{color:#ffe4b9;text-shadow:2px 2px #2b2334}
+  /* Catálogo: frente das capas como em uma prateleira, com ficha separada. */
+  .shop-wall-edition>svg{width:100px;height:100px}
+  .shop-record-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .shop-record-card{min-width:0;display:grid;grid-template-rows:auto 1fr;overflow:hidden;
+    border:1px solid color-mix(in srgb,var(--counter-accent),#2c2534 64%);border-radius:7px;
+    background:linear-gradient(#2d2637,#211b2a);box-shadow:0 3px #15101c}
+  .shop-record-card[data-playing="true"]{border-color:var(--counter-accent)}
+  .shop-record-ledge{display:grid;place-items:center;padding:10px 8px 6px;position:relative;
+    background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 5px),radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--counter-accent),#32283a 72%),#211b2b 84%);
+    border-bottom:3px solid color-mix(in srgb,var(--counter-accent),#39283b 52%)}
+  .shop-record-visual{--shop-cover-size:clamp(84px,10.8vw,142px);--shop-pull:21%;position:relative;isolation:isolate;display:block;width:calc(var(--shop-cover-size)*1.24);height:var(--shop-cover-size)}
+  .shop-record-card:hover .shop-record-visual,.shop-record-card:focus-within .shop-record-visual,.shop-record-visual[data-playing="true"]{--shop-pull:32%}
+  .shop-record-cover{position:absolute;display:block;inset:0 auto 0 0;width:var(--shop-cover-size);height:100%;overflow:hidden;
+    border:1px solid #d9bbac8c;border-radius:4px;box-shadow:3px 3px 6px #0a0710d4}
+  .shop-record-cover svg{width:100%;height:100%;display:block}
+  .shop-record-vinyl{position:absolute;top:5%;left:1%;width:var(--shop-cover-size);height:90%;aspect-ratio:1;
+    border-radius:50%;border:1px solid #77667c;box-shadow:3px 3px 5px #050409;
+    transform:translateX(var(--shop-pull));transition:transform .25s ease-out;background:#100d16}
+  .shop-record-vinyl i{display:grid;place-items:center;position:absolute;inset:0;border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 2px,#0005 2px 3px),conic-gradient(from 15deg,#15121a,#7b6a84 15%,#18151e 30%,#18151e 53%,#6c5879 69%,#18151d 85%,#15121a)}
+  .shop-record-vinyl i::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#120d17 0 8%,transparent 12%),var(--shop-label)}
+  .shop-record-visual[data-playing="true"] .shop-record-vinyl i{animation:spin 1.8s linear infinite}
+  .shop-record-meta{display:grid;gap:5px;padding:8px 9px 9px;min-width:0}
+  .shop-record-meta h4{font:800 15px/1.13 system-ui;color:#fff0db;margin:0;overflow-wrap:anywhere}
+  .shop-record-code{color:var(--counter-accent);font:800 9px/1.25 system-ui;letter-spacing:.075em;text-transform:uppercase}
+  .shop-record-spec{color:#e2d1e3;font:500 10px/1.24 system-ui}
+  .shop-record-stats{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font:700 9px/1.15 system-ui;color:#e8d9e9}
+  .shop-record-stats span{display:block;min-width:0}
+  .shop-record-stats i{display:block;width:100%;height:3px;margin-top:2px;border-radius:2px;background:linear-gradient(to right,var(--counter-accent) var(--fill),#4b3e54 var(--fill))}
+  .shop-record-flag{font:750 9px/1.25 system-ui;color:#f5d6a1}
+  .shop-record-actions{display:flex;flex-wrap:wrap;align-content:end;align-items:center;justify-content:space-between;gap:4px;margin-top:2px}
+  .shop-record-actions .btn{min-height:31px;font:800 11px/1 system-ui;padding:4px 8px;border:1px solid #857188;border-radius:4px;box-shadow:0 2px #100b18;letter-spacing:0;text-transform:none}
+  .shop-record-actions .btn:not(.alt){background:var(--counter-accent);color:#241922;border-color:color-mix(in srgb,var(--counter-accent),#fff 30%)}
+  .shop-record-actions .btn.alt{display:inline-flex;align-items:center;gap:5px;background:#383044;color:#fbe9d7}
+  .shop-record-actions .btn.alt::before{content:"";width:7px;height:8px;background:var(--counter-accent);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .shop-record-card[data-playing="true"] .shop-record-actions .btn.alt::before{height:7px;clip-path:none}
+  .shop-record-actions .btn:focus-visible{outline:2px solid #ffe5b4;outline-offset:2px}
+  .shop-record-status{font:750 10px/1.25 system-ui;color:#b9e1bd}
+  .shop-pick-main{display:flex;gap:10px;align-items:center;min-width:0}
+  .shop-pick-main .shop-record-visual{--shop-cover-size:47px;flex:none}
+  @media(max-width:940px){.shop-record-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:600px){
+    .shop-record-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .shop-record-meta{padding-inline:6px}
+    .shop-record-meta h4{font-size:13px}
+    .shop-record-actions .btn{padding-inline:5px}
+  }
+  @media(prefers-reduced-motion:reduce){.shop-record-vinyl{transition:none}.shop-record-visual[data-playing="true"] .shop-record-vinyl i{animation:none}}
 
   .counter-shop .groove-kicker{color:var(--counter-accent,#e0a676)}
   .counter-scene .groove-actor{pointer-events:auto;z-index:2;cursor:pointer;border:0;border-radius:8px;background:transparent;padding:0}
@@ -2402,18 +2445,38 @@ function grooveBuy(id){
   if(!S||S.phase!=="day"||S.view!=="shop"||t?.genre!==S.shopGenre||S.owned.includes(id)||priceOf(t)>S.cash)return;
   buy(id);
 }
-function grooveRoom(seller,day,playing,voice){
+function shopRecordVisual(t){
+  return `<span class="shop-record-visual" aria-hidden="true" data-playing="${previewId===t.id}" style="--shop-label:${trackTint(t.genre)}">
+    <span class="shop-record-vinyl"><i></i></span><span class="shop-record-cover">${recordSleeve(t)}</span></span>`;
+}
+function shopRecordCard(t){
+  const owned=S.owned.includes(t.id),inPack=S.pack.includes(t.id),price=priceOf(t),discount=price<t.price,day=S.phase==="day",playing=previewId===t.id;
+  return `<article class="shop-record-card" data-record="${t.id}" data-playing="${playing}">
+    <div class="shop-record-ledge">${shopRecordVisual(t)}</div>
+    <div class="shop-record-meta">
+      <span class="shop-record-code">Nível ${t.tier} · ${GENRES[t.genre].name}</span>
+      <h4>${esc(t.name)}</h4>
+      <span class="shop-record-spec">${GENRES[t.genre].bpm} BPM · ${fmtTime(t.duration)}</span>
+      <div class="shop-record-stats"><span>Força ${powerLetter(t)}<i aria-hidden="true" style="--fill:${t.power*10}%"></i></span>
+        <span>Energia ${t.energy}/10<i aria-hidden="true" style="--fill:${t.energy*10}%"></i></span></div>
+      ${discount?`<span class="shop-record-flag">Oferta do dia −20%</span>`:""}
+      <div class="shop-record-actions">
+        <button type="button" class="btn alt" data-groove-focus="${t.id}-listen" ${day?"":"disabled"} onclick="groovePlay('${t.id}')" aria-label="${playing?"Parar":"Ouvir"} ${esc(t.name)}">${playing?"Parar":"Ouvir"}</button>
+        ${owned?`<span class="shop-record-status" tabindex="-1" data-groove-focus="${t.id}-buy">${inPack?"Na maleta":"Na coleção"}</span>`:
+        day?`<button type="button" class="btn" data-groove-focus="${t.id}-buy" ${S.cash<price?"disabled":""} onclick="grooveBuy('${t.id}')">Comprar ${money(price)}</button>`:
+        `<span class="shop-record-status">Fechada</span>`}
+      </div>
+    </div></article>`;
+}
+function grooveRoom(seller,day,playing,voice,stock){
   const colors=voice.disc;
   const stack=(x,y,n)=>Array.from({length:n},(_,i)=>{
     const c=colors[(i+Math.round(y))%colors.length],r=(i%5)-2;
     return `<g transform="translate(${x+17*i} ${y}) rotate(${r})"><rect width="15" height="48" rx="1.4" fill="${c}"/><path d="M4 5v35m4-31h3m-3 25h4" stroke="#fcdec2" stroke-opacity=".45"/></g>`;
   }).join("");
-  const covers=colors.slice(0,6).map((c,i)=>`<g transform="translate(${380+i*75} 154) rotate(${i%2?3:-3})">
-    <rect width="60" height="60" rx="3" fill="${c}" stroke="#2b2431" stroke-width="3"/>
-    <circle cx="30" cy="28" r="${18+i%3*2}" fill="none" stroke="#fbdcb2" stroke-width="2" opacity=".7"/>
-    <path d="M6 49Q30 ${10+i*7} 54 45" fill="none" stroke="#342a3a" stroke-width="3" opacity=".73"/>
-    <path d="M9 52h25m3 0h12" stroke="#ffe2af" stroke-width="2"/>
-   </g>`).join("");
+  const covers=[0,2,4,6,8,10].map((edition,i)=>`<g transform="translate(${380+i*75} 154) rotate(${i%2?3:-3})">
+    <rect x="-2" y="-2" width="64" height="64" rx="3" fill="#28202e" stroke="#ac806c" stroke-width="1.5"/>
+    <g class="shop-wall-edition" transform="scale(.6)">${recordSleeve(stock[edition])}</g></g>`).join("");
   return `<div class="groove-room" data-day="${day}" data-playing="${playing}">
    <svg class="groove-room-art" viewBox="0 0 900 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -2472,7 +2535,7 @@ function renderShop(){
      <button class="btn alt" onclick="go('map')">Voltar ao mapa</button></div>
    </header>
    <section class="groove-scene counter-scene" aria-label="Balcão de ${seller.shop}" data-speaking="${counterOpen}">
-    ${grooveRoom(seller,day,playing,voice)}
+    ${grooveRoom(seller,day,playing,voice,list)}
     ${counterOpen?`<div class="counter-float"><div class="counter-bubble" id="counter-bubble" tabindex="-1" aria-label="Conversa com ${seller.name}">
       <p class="counter-speaker">${seller.name}</p>
       ${answer>=0&&day?`<p class="player-line"><b>Você</b> ${voice.q[answer][0]}</p>`:""}
@@ -2480,8 +2543,8 @@ function renderShop(){
       ${day?`<div class="groove-prompts" aria-label="O que você quer perguntar?">
         ${voice.q.map(([q],i)=>`<button class="btn alt" data-groove-focus="${COUNTER_MODES[i]}" aria-pressed="${i===answer}" onclick="grooveAsk('${COUNTER_MODES[i]}')">${q}</button>`).join("")}
       </div>
-      ${answer===3?`<button class="btn alt" data-groove-focus="boostBuy" ${S.cash<15||S.boosts>=3?"disabled":""} onclick="buyBoost()">Levar boost · $15 (${S.boosts}/3)</button>`:selected?`<article class="groove-pick"><div>
-        <div class="groove-kicker">${bought?"Na sua coleção":selected.id===best?.id?"No balcão · Indicação":"Disco no balcão"}</div><h4>${selected.name}</h4><p>Energia ${selected.energy}/10 · Força ${powerLetter(selected)} · ${money(priceOf(selected))}</p></div>
+      ${answer===3?`<button class="btn alt" data-groove-focus="boostBuy" ${S.cash<15||S.boosts>=3?"disabled":""} onclick="buyBoost()">Levar boost · $15 (${S.boosts}/3)</button>`:selected?`<article class="groove-pick" data-record="${selected.id}"><div class="shop-pick-main">${shopRecordVisual(selected)}<div>
+        <div class="groove-kicker">${bought?"Na sua coleção":selected.id===best?.id?"No balcão · Indicação":"Disco no balcão"}</div><h4>${selected.name}</h4><p>Energia ${selected.energy}/10 · Força ${powerLetter(selected)} · ${money(priceOf(selected))}</p></div></div>
         <div class="row"><button class="btn alt" data-groove-focus="listen" onclick="groovePlay('${selected.id}')">${previewId===selected.id?"Parar a escuta":"Ouvir no balcão"}</button>
         ${bought?"":`<button class="btn" ${S.cash<priceOf(selected)?"disabled":""} data-groove-focus="buy" onclick="grooveBuy('${selected.id}')">Comprar ${money(priceOf(selected))}</button>`}</div>
       </article>${bought&&best?`<button class="btn alt groove-next" data-groove-focus="next" onclick="grooveAsk('${grooveMode}')">Tem outro?</button>`:""}`:
@@ -2490,7 +2553,7 @@ function renderShop(){
     </div></div>`:""}
    </section>
    <section class="groove-catalog" aria-label="Catálogo ${GENRES[genre].name}"><header><div class="groove-kicker">Vitrine · ${GENRES[genre].name}</div><h3>Discos da loja</h3></header>
-    <div class="grid">${list.map(t=>trackCard(t,"shop")).join("")}</div>
+    <div class="shop-record-shelf">${list.map(shopRecordCard).join("")}</div>
    </section></section>`;
   const now=$(".groove-shop");if(scroll)now.scrollTop=scroll;
   if(focus){const control=[...now.querySelectorAll("[data-groove-focus]")].find(el=>el.dataset.grooveFocus===focus&&!el.disabled);control?.focus({preventScroll:true});}
